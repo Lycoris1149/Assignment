@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CircuitZone - Digital Products Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+     header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 15px 40px;
+  border-bottom: 2px solid #2464D7;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.brand-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+  color: #2464D7;
+  background: rgba(36, 100, 215, 0.1);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  border: 1px solid #2464D7;
+  border-radius: 25px;
+  padding: 5px 15px;
+  min-width: 250px;
+}
+
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  flex: 1;
+  padding: 6px;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.search-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background: #3a7eff;
+  transform: scale(1.05);
+}
+
+.cart-btn, .auth-btn, .wishlist-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.cart-btn:hover, .auth-btn:hover, .wishlist-btn:hover {
+  background: #3a7eff;
+  transform: translateY(-2px);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+    .page { display: none; animation: fadeIn 0.5s ease-in; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-content { padding: 50px 40px; max-width: 1400px; margin: 0 auto; }
+    .section-title { color:#2464D7; font-size:2.5rem; text-align:center; margin-bottom:20px; }
+    .section-subtitle { text-align:center; color:#C0D6FD; font-size:1.1rem; margin-bottom:40px; max-width:600px; margin-left:auto; margin-right:auto; }
+
+    .filter-section { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:40px; }
+    .filter-btn { background:#333; color:white; border:none; padding:10px 20px; border-radius:25px; cursor:pointer; transition:all .3s; font-weight:500; }
+    .filter-btn:hover, .filter-btn.active { background:#2464D7; transform:translateY(-2px); }
+
+    /* GRID: fixed min/max so single items won't stretch too wide */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 320px));
+      gap: 30px;
+      margin-top: 2rem;
+      justify-content: center;   /* centers items when there are few */
+      width: 100%;
+      max-width: 1220px;
+      margin-left: auto;
+      margin-right: auto;
+      align-items: stretch;
+    }
+
+    .product-card {
+      background: #1a1a1a;
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid #2464D7;
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display:flex;
+      flex-direction:column;
+      height: 100%;
+      gap:12px;
+      cursor: default;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .product-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #2464D7, transparent); transition: left 0.5s; }
+    .product-card:hover::before { left: 100%; }
+
+    .product-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(36, 100, 215, 0.3); border-color: #3a7eff; }
+
+    .product-badge { position: absolute; top: 10px; right: 20px; background: #ff4757; color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3); z-index: 10; }
+    .product-badge.new { background: #2ed573; }
+    .product-badge.popular { background: #ffa502; }
+
+    /* Improved image box: contain images and avoid cropping */
+    .product-image {
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg,#0b0b0b,#121212);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      padding: 8px;
+    }
+    .product-image img {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform .3s ease;
+      border-radius: 8px;
+      background: transparent;
+    }
+    .product-card:hover .product-image img { transform: scale(1.03); }
+
+    .product-category { color:#7098e0; font-size:.9rem; font-weight:500; margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .product-card h3 { margin:15px 0 12px; color:#fff; font-size:1.4rem; font-weight:600; }
+    .product-card .description {
+      color:#C0D6FD; margin-bottom:20px; font-size:.95rem; line-height:1.5;
+      flex:1 1 auto; min-height:64px; max-height:6.2rem; overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; text-overflow:ellipsis;
+    }
+
+    .product-features { margin-bottom:12px; flex:0 0 auto; }
+    .feature-list { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-height:3.2rem; overflow:hidden; }
+    .feature-tag { background: rgba(36,100,215,0.2); color:#7098e0; padding:4px 8px; border-radius:12px; font-size:.8rem; border:1px solid rgba(36,100,215,0.3); }
+
+    .rating { display:flex; justify-content:center; align-items:center; gap:5px; margin-bottom:10px; flex:0 0 auto; }
+    .stars { color:#ffa502; font-size:1.2rem; }
+    .rating-count { color:#888; font-size:0.9rem; }
+
+    .product-price { font-size:1.4rem; color:#2464D7; font-weight:bold; margin-bottom:10px; flex:0 0 auto; }
+    .price-original { text-decoration:line-through; color:#888; font-size:1.1rem; margin-right:10px; }
+
+    .add-to-cart { background:#2464D7; color:white; border:none; padding:0 18px; border-radius:12px; cursor:pointer; transition:all .3s; width:100%; height:48px; display:inline-flex; align-items:center; justify-content:center; font-weight:bold; font-size:1rem; margin-top:auto; position:relative; overflow:hidden; }
+    .add-to-cart:hover { background:#3a7eff; transform:translateY(-2px); box-shadow:0 5px 15px rgba(36,100,215,0.4); }
+
+    footer { background:#111; text-align:center; padding:30px 20px; margin-top:60px; border-top:2px solid #2464D7; color:#C0D6FD; }
+    footer a { color:#C0D6FD; text-decoration:none; transition:color .3s; }
+    footer a:hover { color:#2464D7; }
+
+    .empty-results { text-align:center; padding:60px 20px; color:#888; }
+    .empty-results h3 { font-size:1.5rem; margin-bottom:10px; color:#C0D6FD; }
+
+    @media (max-width:768px) {
+      header { flex-direction:column; gap:1rem; padding:15px 20px; }
+      nav { flex-wrap:wrap; justify-content:center; }
+      .search-bar { min-width:200px; }
+      .section-content { padding:30px 20px; }
+      .products-grid { grid-template-columns:1fr; gap:25px; }
+      .filter-section { gap:8px; }
+      .filter-btn { padding:8px 16px; font-size:0.9rem; }
+    }
+
+    .toast { position: fixed; bottom:30px; right:30px; background:#2464D7; color:white; padding:15px 25px; border-radius:8px; font-weight:bold; opacity:0; transform:translateY(30px); transition:all .4s ease; z-index:9999; box-shadow:0 5px 20px rgba(36,100,215,0.3); }
+    .toast.show { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+                <g>
+                    <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none"
+                        points="70,70 148,50 130,130 50,150" id="bounce"></polygon>
+                    <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none"
+                        points="70,70 148,50 130,130 50,150" id="bounce2"></polygon>
+                    <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750"
+                        points="70,70 150,50 130,130 50,150"></polygon>
+                    <polygon stroke-width="1" fill="url(#gradiente)"
+                        points="100,70 150,100 100,130 50,100"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+                            <stop style="stop-color: #1e2026;" offset="20%"></stop>
+                            <stop style="stop-color:#414750;" offset="60%"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%" id="animatedStop"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%" id="animatedStop"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="rotate(45 100 100) translate(80, 95)" fill="#ffe4a1" points="5,0 5,5 0,5 0,0" id="particles"></polygon>
+                    <polygon transform="rotate(45 100 100) translate(80, 55)" fill="#ccb069" points="6,0 6,6 0,6 0,0" id="particles"></polygon>
+                    <polygon transform="rotate(45 100 100) translate(70, 80)" fill="#fff" points="2,0 2,2 0,2 0,0" id="particles"></polygon>
+                    <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+                    <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+                </g>
+            </svg>
+            CircuitZone
+        </div>
+
+
+<nav>
+  <a href="Home Page State 1.html" class="nav-link">Home</a>
+  <a href="About Us State 1.html" class="nav-link">About Us</a>
+  <a href="Product Page State 1.html" class="nav-link">Products</a>
+</nav>
+
+  <div class="header-right">
+  <div class="search-bar">
+    <input type="text" placeholder="Search products..." id="searchInput">
+    <button class="search-btn" onclick="performSearch()">🔍</button>
+  </div>
+
+  <button class="wishlist-btn" onclick="guestAccess('wishlist')">
+    ❤️ Wishlist
+  </button>
+
+  <button class="cart-btn" onclick="guestAccess('cart')">
+    🛒 Cart
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+
+  <button class="auth-btn" onclick="goToLogin()">👤 Login</button>
+</div>
+
+    </header>
+  <div id="products" class="page active">
+    <div class="section-content">
+      <h2 class="section-title">Our Product Catalog</h2>
+      <p class="section-subtitle">Explore high-performance gaming gear, computer components, and tech accessories for every setup</p>
+
+      <div class="filter-section">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="gaming">Gaming Gear</button>
+        <button class="filter-btn" data-filter="laptop">Laptops</button>
+        <button class="filter-btn" data-filter="component">PC Components</button>
+        <button class="filter-btn" data-filter="accessory">Accessories</button>
+        <button class="filter-btn" data-filter="audio">Audio Devices</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const products = [
+      { id: 1, name: "Gaming Headphones X900", category: "audio", price: 259.99, originalPrice: 299.99, description: "Surround sound gaming headset with noise-cancelling mic and RGB lighting.", image: "png product/gaming headphones x900.png", icon: "🎧", badge: "popular", rating: 4.8, reviews: 980, features: ["7.1 Surround Sound", "Noise Cancellation", "RGB Lights", "Comfort Padding"] },
+      { id: 2, name: "Mechanical Keyboard K75", category: "gaming", price: 189.99, description: "Compact RGB mechanical keyboard with blue switches for responsive typing.", image: "png product/mechanical keyboard k75.png", icon: "⌨️", badge: "new", rating: 4.7, reviews: 650, features: ["RGB Lighting", "Blue Switches", "Durable Keys", "Compact Design"] },
+      { id: 3, name: "Gaming Mouse G502X", category: "gaming", price: 149.99, originalPrice: 179.99, description: "High-precision gaming mouse with 11 programmable buttons and adjustable DPI.", image: "png product/gaming mouse g502x.png", icon: "🖱️", rating: 4.9, reviews: 2100, features: ["Adjustable DPI", "Ergonomic Design", "RGB Lighting", "Programmable Buttons"] },
+      { id: 4, name: "NVIDIA RTX 4070 GPU", category: "component", price: 2899.99, description: "Powerful graphics card for high-end gaming and creative workflows.", image: "png product/nvidia rtx 4070 gpu.png", icon: "💻", badge: "popular", rating: 4.9, reviews: 800, features: ["12GB GDDR6", "Ray Tracing", "DLSS 3.0", "Dual Fan Cooling"] },
+      { id: 5, name: "AMD Ryzen 9 7900X CPU", category: "component", price: 1899.99, description: "12-core high-performance processor for gaming and content creation.", image: "png product/amd ryzen 9 7900x cpu.png", icon: "⚙️", rating: 4.8, reviews: 720, features: ["12 Cores", "AM5 Socket", "Turbo Boost", "Energy Efficient"] },
+      { id: 6, name: "Gaming Laptop Legion 7", category: "laptop", price: 6999.99, originalPrice: 7499.99, description: "Powerful gaming laptop with RTX 4070 GPU and 240Hz display.", image: "png product/gaming laptop legion 7.png", icon: "💼", badge: "new", rating: 4.7, reviews: 640, features: ["RTX 4070", "240Hz Display", "16GB RAM", "1TB SSD"] },
+      { id: 7, name: "Wireless Earbuds Pro X2", category: "audio", price: 329.99, description: "Noise-cancelling wireless earbuds with long battery life and deep bass.", image: "png product/wireless earbuds pro x2.png", icon: "🎶", badge: "popular", rating: 4.6, reviews: 1100, features: ["Active Noise Cancelling", "Touch Control", "Fast Charging", "Bluetooth 5.3"] },
+      { id: 8, name: "CPU Cooler FrostCore 360", category: "component", price: 399.99, description: "Efficient liquid cooling system with RGB fans and silent operation.", image: "png product/cpu cooler frostcore 360.png", icon: "❄️", rating: 4.7, reviews: 590, features: ["RGB Fans", "Triple Radiator", "Quiet Operation", "Easy Mount"] },
+      { id: 9, name: "27'' Gaming Monitor UltraView", category: "accessory", price: 1199.99, description: "27-inch curved monitor with 165Hz refresh rate and 1ms response time.", image: "png product/27gaming monitor ultra view.png", icon: "🖥️", rating: 4.8, reviews: 870, features: ["165Hz Refresh Rate", "1ms Response", "Curved Display", "HDR Ready"] },
+      { id: 10, name: "PC Case Nova RGB", category: "accessory", price: 499.99, description: "Sleek mid-tower RGB PC case with tempered glass and efficient airflow.", image: "png product/pc case nova rgb.png", icon: "🧱", rating: 4.5, reviews: 420, features: ["Tempered Glass", "ARGB Lighting", "Cable Management", "Dust Filters"] }
+    ];
+
+    function readCart() {
+      try { return JSON.parse(localStorage.getItem('cart')) || []; }
+      catch (e) { localStorage.removeItem('cart'); return []; }
+    }
+    function writeCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
+
+    function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function renderProducts(items = products) {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      if (!items || items.length === 0) {
+        grid.innerHTML = `<div class="empty-results"><h3>No products found</h3><p>Try adjusting your search or filters.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(product => {
+        const badgeHtml = product.badge ? `<div class="product-badge ${product.badge}">${product.badge.toUpperCase()}</div>` : '';
+        const origPrice = product.originalPrice ? `<span class="price-original">RM${Number(product.originalPrice).toFixed(2)}</span>` : '';
+        const featuresHtml = (product.features || []).map(f => `<span class="feature-tag">${escapeHtml(f)}</span>`).join('');
+        const stars = '★'.repeat(Math.floor(product.rating || 0)) + '☆'.repeat(5 - Math.floor(product.rating || 0));
+        const imageHtml = product.image ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" onerror="this.onerror=null;this.src='fallback.png'">` : `<div style="font-size:48px">${escapeHtml(product.icon||'')}</div>`;
+
+        return `
+          <div class="product-card" data-category="${escapeHtml(product.category)}" onclick="openProductDetails(${product.id})">
+            ${badgeHtml}
+            <div class="product-image">${imageHtml}</div>
+            <div class="product-category">${escapeHtml(product.category)}</div>
+            <h3>${escapeHtml(product.name)}</h3>
+            <p class="description">${escapeHtml(product.description)}</p>
+            <div class="product-features"><div class="feature-list">${featuresHtml}</div></div>
+            <div class="rating"><div class="stars">${stars}</div><span class="rating-count">(${product.reviews||0})</span></div>
+            <div class="product-price">${origPrice} RM${Number(product.price).toFixed(2)}</div>
+            <button class="add-to-cart" onclick="event.stopPropagation(); addToCartLocal(${product.id});">Add to Cart</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCartLocal(productId, qty = 1) {
+      const product = products.find(p => p.id === Number(productId));
+      if (!product) { showToast('Product not found'); return; }
+      const cart = readCart();
+      const existing = cart.find(i => Number(i.id) === Number(productId));
+      if (existing) existing.quantity = (existing.quantity || 1) + qty;
+      else cart.push({ id: product.id, name: product.name, price: product.price, image: product.image || '', quantity: qty });
+      writeCart(cart);
+      updateHeaderCounts();
+      showToast(`${product.name} added to cart!`);
+    }
+    window.addToCartLocal = addToCartLocal;
+
+    function updateHeaderCounts() {
+      const cart = readCart();
+      const wishlist = (function(){ try { return JSON.parse(localStorage.getItem('wishlist'))||[]; } catch(e){ return []; } })();
+      const count = cart.reduce((s,i) => s + (i.quantity || 1), 0);
+      const cartEl = document.getElementById('cartCount'); if (cartEl) cartEl.textContent = count;
+      const wishEl = document.getElementById('wishlistCount'); if (wishEl) wishEl.textContent = (wishlist.length || 0);
+    }
+
+    function filterProducts(category) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      // if called by clicking a button (has data-filter)
+      if (typeof event !== 'undefined' && event?.target?.dataset?.filter) {
+        event.target.classList.add('active');
+      } else {
+        // try to find and mark button with same data-filter
+        const btn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+        if (btn) btn.classList.add('active');
+      }
+      if (category === 'all') { renderProducts(products); return; }
+      // if category matches known category, filter
+      const categories = Array.from(new Set(products.map(p => p.category)));
+      if (categories.includes(category)) {
+        renderProducts(products.filter(p => p.category === category));
+        return;
+      }
+      // otherwise treat as free text search
+      const q = String(category || '').toLowerCase();
+      renderProducts(products.filter(p => {
+        const name = (p.name||'').toLowerCase();
+        const desc = (p.description||'').toLowerCase();
+        const features = (p.features||[]).join(' ').toLowerCase();
+        return name.includes(q) || desc.includes(q) || features.includes(q);
+      }));
+    }
+
+    function searchProducts(term) {
+      const q = (term !== undefined && term !== null) ? String(term).trim() : (document.getElementById('searchInput')?.value || '').trim();
+      if (!q) { renderProducts(products); return; }
+      document.getElementById('searchInput').value = q;
+      filterProducts(q);
+    }
+
+    function openProductDetails(id) {
+      localStorage.setItem('selectedProduct', String(id));
+      window.location.href = 'product detail.html';
+    }
+
+    function showToast(message) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = message;
+      document.body.appendChild(t);
+      setTimeout(()=> t.classList.add('show'), 80);
+      setTimeout(()=> { t.classList.remove('show'); setTimeout(()=> t.remove(), 300); }, 2300);
+    }
+
+    window.guestAccess = function(type){
+      if (type === 'wishlist') showToast('Please log in to access your wishlist.');
+      else if (type === 'cart') showToast('Please log in to access your cart.');
+      setTimeout(()=> window.location.href = 'Sign Up Log In Page.html', 1300);
+    };
+
+    // Expose for old inline onclicks (if any)
+    window.filterProducts = filterProducts;
+    window.searchProducts = searchProducts;
+    window.openProductDetails = openProductDetails;
+    window.updateHeaderCounts = updateHeaderCounts;
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', function(){
+      renderProducts(products);
+      updateHeaderCounts();
+
+      // wire filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=> filterProducts(btn.dataset.filter));
+      });
+
+      // wire search button + Enter key
+      const searchBtn = document.getElementById('searchBtn');
+      if (searchBtn) searchBtn.addEventListener('click', ()=> searchProducts());
+      const input = document.getElementById('searchInput');
+      if (input) input.addEventListener('keypress', function(e){ if (e.key === 'Enter') searchProducts(); });
+
+      // apply cross-page search if set
+      try {
+        const saved = (localStorage.getItem('searchQuery') || '').trim();
+        if (saved) {
+          if (input) input.value = saved;
+          searchProducts(saved);
+          localStorage.removeItem('searchQuery');
+        }
+      } catch(e){}
+    });
+
+  })();
+  </script>
+<script>
+  // tiny compatibility wrappers — add these near the top of your main script
+  function goToLogin() {
+    // match your existing login page filename
+    window.location.href = 'Sign Up Log In Page.html';
+  }
+
+  function performSearch() {
+    // call the search function already implemented in your script
+    if (typeof searchProducts === 'function') searchProducts();
+    else console.warn('searchProducts not defined');
+  }
+</script>
+
+</body>
+</html>

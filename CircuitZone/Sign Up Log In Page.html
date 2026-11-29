@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CircuitZone - Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111;
+            padding: 15px 40px;
+            border-bottom: 2px solid #2464D7;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: #2464D7;
+            background: rgba(36, 100, 215, 0.1);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #1a1a1a;
+            border: 1px solid #2464D7;
+            border-radius: 25px;
+            padding: 5px 15px;
+            min-width: 250px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            outline: none;
+            color: #fff;
+            flex: 1;
+            padding: 6px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255, 0.8);
+        }
+
+        .search-btn {
+            background: #2464D7;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #3a7eff;
+            transform: scale(1.05);
+        }
+
+        .cart-btn, .auth-btn {
+            background: #2464D7;
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cart-btn:hover, .auth-btn:hover {
+            background: #3a7eff;
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .auth-container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, 
+                rgba(36, 100, 215, 0.1) 0%,
+                rgba(0, 0, 0, 0.8) 50%,
+                rgba(36, 100, 215, 0.1) 100%);
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { 
+                background: linear-gradient(45deg, 
+                    rgba(36, 100, 215, 0.1) 0%,
+                    rgba(0, 0, 0, 0.8) 50%,
+                    rgba(36, 100, 215, 0.1) 100%);
+            }
+            50% { 
+                background: linear-gradient(45deg, 
+                    rgba(36, 100, 215, 0.05) 0%,
+                    rgba(0, 0, 0, 0.9) 50%,
+                    rgba(36, 100, 215, 0.05) 100%);
+            }
+        }
+
+        .auth-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            border: 2px solid #2464D7;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 20px 60px rgba(36, 100, 215, 0.3);
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2464D7, transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-title {
+            color: #2464D7;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .auth-subtitle {
+            color: #C0D6FD;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background: #0d0d0d;
+            border-radius: 25px;
+            padding: 4px;
+            border: 1px solid #333;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            color: #C0D6FD;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            background: #2464D7;
+            color: white;
+            box-shadow: 0 4px 15px rgba(36, 100, 215, 0.4);
+        }
+
+        .auth-forms {
+            position: relative;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #C0D6FD;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #333;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #0d0d0d;
+            color: #fff;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .form-group input::placeholder {
+            color: #666;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2464D7;
+            box-shadow: 0 0 0 3px rgba(36, 100, 215, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #2464D7;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #C0D6FD;
+        }
+
+        .checkbox-group label a {
+            color: #2464D7;
+            text-decoration: none;
+        }
+
+        .checkbox-group label a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2464D7, #3a7eff);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(36, 100, 215, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #333;
+        }
+
+        .divider span {
+            padding: 0 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            flex: 1;
+            background: #333;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .social-btn.google:hover {
+            background: #db4437;
+        }
+
+        .social-btn.facebook:hover {
+            background: #4267B2;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #C0D6FD;
+        }
+
+        .login-link a {
+            color: #2464D7;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #3a7eff;
+            text-decoration: underline;
+        }
+
+        .success-message {
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #2ed573;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .error-message {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #ff4757;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 2px solid #2464D7;
+            color: #C0D6FD;
+        }
+
+        footer a {
+            color: #C0D6FD;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #2464D7;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 15px 20px;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .search-bar {
+                min-width: 200px;
+            }
+
+            .auth-card {
+                padding: 30px 25px;
+                margin: 20px;
+            }
+
+            .auth-title {
+                font-size: 1.8rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .social-login {
+                flex-direction: column;
+            }
+        }
+
+        /* Forgot Password Modal */
+.forgot-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(3px);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.forgot-content {
+  background: #1a1a1a;
+  border: 2px solid #2464D7;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.forgot-content h3 {
+  color: #2464D7;
+  margin-bottom: 10px;
+}
+
+.forgot-content p {
+  color: #C0D6FD;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.forgot-content input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #333;
+  background: #0d0d0d;
+  color: #fff;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.forgot-content input:focus {
+  border-color: #2464D7;
+  outline: none;
+}
+
+.forgot-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.forgot-buttons button {
+  background: linear-gradient(135deg, #2464D7, #3a7eff);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.forgot-buttons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(36, 100, 215, 0.4);
+}
+
+.forgot-buttons .cancel {
+  background: transparent;
+  border: 2px solid #ff4757;
+  color: #ff4757;
+}
+
+.forgot-buttons .cancel:hover {
+  background: #ff4757;
+  color: white;
+}
+
+.forgot-status {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+/* Toast Notification (shared across pages) */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #2464D7;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.4s ease;
+  z-index: 9999;
+  box-shadow: 0 5px 20px rgba(36, 100, 215, 0.3);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+                <g>
+                    <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none"
+                        points="70,70 148,50 130,130 50,150"></polygon>
+                    <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750"
+                        points="70,70 150,50 130,130 50,150"></polygon>
+                    <polygon stroke-width="1" fill="url(#gradiente)"
+                        points="100,70 150,100 100,130 50,100"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+                            <stop style="stop-color: #1e2026;" offset="20%"></stop>
+                            <stop style="stop-color:#414750;" offset="60%"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+                    <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+                </g>
+            </svg>
+            CircuitZone
+        </div>
+
+
+<nav>
+  <a href="Home Page State 1.html" class="nav-link">Home</a>
+  <a href="About Us State 1.html" class="nav-link">About Us</a>
+  <a href="Product Page State 1.html" class="nav-link">Products</a>
+</nav>
+
+        <div class="header-right">
+            <div class="search-bar">
+                <input type="text" placeholder="Search products..." id="searchInput">
+                <button class="search-btn" onclick="performSearch()">🔍</button>
+            </div>
+            <button class="cart-btn" onclick="showPage('cart')">
+                🛒 Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="auth-btn" onclick="showPage('login')">
+                👤 Login
+            </button>
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2 class="auth-title">Welcome to CircuitZone</h2>
+                <p class="auth-subtitle">Access your account or create a new one</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn" id="loginTab" onclick="switchTab('login', this)">Login</button>
+                <button class="tab-btn active" id="signupTab" onclick="switchTab('signup', this)">Sign Up</button>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                Account created successfully! Redirecting to login...
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                Please check your information and try again.
+            </div>
+
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <div class="auth-form" id="loginForm">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div style="position: relative;">
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Sign In</button>
+                    </form>
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button class="social-btn google" onclick="socialLogin('google')">
+                            🔍 Google
+                        </button>
+                        <button class="social-btn facebook" onclick="socialLogin('facebook')">
+                            📘 Facebook
+                        </button>
+                    </div>
+
+                    <div class="login-link">
+                        <a href="#forgot" onclick="showForgotPassword()">Forgot your password?</a>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div class="auth-form active" id="signupForm">
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" placeholder="Ahmad" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" placeholder="Ali" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" placeholder="ahmad.ali@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+60 12-345 6789">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="signupPassword">Password</label>
+                                <div style="position: relative;">
+                                    <input type="password" id="signupPassword" placeholder="Create password" required>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)">👁️</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <div style="position: relative;">
+                                    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)">👁️</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country" required>
+                                <option value="">Select your country</option>
+                                <option value="MY" selected>Malaysia</option>
+                                <option value="SG">Singapore</option>
+                                <option value="TH">Thailand</option>
+                                <option value="ID">Indonesia</option>
+                                <option value="PH">Philippines</option>
+                                <option value="VN">Vietnam</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a></label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="newsletter">
+                            <label for="newsletter">Subscribe to our newsletter for updates and special offers</label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Create Account</button>
+                    </form>
+
+                    <div class="divider">
+                        <span>or sign up with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button class="social-btn google" onclick="socialLogin('google')">
+                            🔍 Google
+                        </button>
+                        <button class="social-btn facebook" onclick="socialLogin('facebook')">
+                            📘 Facebook
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <footer>
+    <p>&copy; 2025 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+
+<script>
+let currentTab = 'signup';
+
+// ======================== SWITCH TAB ========================
+function switchTab(tab, clickedButton) {
+    currentTab = tab;
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    if (clickedButton) clickedButton.classList.add('active');
+
+    document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+    const targetForm = document.getElementById(tab + 'Form');
+    if (targetForm) targetForm.classList.add('active');
+
+    hideMessages();
+}
+
+// ======================== TOGGLE PASSWORD ========================
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+        input.type = 'text';
+        button.textContent = '🙈';
+    } else {
+        input.type = 'password';
+        button.textContent = '👁️';
+    }
+}
+
+// ======================== LOGIN HANDLER ========================
+function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    const rememberMe = document.getElementById('rememberMe').checked;
+
+    if (!email || !password) {
+        showError('Please fill in all required fields.');
+        return;
+    }
+
+    const submitBtn = event.target.querySelector('.submit-btn');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Signing In...';
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+        const savedUser = JSON.parse(localStorage.getItem('userData'));
+
+        // ✅ Check stored user data
+        if (savedUser && savedUser.email === email && savedUser.password === password) {
+            localStorage.setItem('isLoggedIn', 'true');
+            showSuccess('Login successful! Redirecting...');
+
+            setTimeout(() => {
+                window.location.href = "profile.html";
+            }, 1500);
+        } else {
+            showError('Invalid email or password.');
+        }
+
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+    }, 1000);
+}
+
+// ======================== SIGNUP HANDLER ========================
+function handleSignup(event) {
+    event.preventDefault();
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const country = document.getElementById('country').value;
+    const agreeTerms = document.getElementById('agreeTerms').checked;
+
+    // ✅ Validation
+    if (!firstName || !lastName || !email || !password) {
+        showError('Please fill in all required fields.');
+        return;
+    }
+    if (password !== confirmPassword) {
+        showError('Passwords do not match.');
+        return;
+    }
+    if (password.length < 6) {
+        showError('Password must be at least 6 characters.');
+        return;
+    }
+    if (!agreeTerms) {
+        showError('Please agree to the Terms of Service.');
+        return;
+    }
+
+    // ✅ Save data immediately (before redirect)
+    const newUser = { firstName, lastName, email, phone, password, country };
+    localStorage.setItem('userData', JSON.stringify(newUser));
+    localStorage.setItem('isLoggedIn', 'true');
+    console.log("✅ User saved to localStorage:", newUser);
+
+    showSuccess('Account created successfully! Redirecting...');
+    event.target.reset();
+
+    // ✅ Redirect after small delay
+    setTimeout(() => {
+        window.location.href = "Profile.html";
+    }, 1500);
+}
+
+
+// ======================== VALIDATE PHONE ========================
+function validatePhone(phone) {
+    const phonePattern = /^(\+?60|0)[0-9]{9,11}$/;
+    return phonePattern.test(phone.trim());
+}
+
+// ======================== REAL-TIME VALIDATION ========================
+document.addEventListener("DOMContentLoaded", () => {
+    const password = document.getElementById("signupPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const phone = document.getElementById("phone");
+
+    const passwordFeedback = document.createElement("div");
+    passwordFeedback.style.fontSize = "0.9rem";
+    passwordFeedback.style.marginTop = "5px";
+    passwordFeedback.style.color = "#ff4757";
+    confirmPassword.parentNode.parentNode.appendChild(passwordFeedback);
+
+    const phoneFeedback = document.createElement("div");
+    phoneFeedback.style.fontSize = "0.9rem";
+    phoneFeedback.style.marginTop = "5px";
+    phoneFeedback.style.color = "#ff4757";
+    phone.parentNode.appendChild(phoneFeedback);
+
+    function checkPasswords() {
+        if (confirmPassword.value === "") {
+            passwordFeedback.textContent = "";
+            confirmPassword.style.borderColor = "#333";
+        } else if (confirmPassword.value !== password.value) {
+            passwordFeedback.textContent = "❌ Passwords do not match";
+            confirmPassword.style.borderColor = "#ff4757";
+        } else {
+            passwordFeedback.textContent = "✅ Passwords match";
+            passwordFeedback.style.color = "#2ed573";
+            confirmPassword.style.borderColor = "#2ed573";
+        }
+    }
+
+    password.addEventListener("input", checkPasswords);
+    confirmPassword.addEventListener("input", checkPasswords);
+
+    phone.addEventListener("input", () => {
+        if (phone.value === "") {
+            phoneFeedback.textContent = "";
+            phone.style.borderColor = "#333";
+        } else if (!validatePhone(phone.value)) {
+            phoneFeedback.textContent = "❌ Invalid phone number format";
+            phoneFeedback.style.color = "#ff4757";
+            phone.style.borderColor = "#ff4757";
+        } else {
+            phoneFeedback.textContent = "✅ Valid phone number";
+            phoneFeedback.style.color = "#2ed573";
+            phone.style.borderColor = "#2ed573";
+        }
+    });
+
+    // ✅ Auto redirect if already logged in
+    if (localStorage.getItem("isLoggedIn") === "true") {
+        window.location.href = "profile.html";
+    }
+
+    const signupTab = document.getElementById('signupTab');
+    if (signupTab) switchTab('signup', signupTab);
+});
+
+// ======================== FORGOT PASSWORD ========================
+function showForgotPassword() {
+    document.getElementById("forgotModal").style.display = "flex";
+    document.getElementById("forgotStatus").textContent = "";
+    document.getElementById("forgotEmail").value = "";
+}
+
+function closeForgotModal() {
+    document.getElementById("forgotModal").style.display = "none";
+}
+
+function sendResetLink() {
+    const email = document.getElementById("forgotEmail").value.trim();
+    const status = document.getElementById("forgotStatus");
+
+    if (!email || !email.includes("@")) {
+        status.textContent = "❌ Please enter a valid email address.";
+        status.style.color = "#ff4757";
+        return;
+    }
+
+    status.textContent = "⏳ Sending reset link...";
+    status.style.color = "#C0D6FD";
+
+    setTimeout(() => {
+        status.textContent = "✅ Password reset link sent! Please check your email.";
+        status.style.color = "#2ed573";
+        setTimeout(() => closeForgotModal(), 2000);
+    }, 1500);
+}
+
+// ======================== SOCIAL LOGIN PLACEHOLDER ========================
+document.querySelectorAll(".social-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const provider = btn.classList.contains("google") ? "Google" : "Facebook";
+        showToast(`${provider} login feature coming soon!`);
+    });
+});
+
+// ✅ Toast popup
+function showToast(message) {
+    let toast = document.getElementById("toastMsg");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toastMsg";
+        toast.style.position = "fixed";
+        toast.style.bottom = "30px";
+        toast.style.left = "50%";
+        toast.style.transform = "translateX(-50%)";
+        toast.style.background = "#2464D7";
+        toast.style.color = "#fff";
+        toast.style.padding = "12px 25px";
+        toast.style.borderRadius = "30px";
+        toast.style.fontWeight = "600";
+        toast.style.boxShadow = "0 5px 20px rgba(0,0,0,0.3)";
+        toast.style.transition = "all 0.3s ease";
+        toast.style.opacity = "0";
+        toast.style.zIndex = "2000";
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.style.opacity = "1";
+    toast.style.bottom = "50px";
+
+    setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.bottom = "30px";
+    }, 2500);
+}
+
+// ======================== MESSAGES ========================
+function showSuccess(message) {
+    hideMessages();
+    const successMsg = document.getElementById('successMessage');
+    successMsg.textContent = message;
+    successMsg.style.display = 'block';
+}
+
+function showError(message) {
+    hideMessages();
+    const errorMsg = document.getElementById('errorMessage');
+    errorMsg.textContent = message;
+    errorMsg.style.display = 'block';
+}
+
+function hideMessages() {
+    document.getElementById('successMessage').style.display = 'none';
+    document.getElementById('errorMessage').style.display = 'none';
+}
+
+// ======================== PAGE NAVIGATION (HEADER BUTTONS) ========================
+function showPage(pageId) {
+    if (pageId === "login") {
+        window.location.href = "signup.html"; // same page for login/signup
+    } else {
+        console.log("Navigate to:", pageId);
+    }
+}
+
+function performSearch() {
+  const searchInput = document.getElementById("searchInput");
+  const query = searchInput ? searchInput.value.trim() : "";
+
+  if (query) {
+    // Store search keyword temporarily
+    localStorage.setItem("searchQuery", query);
+
+    // Redirect to Product Page
+    window.location.href = "Product Page State 1.html";
+  } else {
+    alert("Please enter a product name to search.");
+  }
+}
+/* =============================
+   🔁 Global Cart & Wishlist Sync
+   ============================= */
+document.addEventListener("DOMContentLoaded", () => {
+  updateHeaderCounts();
+});
+
+/* --- Update header counts --- */
+function updateHeaderCounts() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+  // Calculate total items in cart (respecting quantity)
+  const cartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  const wishlistCount = wishlist.length;
+
+  // Update elements if they exist
+  const cartElement = document.getElementById("cartCount");
+  const wishlistElement = document.getElementById("wishlistCount");
+
+  if (cartElement) cartElement.textContent = cartCount;
+  if (wishlistElement) wishlistElement.textContent = wishlistCount;
+}
+
+/* --- Helper functions for adding items --- */
+function addToCart(name, price) {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const existing = cart.find(item => item.name === name);
+  if (existing) existing.quantity++;
+  else cart.push({ name, price, quantity: 1 });
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateHeaderCounts();
+  showToast(`${name} added to cart!`);
+}
+
+function addToWishlist(name) {
+  const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+  if (!wishlist.some(item => item.name === name)) {
+    wishlist.push({ name });
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    updateHeaderCounts();
+    showToast(`${name} added to wishlist!`);
+  } else {
+    showToast(`${name} is already in your wishlist!`);
+  }
+}
+
+/* --- Toast Notification --- */
+function showToast(msg) {
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+
+  setTimeout(() => toast.classList.add("show"), 100);
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.remove(), 500);
+  }, 2500);
+}
+/* ==============================
+   Global Search Redirect Function
+   ============================== */
+function performSearch() {
+  const input = document.getElementById("searchInput");
+  const query = input ? input.value.trim() : "";
+
+  if (!query) {
+    alert("Please enter a product name to search.");
+    return;
+  }
+
+  // Store query so Product Page can access it
+  localStorage.setItem("searchQuery", query);
+
+  // Redirect to Product Page
+  window.location.href = "Product Page.html";
+}
+document.getElementById("searchInput")?.addEventListener("keypress", function (e) {
+  if (e.key === "Enter") performSearch();
+});
+
+</script>
+
+
+</body>
+</html>

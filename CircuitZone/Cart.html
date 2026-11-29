@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CircuitZone - Shopping Cart</title>
+  <style>
+    :root {
+      --accent: #2464D7;
+      --accent-hover: #3a7eff;
+      --bg: #0d0d0d;
+      --card: #1a1a1a;
+      --muted: #C0D6FD;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: #fff;
+      margin: 0;
+    }
+   
+        header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 15px 40px;
+  border-bottom: 2px solid #2464D7;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.brand-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+  color: #2464D7;
+  background: rgba(36, 100, 215, 0.1);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  border: 1px solid #2464D7;
+  border-radius: 25px;
+  padding: 5px 15px;
+  min-width: 250px;
+}
+
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  flex: 1;
+  padding: 6px;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.search-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background: #3a7eff;
+  transform: scale(1.05);
+}
+
+.cart-btn, .auth-btn, .wishlist-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.cart-btn:hover, .auth-btn:hover, .wishlist-btn:hover {
+  background: #3a7eff;
+  transform: translateY(-2px);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+  button {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: bold;
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-danger {
+      background: #ff4757;
+      border: none;
+      color: #fff;
+    }
+    .btn-danger:hover {
+      background: #ff5e6b;
+    }
+
+    /* Cart layout */
+    .section-content {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 40px;
+    }
+    .section-title {
+      color: var(--accent);
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .cart-container {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 40px;
+    }
+    .cart-items {
+      background: var(--card);
+      border-radius: 15px;
+      border: 1px solid var(--accent);
+      overflow: hidden;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr 180px;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      border-bottom: 1px solid #222;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .item-image img {
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+    }
+    .item-details h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .item-details p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 2px 0;
+    }
+    .item-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--accent);
+      border-radius: 25px;
+      padding: 4px 8px;
+    }
+    .qty-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-weight: bold;
+    }
+    .qty-btn:hover {
+      background: var(--accent-hover);
+    }
+    .qty-display {
+      width: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .cart-sidebar {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 15px;
+      padding: 25px;
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+    .sidebar-title {
+      text-align: center;
+      color: var(--accent);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .price-row.total {
+      border-top: 2px solid var(--accent);
+      padding-top: 10px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      border-top: 2px solid var(--accent);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .cart-container { grid-template-columns: 1fr; }
+      .cart-item { grid-template-columns: 1fr; text-align: center; }
+      .item-controls { align-items: center; }
+    }
+  </style>
+  </style>
+</head>
+<body>
+<header>
+         <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+                <g>
+                    <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none"
+                        points="70,70 148,50 130,130 50,150" id="bounce"></polygon>
+                    <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none"
+                        points="70,70 148,50 130,130 50,150" id="bounce2"></polygon>
+                    <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750"
+                        points="70,70 150,50 130,130 50,150"></polygon>
+                    <polygon stroke-width="1" fill="url(#gradiente)"
+                        points="100,70 150,100 100,130 50,100"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+                            <stop style="stop-color: #1e2026;" offset="20%"></stop>
+                            <stop style="stop-color:#414750;" offset="60%"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%" id="animatedStop"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%" id="animatedStop"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="rotate(45 100 100) translate(80, 95)" fill="#ffe4a1" points="5,0 5,5 0,5 0,0" id="particles"></polygon>
+                    <polygon transform="rotate(45 100 100) translate(80, 55)" fill="#ccb069" points="6,0 6,6 0,6 0,0" id="particles"></polygon>
+                    <polygon transform="rotate(45 100 100) translate(70, 80)" fill="#fff" points="2,0 2,2 0,2 0,0" id="particles"></polygon>
+                    <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+                    <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+                </g>
+            </svg>
+            CircuitZone
+        </div>
+
+<nav>
+  <a href="Home Page.html" class="nav-link">Home</a>
+  <a href="About Us.html" class="nav-link">About Us</a>
+  <a href="Product Page.html" class="nav-link">Products</a>
+</nav>
+
+  <div class="header-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search products..." id="searchInput">
+      <button class="search-btn" onclick="performSearch()">🔍</button>
+    </div>
+    <button class="wishlist-btn" onclick="window.location.href='fav page.html'">❤️ Wishlist</button>
+    <button class="cart-btn" onclick="window.location.href='Cart.html'">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="auth-btn" onclick="window.location.href='profile.html'">👤 Profile</button>
+  </div>
+</header>
+
+<div class="section-content">
+    <h2 class="section-title">Shopping Cart</h2>
+
+    <div class="cart-container">
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-sidebar">
+        <h3 class="sidebar-title">Order Summary</h3>
+        <div class="price-row"><span>Subtotal:</span><span id="subtotal">RM0.00</span></div>
+        <div class="price-row"><span>Shipping:</span><span id="shipping">RM15.00</span></div>
+        <div class="price-row total"><span>Total:</span><span id="total">RM0.00</span></div>
+        <button id="checkoutBtn" class="btn" style="width:100%; margin-top:15px;">Proceed to Checkout</button>
+        <button id="clearCartBtn" class="btn-outline" style="width:100%; margin-top:10px;">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+
+  <footer>
+    <p>&copy; 2025 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* === Unified Cart System with Blue Buttons === */
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function loadCart() {
+      try {
+        return JSON.parse(localStorage.getItem("cart")) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function updateHeaderCount() {
+      const cart = loadCart();
+      const total = cart.reduce((sum, i) => sum + (i.quantity || 1), 0);
+      document.getElementById("cartCount").textContent = total;
+    }
+
+    function renderCart() {
+      const cart = loadCart();
+      const container = document.getElementById("cartItems");
+      if (!cart.length) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:50px;">
+            <h3>Your cart is empty 🛒</h3>
+            <p>Start shopping and find your next upgrade.</p>
+            <button class="btn" onclick="window.location.href='Product Page.html'">Shop Now</button>
+          </div>`;
+        updateTotals();
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item" data-id="${item.id}">
+          <div class="item-image"><img src="${item.image}" alt="${item.name}"></div>
+          <div class="item-details">
+            <h3>${item.name}</h3>
+            <p>${item.description || "No description available"}</p>
+            <p>Price: RM${item.price.toFixed(2)}</p>
+          </div>
+          <div class="item-controls">
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQuantity('${item.id}', -1)">−</button>
+              <span class="qty-display">${item.quantity}</span>
+              <button class="qty-btn" onclick="changeQuantity('${item.id}', 1)">+</button>
+            </div>
+            <button class="btn-danger" onclick="removeFromCart('${item.id}')">Remove</button>
+            <button class="btn" onclick="addToWishlist('${item.id}')">Add to Wishlist</button>
+          </div>
+        </div>
+      `).join("");
+
+      updateTotals();
+      updateHeaderCount();
+    }
+
+    function changeQuantity(id, delta) {
+      const cart = loadCart();
+      const item = cart.find(i => i.id == id);
+      if (!item) return;
+      item.quantity = Math.max(1, (item.quantity || 1) + delta);
+      saveCart(cart);
+      renderCart();
+      showToast("Quantity updated");
+    }
+
+    function removeFromCart(id) {
+      let cart = loadCart();
+      const item = cart.find(i => i.id == id);
+      cart = cart.filter(i => i.id != id);
+      saveCart(cart);
+      renderCart();
+      showToast(`${item ? item.name : "Item"} removed`);
+    }
+
+    function addToWishlist(id) {
+      const cart = loadCart();
+      const item = cart.find(i => i.id == id);
+      if (!item) return;
+      const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      if (!wishlist.some(w => w.id == id)) {
+        wishlist.push(item);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        showToast("Added to wishlist ❤️");
+      } else {
+        showToast("Already in wishlist");
+      }
+    }
+
+    function updateTotals() {
+      const cart = loadCart();
+      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+      const shipping = 15.00;
+      const total = subtotal + shipping;
+      document.getElementById("subtotal").textContent = "RM" + subtotal.toFixed(2);
+      document.getElementById("total").textContent = "RM" + total.toFixed(2);
+    }
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      if (!confirm("Clear entire cart?")) return;
+      localStorage.removeItem("cart");
+      renderCart();
+      showToast("Cart cleared");
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      showToast("Checkout ✅");
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCart();
+      updateHeaderCount();
+    });
+    /* ==============================
+   Global Search Redirect Function
+   ============================== */
+function performSearch() {
+  const input = document.getElementById("searchInput");
+  const query = input ? input.value.trim() : "";
+
+  if (!query) {
+    alert("Please enter a product name to search.");
+    return;
+  }
+
+  // Store query so Product Page can access it
+  localStorage.setItem("searchQuery", query);
+
+  // Redirect to Product Page
+  window.location.href = "Product Page.html";
+}
+document.getElementById("searchInput")?.addEventListener("keypress", function (e) {
+  if (e.key === "Enter") performSearch();
+});
+
+  </script>
+</body>
+</html>

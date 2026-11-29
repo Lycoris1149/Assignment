@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CircuitZone - My Wishlist (Demo)</title>
+  <style>
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0d0d0d;
+  color: #fff;
+  margin: 0;
+}
+
+ header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 15px 40px;
+  border-bottom: 2px solid #2464D7;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.brand-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+  color: #2464D7;
+  background: rgba(36, 100, 215, 0.1);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  border: 1px solid #2464D7;
+  border-radius: 25px;
+  padding: 5px 15px;
+  min-width: 250px;
+}
+
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  flex: 1;
+  padding: 6px;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.search-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background: #3a7eff;
+  transform: scale(1.05);
+}
+
+.cart-btn, .auth-btn, .wishlist-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.cart-btn:hover, .auth-btn:hover, .wishlist-btn:hover {
+  background: #3a7eff;
+  transform: translateY(-2px);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: all .3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #2464D7;
+  background: rgba(36,100,215,0.1);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  border: 1px solid #2464D7;
+  border-radius: 25px;
+  padding: 5px 15px;
+  min-width: 250px;
+}
+
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  flex: 1;
+  padding: 6px;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255,255,255,0.8);
+}
+
+.search-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.search-btn:hover {
+  background: #3a7eff;
+  transform: scale(1.05);
+}
+
+/* Header buttons */
+.cart-btn,
+.auth-btn,
+.wishlist-btn {
+  background: #2464D7;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all .3s;
+  position: relative;
+}
+
+.cart-btn:hover,
+.auth-btn:hover,
+.wishlist-btn:hover {
+  background: #3a7eff;
+  transform: translateY(-2px);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Wishlist page layout */
+.wishlist-container {
+  max-width: 1300px;
+  margin: 50px auto;
+  padding: 0 40px;
+}
+
+.section-title {
+  color: #2464D7;
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 2px solid #ff4757;
+  color: #ff4757;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #ff4757;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Grid + items */
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.wishlist-item {
+  background: #1a1a1a;
+  border: 1px solid #2464D7;
+  border-radius: 15px;
+  padding: 20px;
+  transition: all .3s;
+  position: relative;
+}
+
+.wishlist-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(36,100,215,0.3);
+}
+
+/* Item pieces */
+.item-image img {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #2464D7;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.item-category {
+  color: #7098e0;
+  font-size: .85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.item-title {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.item-description {
+  color: #C0D6FD;
+  font-size: .9rem;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.item-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.price-current {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #2464D7;
+}
+
+.price-original {
+  color: #888;
+  text-decoration: line-through;
+  font-size: 1rem;
+}
+
+/* Item action buttons */
+.item-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-add-cart {
+  flex: 1;
+  background: linear-gradient(135deg,#2464D7,#3a7eff);
+  color: white;
+  border: none;
+  padding: 10px 0;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.btn-add-cart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(36,100,215,0.4);
+}
+
+.btn-remove {
+  background: transparent;
+  border: 2px solid #ff4757;
+  color: #ff4757;
+  padding: 10px 0;
+  flex: 1;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.btn-remove:hover {
+  background: #ff4757;
+  color: white;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+  border: 1px solid #2464D7;
+  border-radius: 12px;
+  background: #1a1a1a;
+}
+
+.empty h3 {
+  color: #C0D6FD;
+  margin-bottom: 12px;
+}
+
+.empty p {
+  margin-bottom: 18px;
+}
+
+/* Footer */
+footer {
+  background: #111;
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+  border-top: 2px solid #2464D7;
+  color: #C0D6FD;
+}
+
+/* Responsive tweaks (optional) */
+@media (max-width: 768px) {
+  .wishlist-container {
+    padding: 0 20px;
+    margin: 30px auto;
+  }
+
+  header {
+    padding: 12px 20px;
+  }
+
+  .item-image img {
+    height: 180px;
+  }
+}
+
+/* === Wishlist card layout fixes: equal heights and aligned CTAs === */
+
+/* --- Balanced and Compact Wishlist Card Layout --- */
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  align-items: start; /* keep cards aligned at top, not stretched */
+}
+
+.wishlist-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #1a1a1a;
+  border: 1px solid #2464D7;
+  border-radius: 15px;
+  padding: 18px;
+  transition: all 0.3s ease;
+  position: relative;
+  height: auto; /* let cards resize naturally */
+  min-height: 430px; /* consistent baseline for balance */
+}
+
+.wishlist-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(36, 100, 215, 0.3);
+}
+
+/* Image stays uniform height */
+.item-image img {
+  width: 100%;
+  height: 190px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #2464D7;
+  margin-bottom: 10px;
+}
+
+/* Text and info stack nicely */
+.item-category {
+  color: #7098e0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.item-title {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+/* Description is flexible but not too tall */
+.item-description {
+  color: #C0D6FD;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  flex-grow: 1;
+  min-height: 50px;
+  max-height: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  margin-bottom: 8px;
+}
+
+/* Price stays close to content */
+.item-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.price-current {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2464D7;
+}
+
+.price-original {
+  color: #888;
+  text-decoration: line-through;
+  font-size: 0.95rem;
+}
+
+/* Keep buttons neatly aligned */
+.item-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-add-cart,
+.btn-remove {
+  flex: 1;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+/* Consistent look for buttons */
+.btn-add-cart {
+  background: linear-gradient(135deg, #2464D7, #3a7eff);
+  color: white;
+  border: none;
+}
+.btn-add-cart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(36, 100, 215, 0.4);
+}
+
+.btn-remove {
+  background: transparent;
+  border: 2px solid #ff4757;
+  color: #ff4757;
+}
+.btn-remove:hover {
+  background: #ff4757;
+  color: white;
+}
+
+/* tidy wishlist container padding (slightly reduced) */
+.wishlist-container {
+  max-width: 1200px;    /* slightly narrower for better balance */
+  margin: 40px auto;
+  padding: 0 24px;      /* reduced horizontal padding */
+}
+
+/* compact card padding */
+.wishlist-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #1a1a1a;
+  border: 1px solid #2464D7;
+  border-radius: 12px;
+  padding: 14px;        /* tightened padding */
+  transition: all 0.3s ease;
+  position: relative;
+  min-height: 380px;    /* keep consistent baseline */
+}
+
+/* item-actions stays anchored to bottom even when description short */
+.item-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;     /* pushes actions to bottom of card */
+}
+
+/* --- Empty state box (centered, compact) --- */
+.empty {
+  text-align: center;
+  padding: 30px;                 /* less tall padding */
+  color: #C0D6FD;                /* use lighter text for empty state */
+  border: 1px solid #2464D7;
+  border-radius: 12px;
+  background: #0f1113;           /* slightly darker than cards */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* typography for empty state */
+.empty h3 { 
+  color: #C0D6FD;
+  margin: 0;
+  font-size: 1.4rem;
+}
+.empty p {
+  margin: 0;
+  color: #aabbdc;
+  max-width: 520px;
+}
+
+/* match the Browse button look with main CTA */
+.empty .btn-browse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg,#2464D7,#3a7eff);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(36,100,215,0.25);
+  transition: transform .18s ease, box-shadow .18s ease;
+  text-decoration: none; /* if used on anchor */
+}
+.empty .btn-browse:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(36,100,215,0.28);
+}
+
+/* small responsive tweak */
+@media (max-width: 768px) {
+  .wishlist-container { padding: 0 14px; }
+  .wishlist-item { min-height: 340px; }
+  .item-image img { height: 160px; }
+  .empty { padding: 24px; gap: 12px; }
+}
+
+
+  </style>
+</head>
+<body>
+
+<header>
+         <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+                <g>
+                    <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none"
+                        points="70,70 148,50 130,130 50,150" id="bounce"></polygon>
+                    <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none"
+                        points="70,70 148,50 130,130 50,150" id="bounce2"></polygon>
+                    <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750"
+                        points="70,70 150,50 130,130 50,150"></polygon>
+                    <polygon stroke-width="1" fill="url(#gradiente)"
+                        points="100,70 150,100 100,130 50,100"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+                            <stop style="stop-color: #1e2026;" offset="20%"></stop>
+                            <stop style="stop-color:#414750;" offset="60%"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%" id="animatedStop"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+                    <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+                    <defs>
+                        <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+                            <stop style="stop-color: #d3a51000;" offset="20%"></stop>
+                            <stop style="stop-color:#d3a51054;" offset="100%" id="animatedStop"></stop>
+                        </linearGradient>
+                    </defs>
+                    <polygon transform="rotate(45 100 100) translate(80, 95)" fill="#ffe4a1" points="5,0 5,5 0,5 0,0" id="particles"></polygon>
+                    <polygon transform="rotate(45 100 100) translate(80, 55)" fill="#ccb069" points="6,0 6,6 0,6 0,0" id="particles"></polygon>
+                    <polygon transform="rotate(45 100 100) translate(70, 80)" fill="#fff" points="2,0 2,2 0,2 0,0" id="particles"></polygon>
+                    <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+                    <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+                </g>
+            </svg>
+            CircuitZone
+        </div>
+
+<nav>
+  <a href="Home Page.html" class="nav-link">Home</a>
+  <a href="About Us.html" class="nav-link">About Us</a>
+  <a href="Product Page.html" class="nav-link">Products</a>
+</nav>
+
+  <div class="header-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search products..." id="searchInput">
+      <button class="search-btn" onclick="performSearch()">🔍</button>
+    </div>
+    <button class="wishlist-btn" onclick="window.location.href='fav page.html'">❤️ Wishlist</button>
+    <button class="cart-btn" onclick="window.location.href='Cart.html'">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="auth-btn" onclick="window.location.href='profile.html'">👤 Profile</button>
+  </div>
+</header>
+
+<div class="wishlist-container">
+  <div class="controls">
+    <h2 class="section-title">❤️ My Wishlist</h2>
+    <div style="display:flex;gap:12px;">
+      <button class="clear-btn" id="clearWishlistBtn">Clear All</button>
+    </div>
+  </div>
+
+  <div id="wishlistGrid" class="wishlist-grid" aria-live="polite">
+    <!-- JS will populate wishlist items here -->
+  </div>
+</div>
+
+
+  <footer>
+    <p>&copy; 2025 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+<script>
+/* ===========================
+   Wishlist page scripting
+   - links to cart via localStorage.cart
+   - wishlist stored in localStorage.wishlist
+   - product detail open via localStorage.selectedProduct
+   =========================== */
+
+/* Sample products (same as product page dataset) */
+const SAMPLE_PRODUCTS = [
+  { id:1, name:"Gaming Headphones X900", category:"Audio / Gaming", price:259.99, originalPrice:299.99, description:"Surround sound gaming headset with noise-cancelling mic and RGB lighting.", image:"png product/gaming headphones x900.png" },
+  { id:3, name:"Gaming Mouse G502X", category:"Accessories / Gaming", price:149.99, originalPrice:179.99, description:"High precision mouse with 11 programmable buttons and adjustable DPI.", image:"png product/gaming mouse g502x.png" },
+  { id:9, name:"27'' Gaming Monitor UltraView", category:"Display / Monitor", price:1199.99, description:"Curved 165Hz monitor with HDR and 1ms response time.", image:"png product/27gaming monitor ultra view.png" }
+];
+
+/* Helpers */
+function loadJSON(key){ try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e){ return []; } }
+function saveJSON(key, data){ localStorage.setItem(key, JSON.stringify(data)); }
+function $id(id){ return document.getElementById(id); }
+
+/* Render */
+function renderWishlist(){
+  const grid = $id('wishlistGrid');
+  let wishlist = loadJSON('wishlist');
+
+  // for demo: if wishlist is empty, seed with sample items so UI isn't blank
+  if(!wishlist || wishlist.length === 0){
+    // don't overwrite real data — only seed when nothing exists at all
+    if(!localStorage.getItem('wishlist')) {
+      wishlist = SAMPLE_PRODUCTS.map(p => ({ id:p.id, name:p.name, price:p.price, originalPrice:p.originalPrice || null, image:p.image, description:p.description, category:p.category }));
+      saveJSON('wishlist', wishlist);
+    } else {
+      // wishlist explicitly empty
+      grid.innerHTML = `<div class="empty"><h3>Your wishlist is empty</h3><p>Add products to your wishlist to save them for later.</p><button class="btn-add-cart" onclick="window.location.href='Product Page.html'">Browse Products</button></div>`;
+      updateHeaderCounts();
+      return;
+    }
+  }
+
+  // build grid
+  grid.innerHTML = wishlist.map(item => `
+    <div class="wishlist-item" data-id="${item.id}">
+      <div class="item-image">
+        <img src="${item.image}" alt="${escapeHtml(item.name)}" onclick="openProduct(${item.id})">
+      </div>
+      <div class="item-category">${escapeHtml(item.category || '')}</div>
+      <h3 class="item-title" onclick="openProduct(${item.id})">${escapeHtml(item.name)}</h3>
+      <p class="item-description">${escapeHtml(item.description || '')}</p>
+      <div class="item-price">
+        ${item.originalPrice ? `<span class="price-original">RM${Number(item.originalPrice).toFixed(2)}</span>` : ''}
+        <span class="price-current">RM${Number(item.price).toFixed(2)}</span>
+      </div>
+      <div class="item-actions">
+        <button class="btn-add-cart" onclick="event.stopPropagation(); addToCartFromWishlist(${item.id})">🛒 Add to Cart</button>
+        <button class="btn-remove" onclick="event.stopPropagation(); removeFromWishlist(${item.id})">✖ Remove</button>
+      </div>
+    </div>
+  `).join('');
+
+  updateHeaderCounts();
+}
+
+/* Escape helper to avoid injection when injecting html strings */
+function escapeHtml(s){
+  if(!s && s !== 0) return '';
+  return String(s)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;')
+    .replaceAll("'",'&#039;');
+}
+
+/* Add to cart (from wishlist) */
+function addToCartFromWishlist(productId){
+  const wishlist = loadJSON('wishlist');
+  const item = wishlist.find(i => Number(i.id) === Number(productId));
+  if(!item) return showToast('Item not found in wishlist.');
+
+  let cart = loadJSON('cart');
+
+  // check existing by id or name
+  let existing = cart.find(c => Number(c.id) === Number(item.id));
+  if(existing){
+    existing.quantity = (existing.quantity || 0) + 1;
+  } else {
+    cart.push({
+      id: item.id,
+      name: item.name,
+      price: Number(item.price),
+      image: item.image,
+      description: item.description || '',
+      category: item.category || '',
+      quantity: 1
+    });
+  }
+
+  saveJSON('cart', cart);
+  showToast(`${item.name} added to cart`);
+  updateHeaderCounts();
+}
+
+/* Remove from wishlist */
+function removeFromWishlist(productId){
+  let wishlist = loadJSON('wishlist');
+  const item = wishlist.find(i => Number(i.id) === Number(productId));
+  if(!item) return;
+  wishlist = wishlist.filter(i => Number(i.id) !== Number(productId));
+  saveJSON('wishlist', wishlist);
+  renderWishlist();
+  showToast(`${item.name} removed from wishlist`);
+}
+
+/* Clear wishlist */
+/* ---------- Clear wishlist (fixed) ---------- */
+const clearBtn = document.getElementById('clearWishlistBtn');
+if (clearBtn) {
+  clearBtn.addEventListener('click', () => {
+    if (!confirm('Clear all items in wishlist?')) return;
+
+    // Save an empty array (do NOT remove the key). This prevents the demo-seed behavior.
+    localStorage.setItem('wishlist', JSON.stringify([]));
+
+    // Re-render and update counts
+    renderWishlist();
+    updateHeaderCounts();
+    showToast('Wishlist cleared');
+  });
+}
+
+
+/* Open product detail (set selectedProduct then redirect) */
+function openProduct(productId){
+  localStorage.setItem('selectedProduct', String(productId));
+  // open product detail (match your file name)
+  window.location.href = 'product detail.html';
+}
+
+/* Header counts updater */
+function updateHeaderCounts(){
+  const cart = loadJSON('cart');
+  const wishlist = loadJSON('wishlist');
+  const cartCount = cart.reduce((s,i) => s + (i.quantity || 0), 0);
+  const cartEl = document.getElementById('cartCount');
+  if(cartEl) cartEl.textContent = cartCount;
+  // optional: show wishlist count on header (if you add an element)
+  // const wishEl = document.getElementById('wishlistCount');
+  // if(wishEl) wishEl.textContent = (wishlist || []).length;
+}
+
+/* showToast simple implementation */
+function showToast(msg){
+  // simple temporary toast using alert-like floating element:
+  let t = document.getElementById('__cz_toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id='__cz_toast';
+    Object.assign(t.style,{position:'fixed',right:'30px',bottom:'30px',background:'#2464D7',color:'#fff',padding:'12px 18px',borderRadius:'8px',boxShadow:'0 6px 20px rgba(0,0,0,.3)',zIndex:99999,opacity:0,transition:'all .25s',fontWeight:700});
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateY(0)';
+  clearTimeout(t._h);
+  t._h = setTimeout(()=> { t.style.opacity='0'; t.style.transform='translateY(8px)'; }, 2000);
+}
+
+/* Search redirect */
+function performSearch(){
+  const q = document.getElementById('searchInput')?.value?.trim() || '';
+  if(q){
+    localStorage.setItem('searchQuery', q);
+    window.location.href = 'Product Page.html';
+  } else {
+    alert('Please enter a product name to search.');
+  }
+}
+
+/* Listen for storage changes from other tabs/pages to keep counts in sync */
+window.addEventListener('storage', (e) => {
+  if(e.key === 'cart' || e.key === 'wishlist'){
+    renderWishlist();
+    updateHeaderCounts();
+  }
+});
+
+/* Init */
+document.addEventListener('DOMContentLoaded', () => {
+  renderWishlist();
+  updateHeaderCounts();
+});
+
+/* ==============================
+   Global Search Redirect Function
+   ============================== */
+function performSearch() {
+  const input = document.getElementById("searchInput");
+  const query = input ? input.value.trim() : "";
+
+  if (!query) {
+    alert("Please enter a product name to search.");
+    return;
+  }
+
+  // Store query so Product Page can access it
+  localStorage.setItem("searchQuery", query);
+
+  // Redirect to Product Page
+  window.location.href = "Product Page.html";
+}
+document.getElementById("searchInput")?.addEventListener("keypress", function (e) {
+  if (e.key === "Enter") performSearch();
+});
+
+</script>
+</body>
+</html>
