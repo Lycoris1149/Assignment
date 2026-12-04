@@ -900,7 +900,7 @@
       🛒 Cart
       <span class="cart-count" id="cartCount">0</span>
     </button>
-    <button class="auth-btn" onclick="window.location.href='profile.html'">👤 Profile</button>
+    <button class="auth-btn" onclick="window.location.href='Profile.html'">👤 Profile</button>
   </div>
 </header>
 
@@ -1211,7 +1211,6 @@ document.addEventListener("DOMContentLoaded", () => {
   logoutBtn.style.marginTop = "20px";
   logoutBtn.onclick = () => {
     localStorage.removeItem("isLoggedIn");
-    localStorage.removeItem("userData");
     alert("You have been logged out successfully!");
     window.location.href = "Home Page State 1.html";
   };

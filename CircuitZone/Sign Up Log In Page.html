@@ -304,6 +304,16 @@
             transform: translateY(-2px);
         }
 
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 60px;
+        }
+
+
         .password-toggle {
             position: absolute;
             right: 15px;
@@ -311,10 +321,9 @@
             transform: translateY(-50%);
             background: none;
             border: none;
-            color: #666;
+            color: #C0D6FD;
+            font-size: 0.85rem;
             cursor: pointer;
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
         }
 
         .password-toggle:hover {
@@ -567,113 +576,113 @@
         }
 
         /* Forgot Password Modal */
-.forgot-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(3px);
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-}
+        .forgot-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(3px);
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+        }
 
-.forgot-content {
-  background: #1a1a1a;
-  border: 2px solid #2464D7;
-  border-radius: 15px;
-  padding: 30px;
-  max-width: 400px;
-  width: 90%;
-  text-align: center;
-  animation: fadeIn 0.3s ease;
-}
+        .forgot-content {
+        background: #1a1a1a;
+        border: 2px solid #2464D7;
+        border-radius: 15px;
+        padding: 30px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        animation: fadeIn 0.3s ease;
+        }
 
-.forgot-content h3 {
-  color: #2464D7;
-  margin-bottom: 10px;
-}
+        .forgot-content h3 {
+        color: #2464D7;
+        margin-bottom: 10px;
+        }
 
-.forgot-content p {
-  color: #C0D6FD;
-  margin-bottom: 20px;
-  font-size: 0.95rem;
-}
+        .forgot-content p {
+        color: #C0D6FD;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+        }
 
-.forgot-content input {
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 10px;
-  border: 1px solid #333;
-  background: #0d0d0d;
-  color: #fff;
-  margin-bottom: 20px;
-  transition: all 0.3s ease;
-}
+        .forgot-content input {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #333;
+        background: #0d0d0d;
+        color: #fff;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        }
 
-.forgot-content input:focus {
-  border-color: #2464D7;
-  outline: none;
-}
+        .forgot-content input:focus {
+        border-color: #2464D7;
+        outline: none;
+        }
 
-.forgot-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 10px;
-}
+        .forgot-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 10px;
+        }
 
-.forgot-buttons button {
-  background: linear-gradient(135deg, #2464D7, #3a7eff);
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
+        .forgot-buttons button {
+        background: linear-gradient(135deg, #2464D7, #3a7eff);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        }
 
-.forgot-buttons button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(36, 100, 215, 0.4);
-}
+        .forgot-buttons button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(36, 100, 215, 0.4);
+        }
 
-.forgot-buttons .cancel {
-  background: transparent;
-  border: 2px solid #ff4757;
-  color: #ff4757;
-}
+        .forgot-buttons .cancel {
+        background: transparent;
+        border: 2px solid #ff4757;
+        color: #ff4757;
+        }
 
-.forgot-buttons .cancel:hover {
-  background: #ff4757;
-  color: white;
-}
+        .forgot-buttons .cancel:hover {
+        background: #ff4757;
+        color: white;
+        }
 
-.forgot-status {
-  margin-top: 10px;
-  font-size: 0.9rem;
-}
-/* Toast Notification (shared across pages) */
-.toast {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: #2464D7;
-  color: white;
-  padding: 15px 25px;
-  border-radius: 8px;
-  font-weight: bold;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.4s ease;
-  z-index: 9999;
-  box-shadow: 0 5px 20px rgba(36, 100, 215, 0.3);
-}
-.toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+        .forgot-status {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        }
+        /* Toast Notification (shared across pages) */
+        .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #2464D7;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        font-weight: bold;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.4s ease;
+        z-index: 9999;
+        box-shadow: 0 5px 20px rgba(36, 100, 215, 0.3);
+        }
+        .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+        }
 
     </style>
 </head>
@@ -770,9 +779,9 @@
 
                         <div class="form-group">
                             <label for="loginPassword">Password</label>
-                            <div style="position: relative;">
+                            <div class="password-wrapper">
                                 <input type="password" id="loginPassword" placeholder="Enter your password" required>
-                                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">👁️</button>
+                                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">Show</button>
                             </div>
                         </div>
 
@@ -829,16 +838,16 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="signupPassword">Password</label>
-                                <div style="position: relative;">
+                                <div class="password-wrapper">
                                     <input type="password" id="signupPassword" placeholder="Create password" required>
-                                    <button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)">👁️</button>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)">Show</button>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label for="confirmPassword">Confirm Password</label>
-                                <div style="position: relative;">
+                                <div class="password-wrapper">
                                     <input type="password" id="confirmPassword" placeholder="Confirm password" required>
-                                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)">👁️</button>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)">Show</button>
                                 </div>
                             </div>
                         </div>
@@ -911,13 +920,13 @@ function switchTab(tab, clickedButton) {
 
 // ======================== TOGGLE PASSWORD ========================
 function togglePassword(inputId, button) {
-    const input = document.getElementById(inputId);
-    if (input.type === 'password') {
-        input.type = 'text';
-        button.textContent = '🙈';
+    var input = document.getElementById(inputId);
+    if (input.type == "password") {
+        input.type = "text";
+        button.textContent = "Hide";
     } else {
-        input.type = 'password';
-        button.textContent = '👁️';
+        input.type = "password";
+        button.textContent = "Show";
     }
 }
 
@@ -948,7 +957,7 @@ function handleLogin(event) {
             showSuccess('Login successful! Redirecting...');
 
             setTimeout(() => {
-                window.location.href = "profile.html";
+                window.location.href = "Profile.html";
             }, 1500);
         } else {
             showError('Invalid email or password.');
@@ -1064,7 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ✅ Auto redirect if already logged in
     if (localStorage.getItem("isLoggedIn") === "true") {
-        window.location.href = "profile.html";
+        window.location.href = "Profile.html";
     }
 
     const signupTab = document.getElementById('signupTab');
