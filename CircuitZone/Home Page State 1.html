@@ -331,7 +331,7 @@ nav a:hover, nav a.active {
       grid.innerHTML = PRODUCTS.map(p => {
         const badge = p.badge ? `<div class="product-badge">${escapeHtml(p.badge)}</div>` : '';
         const desc = escapeHtml((p.description||'').substring(0,140));
-        const img = `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null; this.src='fallback.png'">`;
+        const img = `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" >`;
         return `
           <article class="product-card" data-id="${p.id}" onclick="openProductDetail(${p.id})" role="button" aria-label="Open ${escapeHtml(p.name)}">
             ${badge}

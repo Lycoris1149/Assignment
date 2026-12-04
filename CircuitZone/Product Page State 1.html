@@ -389,7 +389,7 @@ nav a:hover, nav a.active {
         const origPrice = product.originalPrice ? `<span class="price-original">RM${Number(product.originalPrice).toFixed(2)}</span>` : '';
         const featuresHtml = (product.features || []).map(f => `<span class="feature-tag">${escapeHtml(f)}</span>`).join('');
         const stars = '★'.repeat(Math.floor(product.rating || 0)) + '☆'.repeat(5 - Math.floor(product.rating || 0));
-        const imageHtml = product.image ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" onerror="this.onerror=null;this.src='fallback.png'">` : `<div style="font-size:48px">${escapeHtml(product.icon||'')}</div>`;
+        const imageHtml = product.image ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" >` : `<div style="font-size:48px">${escapeHtml(product.icon||'')}</div>`;
 
         return `
           <div class="product-card" data-category="${escapeHtml(product.category)}" onclick="openProductDetails(${product.id})">

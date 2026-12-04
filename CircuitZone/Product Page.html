@@ -330,7 +330,7 @@
           <div class="product-card" data-category="${escapeHtml(product.category)}" onclick="(function(){ localStorage.setItem('selectedProduct', ${product.id}); window.location.href='product detail.html'; })()">
             ${badgeHtml}
             <div class="product-image">
-              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" onerror="this.onerror=null; this.src='fallback.png'">
+              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" >
             </div>
             <div class="product-category">${escapeHtml(product.category)}</div>
             <h3>${escapeHtml(product.name)}</h3>

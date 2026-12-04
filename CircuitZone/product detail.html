@@ -1138,10 +1138,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainImageEl = $id('mainImage');
   if(mainImageEl){
     mainImageEl.innerHTML = `
-      <img src="${product.image}" 
+        <img src="${product.image}" 
            alt="${product.name}" 
            style="width:100%;height:100%;object-fit:cover;border-radius:20px;"
-           onerror="this.src='fallback.png'">
+        >
     `;
   }
 
@@ -1182,11 +1182,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const div = document.createElement('div');
     div.className = 'thumbnail active';
     div.innerHTML = `
-      <img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.src='fallback.png'">
+      <img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
     `;
     div.addEventListener('click', () => {
       if(mainImageEl){
-        mainImageEl.innerHTML = `<img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" onerror="this.src='fallback.png'">`;
+        mainImageEl.innerHTML = `<img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" >`;
       }
     });
     thumbContainer.appendChild(div);

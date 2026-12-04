@@ -560,7 +560,7 @@ nav a:hover, nav a.active {
         const badge = p.badge ? `<div class="product-badge">${escapeHtml(p.badge)}</div>` : '';
         // ensure truncated description to avoid very tall cards; keep consistent card height using min-height in CSS
         const desc = escapeHtml(p.description || '').substring(0,140);
-        const imgTag = `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='fallback.png'">`;
+        const imgTag = `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" >`;
         return `
           <article class="product-card" data-id="${p.id}" onclick="openProductDetail(${p.id})" role="button" aria-label="Open ${escapeHtml(p.name)}">
             ${badge}
