@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitZone — Gaming &amp; Tech Store Malaysia</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(36, 100, 215, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(58, 127, 255, 0.1) 0%, transparent 60%),
+        linear-gradient(135deg, #000 0%, #0a0a14 50%, #060610 100%);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(36, 100, 215, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 100, 215, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      right: 10%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(36, 100, 215, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 40px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #2464D7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: #2464D7;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      margin: 0 0 20px;
+      max-width: 640px;
+    }
+
+    .hero h1 span {
+      color: #2464D7;
+    }
+
+    .hero-sub {
+      color: #C0D6FD;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: #2464D7;
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-hero-primary:hover {
+      background: #3a7eff;
+      transform: translateY(-2px);
+    }
+
+    .btn-hero-outline {
+      background: transparent;
+      color: #C0D6FD;
+      border: 1px solid rgba(192, 214, 253, 0.3);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-hero-outline:hover {
+      border-color: #C0D6FD;
+      color: #fff;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(36, 100, 215, 0.15);
+    }
+
+    .hero-stat-num {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: #C0D6FD;
+      letter-spacing: 0.3px;
+    }
+
+    /* ---- Categories ---- */
+    .page-section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #2464D7;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 36px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .cat-card {
+      background: #111;
+      border: 1px solid rgba(36, 100, 215, 0.18);
+      border-radius: 14px;
+      padding: 28px 22px;
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      display: block;
+    }
+
+    .cat-card:hover {
+      border-color: #2464D7;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(36, 100, 215, 0.15);
+    }
+
+    .cat-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .cat-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .cat-count {
+      font-size: 0.8rem;
+      color: #C0D6FD;
+    }
+
+    /* ---- Featured products ---- */
+    .featured-section {
+      border-top: 1px solid rgba(36, 100, 215, 0.1);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .section-header-row a {
+      color: #2464D7;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .section-header-row a:hover {
+      color: #3a7eff;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #111;
+      border: 1px solid rgba(36, 100, 215, 0.15);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      border-color: #2464D7;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(36, 100, 215, 0.16);
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, #0d1a33, #1a2a4a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      border-bottom: 1px solid rgba(36, 100, 215, 0.1);
+    }
+
+    .product-info {
+      padding: 18px 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: #C0D6FD;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2464D7;
+    }
+
+    .btn-add-cart {
+      background: #2464D7;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-add-cart:hover {
+      background: #3a7eff;
+    }
+
+    /* ---- Why us ---- */
+    .why-section {
+      border-top: 1px solid rgba(36, 100, 215, 0.1);
+      background: #080810;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: #111;
+      border: 1px solid rgba(36, 100, 215, 0.15);
+      border-radius: 14px;
+      padding: 32px 26px;
+      transition: border-color 0.25s;
+    }
+
+    .why-card:hover {
+      border-color: rgba(36, 100, 215, 0.5);
+    }
+
+    .why-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .why-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .why-desc {
+      font-size: 0.85rem;
+      color: #C0D6FD;
+      line-height: 1.65;
+    }
+
+    /* ---- CTA band ---- */
+    .cta-section {
+      border-top: 1px solid rgba(36, 100, 215, 0.1);
+    }
+
+    .cta-inner {
+      background: linear-gradient(135deg, rgba(36, 100, 215, 0.1) 0%, rgba(36, 100, 215, 0.04) 100%);
+      border: 1px solid rgba(36, 100, 215, 0.2);
+      border-radius: 18px;
+      padding: 56px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .cta-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 10px;
+    }
+
+    .cta-text p {
+      color: #C0D6FD;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #2464D7;
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.35s ease;
+      z-index: 9999;
+      box-shadow: 0 4px 18px rgba(36, 100, 215, 0.4);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.4rem; }
+      .hero-content { padding: 0 20px; }
+      .page-section { padding: 56px 20px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; }
+      .cta-inner { flex-direction: column; align-items: flex-start; padding: 36px 28px; }
+      .cta-btns { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">Malaysia's Gaming &amp; Tech Store</div>
+        <h1>Gear up.<br><span>Play harder.</span></h1>
+        <p class="hero-sub">
+          Genuine hardware, competitive prices, fast delivery nationwide.
+          Everything from GPUs and peripherals to everyday tech — all in one place.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" onclick="window.location.href='Product_Page.html'">Shop now</button>
+          <button class="btn-hero-outline" onclick="window.location.href='About_Us.html'">Our story</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">10K+</div>
+            <div class="hero-stat-label">Customers served</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Products listed</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">99.9%</div>
+            <div class="hero-stat-label">Uptime</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="page-section">
+      <div class="section-eyebrow">Browse by category</div>
+      <h2 class="section-heading">What are you looking for?</h2>
+      <div class="categories-grid">
+        <a class="cat-card" href="Product_Page.html">
+          <span class="cat-icon">🎧</span>
+          <div class="cat-name">Audio</div>
+          <div class="cat-count">Headsets &amp; earbuds</div>
+        </a>
+        <a class="cat-card" href="Product_Page.html">
+          <span class="cat-icon">⌨️</span>
+          <div class="cat-name">Peripherals</div>
+          <div class="cat-count">Keyboards, mice &amp; pads</div>
+        </a>
+        <a class="cat-card" href="Product_Page.html">
+          <span class="cat-icon">💻</span>
+          <div class="cat-name">Laptops</div>
+          <div class="cat-count">Gaming &amp; workstations</div>
+        </a>
+        <a class="cat-card" href="Product_Page.html">
+          <span class="cat-icon">⚙️</span>
+          <div class="cat-name">Components</div>
+          <div class="cat-count">CPUs, GPUs &amp; more</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="page-section featured-section">
+      <div class="section-header-row">
+        <div>
+          <div class="section-eyebrow">Hand-picked</div>
+          <h2 class="section-heading" style="margin-bottom:0">Featured products</h2>
+        </div>
+        <a href="Product_Page.html">View all →</a>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-thumb">🎧</div>
+          <div class="product-info">
+            <div class="product-name">Gaming Headphones X900</div>
+            <p class="product-desc">Surround sound headset with noise-cancelling mic and RGB lighting.</p>
+            <div class="product-footer">
+              <div class="product-price">RM259.99</div>
+              <button class="btn-add-cart" onclick="addToCart('Gaming Headphones X900', 259.99)">Add to cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb">⌨️</div>
+          <div class="product-info">
+            <div class="product-name">Mechanical Keyboard K75</div>
+            <p class="product-desc">Compact RGB mechanical keyboard with blue switches.</p>
+            <div class="product-footer">
+              <div class="product-price">RM189.99</div>
+              <button class="btn-add-cart" onclick="addToCart('Mechanical Keyboard K75', 189.99)">Add to cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb">🖱️</div>
+          <div class="product-info">
+            <div class="product-name">Gaming Mouse G502X</div>
+            <p class="product-desc">Ultra-precise mouse with adjustable DPI and ergonomic build.</p>
+            <div class="product-footer">
+              <div class="product-price">RM149.99</div>
+              <button class="btn-add-cart" onclick="addToCart('Gaming Mouse G502X', 149.99)">Add to cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-thumb">💻</div>
+          <div class="product-info">
+            <div class="product-name">Gaming Laptop Legion 7</div>
+            <p class="product-desc">RTX 4070 graphics, 240Hz display, 1TB SSD.</p>
+            <div class="product-footer">
+              <div class="product-price">RM6,999.99</div>
+              <button class="btn-add-cart" onclick="addToCart('Gaming Laptop Legion 7', 6999.99)">Add to cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Why CircuitZone -->
+    <div class="why-section">
+      <div class="page-section">
+        <div class="section-eyebrow">Why us</div>
+        <h2 class="section-heading">Built different</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">✅</div>
+            <div class="why-title">100% genuine products</div>
+            <p class="why-desc">Every item is sourced directly from authorised distributors. No grey-market, no fakes.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🚚</div>
+            <div class="why-title">Fast delivery nationwide</div>
+            <p class="why-desc">Orders dispatched within 24 hours. Free shipping on orders above RM150.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔒</div>
+            <div class="why-title">Secure checkout</div>
+            <p class="why-desc">FPX, credit card, and e-wallet support with bank-grade encryption on every transaction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="page-section">
+        <div class="cta-inner">
+          <div class="cta-text">
+            <h2>Ready to build your setup?</h2>
+            <p>Browse 500+ products across gaming, components, and everyday tech.</p>
+          </div>
+          <div class="cta-btns">
+            <button class="btn-hero-primary" onclick="window.location.href='Product_Page.html'">Shop now</button>
+            <button class="btn-hero-outline" onclick="window.location.href='Sign_Up_Log_In_Page.html'">Create account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function loadPartial(id, file) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      fetch(file)
+        .then(function(r) { return r.text(); })
+        .then(function(html) {
+          el.innerHTML = html;
+          el.querySelectorAll('script').forEach(function(old) {
+            var s = document.createElement('script');
+            if (old.src) { s.src = old.src; } else { s.textContent = old.textContent; }
+            document.head.appendChild(s);
+            old.remove();
+          });
+        })
+        .catch(function(e) { console.warn(e); });
+    }
+
+    loadPartial('header-placeholder', 'header.html');
+    loadPartial('footer-placeholder', 'footer.html');
+
+    function addToCart(name, price) {
+      var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      var existing = cart.find(function(i) { return i.name === name; });
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ name: name, price: price, quantity: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      var total = cart.reduce(function(s, i) { return s + (i.quantity || 1); }, 0);
+      var el = document.getElementById('cartCount');
+      if (el) el.textContent = total;
+
+      showToast(name + ' added to cart!');
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 2500);
+    }
+
+    function performSearch() {
+      var input = document.getElementById('searchInput');
+      var q = input ? input.value.trim() : '';
+      if (q) {
+        localStorage.setItem('searchQuery', q);
+        window.location.href = 'Product_Page.html';
+      } else {
+        alert('Please enter a product name to search.');
+      }
+    }
+  </script>
+
+</body>
+</html>
