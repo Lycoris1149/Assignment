@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CircuitZone - Sign In</title>
+    <link rel="stylesheet" href="external-css.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d0d0d;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .page-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: calc(100vh - 82px);
+        }
+
+        .brand-panel {
+            background: #111;
+            border-right: 1px solid #1e1e1e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(36,100,215,0.12) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .brand-panel::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(36,100,215,0.08) 0%, transparent 70%);
+            bottom: -60px;
+            right: -60px;
+            pointer-events: none;
+        }
+
+        .brand-tagline {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #2464D7;
+            margin-bottom: 24px;
+        }
+
+        .brand-headline {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .brand-headline span {
+            color: #2464D7;
+        }
+
+        .brand-desc {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.7;
+            max-width: 380px;
+            margin-bottom: 48px;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .brand-feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.65);
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2464D7;
+            flex-shrink: 0;
+        }
+
+        .brand-panel-footer {
+            margin-top: 56px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .form-panel {
+            background: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 56px;
+            overflow-y: auto;
+        }
+
+        .form-inner {
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .form-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #2464D7;
+            margin-bottom: 10px;
+        }
+
+        .form-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 32px;
+        }
+
+        .tab-row {
+            display: flex;
+            background: #161616;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.4);
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: #2464D7;
+            color: #fff;
+        }
+
+        .success-message {
+            background: rgba(46,213,115,0.1);
+            border: 1px solid rgba(46,213,115,0.3);
+            color: #2ed573;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.visible { display: block; }
+
+        .error-message {
+            background: rgba(255,71,87,0.1);
+            border: 1px solid rgba(255,71,87,0.3);
+            color: #ff4757;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.visible { display: block; }
+
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 7px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            background: #161616;
+            border: 1px solid #222;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease;
+            outline: none;
+            appearance: none;
+        }
+
+        .form-group input::placeholder { color: rgba(255,255,255,0.2); }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2464D7;
+        }
+
+        .form-group input.input-error { border-color: #ff4757; }
+        .form-group input.input-success { border-color: #2ed573; }
+
+        .input-wrap { position: relative; }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle:hover { color: #2464D7; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            accent-color: #2464D7;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .checkbox-group label a {
+            color: #2464D7;
+            text-decoration: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2464D7;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
+        }
+
+        .submit-btn:hover {
+            background: #3a7eff;
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0 20px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #1e1e1e;
+        }
+
+        .divider span {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.25);
+            white-space: nowrap;
+        }
+
+        .social-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .social-btn {
+            background: #161616;
+            border: 1px solid #222;
+            color: rgba(255,255,255,0.6);
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-btn:hover {
+            border-color: #2464D7;
+            color: #fff;
+        }
+
+        .forgot-link {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 18px;
+        }
+
+        .forgot-link a {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.35);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-link a:hover { color: #2464D7; }
+
+        .switch-link {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.35);
+            margin-top: 4px;
+        }
+
+        .switch-link a {
+            color: #2464D7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .field-feedback {
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        .feedback-error { color: #ff4757; }
+        .feedback-success { color: #2ed573; }
+
+        .forgot-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .forgot-content {
+            background: #161616;
+            border: 1px solid #2464D7;
+            border-radius: 14px;
+            padding: 36px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .forgot-content h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .forgot-content p {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .forgot-content input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0d0d0d;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border-color 0.2s ease;
+        }
+
+        .forgot-content input:focus { border-color: #2464D7; }
+
+        .forgot-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .forgot-buttons button {
+            flex: 1;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-send {
+            background: #2464D7;
+            color: #fff;
+        }
+
+        .btn-send:hover { background: #3a7eff; }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid #333;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .btn-cancel:hover { border-color: #ff4757; color: #ff4757; }
+
+        .forgot-status { margin-top: 12px; font-size: 0.85rem; text-align: center; }
+        .status-error { color: #ff4757; }
+        .status-info { color: rgba(255,255,255,0.5); }
+        .status-success { color: #2ed573; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2464D7;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.35s ease;
+            z-index: 9999;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        footer {
+            background: #111;
+            border-top: 1px solid #1a1a1a;
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.25);
+            font-size: 0.82rem;
+        }
+
+        footer a { color: rgba(255,255,255,0.3); text-decoration: none; }
+        footer a:hover { color: #2464D7; }
+
+        @media (max-width: 860px) {
+            .page-wrap { grid-template-columns: 1fr; }
+            .brand-panel { display: none; }
+            .form-panel { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+            <g>
+                <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+                <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750" points="70,70 150,50 130,130 50,150"></polygon>
+                <polygon stroke-width="1" fill="url(#g1)" points="100,70 150,100 100,130 50,100"></polygon>
+                <defs>
+                    <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="g1">
+                        <stop stop-color="#1e2026" offset="20%"></stop>
+                        <stop stop-color="#414750" offset="60%"></stop>
+                    </linearGradient>
+                    <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="g2">
+                        <stop stop-color="#d3a51000" offset="20%"></stop>
+                        <stop stop-color="#d3a51054" offset="100%"></stop>
+                    </linearGradient>
+                    <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="g3">
+                        <stop stop-color="#d3a51000" offset="20%"></stop>
+                        <stop stop-color="#d3a51054" offset="100%"></stop>
+                    </linearGradient>
+                </defs>
+                <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+                <polygon transform="translate(20, 31)" fill="url(#g2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+                <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+                <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#g3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+                <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+                <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+            </g>
+        </svg>
+        CircuitZone
+    </div>
+
+    <nav>
+        <a href="Home Page.html" class="nav-link">Home</a>
+        <a href="About Us.html" class="nav-link">About Us</a>
+        <a href="Product Page.html" class="nav-link">Products</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="search-bar">
+            <input type="text" placeholder="Search products..." id="searchInput">
+            <button class="search-btn" onclick="performSearch()">🔍</button>
+        </div>
+        <button class="cart-btn" onclick="window.location.href='Cart.html'">
+            🛒 Cart
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="auth-btn" onclick="window.location.href='profile.html'">👤 Profile</button>
+    </div>
+</header>
+
+<div class="page-wrap">
+    <div class="brand-panel">
+        <p class="brand-tagline">CircuitZone Members</p>
+        <h1 class="brand-headline">Your tech<br>universe <span>starts here.</span></h1>
+        <p class="brand-desc">Join thousands of Malaysian gamers and tech enthusiasts who shop smarter with CircuitZone. Exclusive deals, faster checkout, order tracking — all in one place.</p>
+        <div class="brand-features">
+            <div class="brand-feature">
+                <div class="feature-dot"></div>
+                <span>Track all your orders in real time</span>
+            </div>
+            <div class="brand-feature">
+                <div class="feature-dot"></div>
+                <span>Save wishlists and get back-in-stock alerts</span>
+            </div>
+            <div class="brand-feature">
+                <div class="feature-dot"></div>
+                <span>Member-only flash sales every week</span>
+            </div>
+            <div class="brand-feature">
+                <div class="feature-dot"></div>
+                <span>One-click reorder on your favourites</span>
+            </div>
+        </div>
+        <p class="brand-panel-footer">&copy; 2025 CircuitZone Sdn Bhd</p>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-inner">
+            <p class="form-eyebrow">Member portal</p>
+            <h2 class="form-title">Welcome back</h2>
+            <p class="form-subtitle">Sign in to your account or create a new one</p>
+
+            <div class="tab-row">
+                <button class="tab-btn" id="loginTab" onclick="switchTab('login', this)">Sign in</button>
+                <button class="tab-btn active" id="signupTab" onclick="switchTab('signup', this)">Create account</button>
+            </div>
+
+            <div class="success-message" id="successMessage"></div>
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="auth-form" id="loginForm">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="ahmad@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">👁️</button>
+                        </div>
+                    </div>
+                    <div class="forgot-link">
+                        <a href="#forgot" onclick="showForgotPassword()">Forgot password?</a>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Keep me signed in</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Sign in</button>
+                </form>
+                <div class="divider"><span>or continue with</span></div>
+                <div class="social-row">
+                    <button class="social-btn google">🔍 Google</button>
+                    <button class="social-btn facebook">📘 Facebook</button>
+                </div>
+                <p class="switch-link">No account? <a href="#" onclick="switchTab('signup', document.getElementById('signupTab'))">Create one</a></p>
+            </div>
+
+            <div class="auth-form active" id="signupForm">
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First name</label>
+                            <input type="text" id="firstName" placeholder="Ahmad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last name</label>
+                            <input type="text" id="lastName" placeholder="Ali" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" placeholder="ahmad@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" placeholder="+60 12-345 6789">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <div class="input-wrap">
+                                <input type="password" id="signupPassword" placeholder="••••••••" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm password</label>
+                            <div class="input-wrap">
+                                <input type="password" id="confirmPassword" placeholder="••••••••" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)">👁️</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" required>
+                            <option value="">Select country</option>
+                            <option value="MY" selected>Malaysia</option>
+                            <option value="SG">Singapore</option>
+                            <option value="TH">Thailand</option>
+                            <option value="ID">Indonesia</option>
+                            <option value="PH">Philippines</option>
+                            <option value="VN">Vietnam</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a></label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">Send me deals, restocks and member offers</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Create account</button>
+                </form>
+                <div class="divider"><span>or sign up with</span></div>
+                <div class="social-row">
+                    <button class="social-btn google">🔍 Google</button>
+                    <button class="social-btn facebook">📘 Facebook</button>
+                </div>
+                <p class="switch-link">Already have an account? <a href="#" onclick="switchTab('login', document.getElementById('loginTab'))">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="forgot-modal" id="forgotModal">
+    <div class="forgot-content">
+        <h3>Reset your password</h3>
+        <p>Enter the email linked to your account and we'll send a reset link.</p>
+        <input type="email" id="forgotEmail" placeholder="your@email.com">
+        <div class="forgot-buttons">
+            <button class="btn-send" onclick="sendResetLink()">Send link</button>
+            <button class="btn-cancel" onclick="closeForgotModal()">Cancel</button>
+        </div>
+        <div class="forgot-status" id="forgotStatus"></div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 CircuitZone | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms</a> | <a href="#support">Support</a></p>
+</footer>
+
+<script>
+var currentTab = 'signup';
+
+function switchTab(tab, clickedBtn) {
+    currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(function(btn) { btn.classList.remove('active'); });
+    if (clickedBtn) clickedBtn.classList.add('active');
+    document.querySelectorAll('.auth-form').forEach(function(form) { form.classList.remove('active'); });
+    var target = document.getElementById(tab + 'Form');
+    if (target) target.classList.add('active');
+    hideMessages();
+}
+
+function togglePassword(inputId, btn) {
+    var input = document.getElementById(inputId);
+    if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+    } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+    }
+}
+
+function getUsers() {
+    return JSON.parse(localStorage.getItem('czUsers') || '[]');
+}
+
+function saveUsers(users) {
+    localStorage.setItem('czUsers', JSON.stringify(users));
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+
+    var email = document.getElementById('loginEmail').value.trim();
+    var password = document.getElementById('loginPassword').value;
+
+    if (!email || !password) {
+        showError('Please fill in all required fields.');
+        return;
+    }
+
+    var submitBtn = event.target.querySelector('.submit-btn');
+    var originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Signing in...';
+    submitBtn.disabled = true;
+
+    setTimeout(function() {
+        var users = getUsers();
+        var match = null;
+
+        for (var i = 0; i < users.length; i++) {
+            if (users[i].email === email && users[i].password === password) {
+                match = users[i];
+                break;
+            }
+        }
+
+        if (match) {
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('activeUser', JSON.stringify(match));
+            showSuccess('Login successful! Redirecting...');
+            setTimeout(function() { window.location.href = 'Profile.html'; }, 1500);
+        } else {
+            showError('Invalid email or password.');
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    }, 1000);
+}
+
+function handleSignup(event) {
+    event.preventDefault();
+
+    var firstName = document.getElementById('firstName').value.trim();
+    var lastName = document.getElementById('lastName').value.trim();
+    var email = document.getElementById('signupEmail').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var password = document.getElementById('signupPassword').value;
+    var confirmPassword = document.getElementById('confirmPassword').value;
+    var country = document.getElementById('country').value;
+    var agreeTerms = document.getElementById('agreeTerms').checked;
+
+    if (!firstName || !lastName || !email || !password) {
+        showError('Please fill in all required fields.');
+        return;
+    }
+    if (password !== confirmPassword) {
+        showError('Passwords do not match.');
+        return;
+    }
+    if (password.length < 6) {
+        showError('Password must be at least 6 characters.');
+        return;
+    }
+    if (!agreeTerms) {
+        showError('Please agree to the Terms of Service.');
+        return;
+    }
+
+    var users = getUsers();
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].email === email) {
+            showError('An account with this email already exists.');
+            return;
+        }
+    }
+
+    var newUser = { firstName: firstName, lastName: lastName, email: email, phone: phone, password: password, country: country };
+    users.push(newUser);
+    saveUsers(users);
+
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('activeUser', JSON.stringify(newUser));
+
+    showSuccess('Account created successfully! Redirecting...');
+    event.target.reset();
+    setTimeout(function() { window.location.href = 'Profile.html'; }, 1500);
+}
+
+function validatePhone(phone) {
+    return /^(\+?60|0)[0-9]{9,11}$/.test(phone.trim());
+}
+
+function showForgotPassword() {
+    document.getElementById('forgotModal').style.display = 'flex';
+    document.getElementById('forgotStatus').textContent = '';
+    document.getElementById('forgotEmail').value = '';
+}
+
+function closeForgotModal() {
+    document.getElementById('forgotModal').style.display = 'none';
+}
+
+function sendResetLink() {
+    var email = document.getElementById('forgotEmail').value.trim();
+    var status = document.getElementById('forgotStatus');
+
+    if (!email || !email.includes('@')) {
+        status.textContent = '❌ Please enter a valid email address.';
+        status.className = 'forgot-status status-error';
+        return;
+    }
+
+    status.textContent = '⏳ Sending reset link...';
+    status.className = 'forgot-status status-info';
+
+    setTimeout(function() {
+        status.textContent = '✅ Reset link sent! Check your inbox.';
+        status.className = 'forgot-status status-success';
+        setTimeout(closeForgotModal, 2000);
+    }, 1500);
+}
+
+function showToast(msg) {
+    var toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    setTimeout(function() { toast.classList.add('show'); }, 100);
+    setTimeout(function() {
+        toast.classList.remove('show');
+        setTimeout(function() { toast.remove(); }, 500);
+    }, 2500);
+}
+
+function showSuccess(message) {
+    hideMessages();
+    var el = document.getElementById('successMessage');
+    el.textContent = message;
+    el.classList.add('visible');
+}
+
+function showError(message) {
+    hideMessages();
+    var el = document.getElementById('errorMessage');
+    el.textContent = message;
+    el.classList.add('visible');
+}
+
+function hideMessages() {
+    document.getElementById('successMessage').classList.remove('visible');
+    document.getElementById('errorMessage').classList.remove('visible');
+}
+
+function performSearch() {
+    var query = document.getElementById('searchInput').value.trim();
+    if (query) {
+        localStorage.setItem('searchQuery', query);
+        window.location.href = 'Product Page State 1.html';
+    } else {
+        showToast('Please enter a product name to search.');
+    }
+}
+
+function updateHeaderCounts() {
+    var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    var total = cart.reduce(function(sum, item) { return sum + (item.quantity || 1); }, 0);
+    var el = document.getElementById('cartCount');
+    if (el) el.textContent = total;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+        window.location.href = 'Profile.html';
+        return;
+    }
+
+    updateHeaderCounts();
+
+    var signupTab = document.getElementById('signupTab');
+    if (signupTab) switchTab('signup', signupTab);
+
+    var passwordInput = document.getElementById('signupPassword');
+    var confirmInput = document.getElementById('confirmPassword');
+    var phoneInput = document.getElementById('phone');
+
+    var passwordFeedback = document.createElement('div');
+    passwordFeedback.className = 'field-feedback';
+    confirmInput.parentNode.parentNode.appendChild(passwordFeedback);
+
+    var phoneFeedback = document.createElement('div');
+    phoneFeedback.className = 'field-feedback';
+    phoneInput.parentNode.appendChild(phoneFeedback);
+
+    function checkPasswords() {
+        if (!confirmInput.value) {
+            passwordFeedback.textContent = '';
+            confirmInput.className = '';
+        } else if (confirmInput.value !== passwordInput.value) {
+            passwordFeedback.textContent = '❌ Passwords do not match';
+            passwordFeedback.className = 'field-feedback feedback-error';
+            confirmInput.className = 'input-error';
+        } else {
+            passwordFeedback.textContent = '✅ Passwords match';
+            passwordFeedback.className = 'field-feedback feedback-success';
+            confirmInput.className = 'input-success';
+        }
+    }
+
+    passwordInput.addEventListener('input', checkPasswords);
+    confirmInput.addEventListener('input', checkPasswords);
+
+    phoneInput.addEventListener('input', function() {
+        if (!phoneInput.value) {
+            phoneFeedback.textContent = '';
+            phoneInput.className = '';
+        } else if (!validatePhone(phoneInput.value)) {
+            phoneFeedback.textContent = '❌ Invalid phone number format';
+            phoneFeedback.className = 'field-feedback feedback-error';
+            phoneInput.className = 'input-error';
+        } else {
+            phoneFeedback.textContent = '✅ Valid phone number';
+            phoneFeedback.className = 'field-feedback feedback-success';
+            phoneInput.className = 'input-success';
+        }
+    });
+
+    document.querySelectorAll('.social-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var provider = btn.classList.contains('google') ? 'Google' : 'Facebook';
+            showToast(provider + ' login coming soon!');
+        });
+    });
+});
+</script>
+
+</body>
+</html>
