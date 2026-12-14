@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitZone - My Account</title>
+  <link rel="stylesheet" href="external-css.css">
+  <style>
+    .profile-container {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 32px;
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 50px 40px;
+      align-items: start;
+    }
+
+    .profile-sidebar {
+      background: #151515;
+      border: 1px solid #232323;
+      border-radius: 16px;
+      padding: 28px 20px 20px;
+      position: sticky;
+      top: 110px;
+    }
+
+    .profile-avatar {
+      text-align: center;
+      padding-bottom: 22px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #232323;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2464D7, #5b8def);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .profile-avatar h2 {
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-avatar p {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+
+    .profile-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+
+    .menu-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      background: rgba(36, 100, 215, 0.12);
+      color: #fff;
+    }
+
+    .menu-btn.active {
+      background: #2464D7;
+      color: #fff;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #333;
+      color: #ff6b79;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 71, 87, 0.12);
+      border-color: #ff4757;
+    }
+
+    .profile-content {
+      background: #151515;
+      border: 1px solid #232323;
+      border-radius: 16px;
+      padding: 36px;
+      min-height: 480px;
+    }
+
+    .settings-section {
+      display: none;
+    }
+
+    .settings-section.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .content-title {
+      color: #fff;
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .content-subtitle {
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 30px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: #0f0f0f;
+      border: 1px solid #232323;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .stat-number {
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .block-title {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .details-list {
+      background: #0f0f0f;
+      border: 1px solid #232323;
+      border-radius: 12px;
+      margin-bottom: 32px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #1d1d1d;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-row dt {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.9rem;
+    }
+
+    .detail-row dd {
+      color: #fff;
+      font-size: 0.92rem;
+      margin: 0;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .action-link {
+      background: transparent;
+      border: 1px solid #333;
+      color: #C0D6FD;
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .action-link:hover {
+      border-color: #2464D7;
+      color: #fff;
+      background: rgba(36, 100, 215, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid #262626;
+      border-radius: 10px;
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #2464D7;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: #2464D7;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #3a7eff;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #C0D6FD;
+      border: 1px solid #333;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #2464D7;
+      color: #fff;
+    }
+
+    .saved-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: rgba(36, 100, 215, 0.1);
+      border: 1px solid rgba(36, 100, 215, 0.35);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 26px;
+    }
+
+    .saved-card p {
+      color: #C0D6FD;
+      font-size: 0.92rem;
+    }
+
+    .saved-card strong {
+      color: #fff;
+    }
+
+    .btn-link-danger {
+      background: transparent;
+      border: none;
+      color: #ff6b79;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-link-danger:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .profile-container {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+      }
+
+      .profile-sidebar {
+        position: static;
+      }
+
+      .profile-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .menu-btn {
+        width: auto;
+        flex: 1 1 45%;
+      }
+
+      .profile-content {
+        padding: 24px;
+      }
+
+      .stats-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<link rel="stylesheet" href="external-css.css">
+<style>
+  .user-menu {
+    position: relative;
+  }
+
+  .user-avatar-btn {
+    background: #2464D7;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .user-avatar-btn:hover {
+    background: #3a7eff;
+    transform: translateY(-2px);
+  }
+
+  .user-avatar-btn .avatar-initials {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: #1a1a1a;
+    border: 1px solid #2464D7;
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 2000;
+    overflow: hidden;
+  }
+
+  .user-dropdown.open {
+    display: block;
+  }
+
+  .dropdown-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .dropdown-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .dropdown-email {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(36,100,215,0.15);
+    color: #fff;
+  }
+
+  .dropdown-item.signout {
+    color: #ff4757;
+    border-top: 1px solid #2a2a2a;
+  }
+
+  .dropdown-item.signout:hover {
+    background: rgba(255,71,87,0.1);
+    color: #ff4757;
+  }
+
+  .sign-in-btn {
+    background: transparent;
+    border: 1px solid #2464D7;
+    color: #2464D7;
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+  }
+
+  .sign-in-btn:hover {
+    background: #2464D7;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+</style>
+
+<header>
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+      <g>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750" points="70,70 150,50 130,130 50,150"></polygon>
+        <polygon stroke-width="1" fill="url(#gradiente)" points="100,70 150,100 100,130 50,100"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+            <stop stop-color="#1e2026" offset="20%"></stop>
+            <stop stop-color="#414750" offset="60%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(45 100 100) translate(80, 95)" fill="#ffe4a1" points="5,0 5,5 0,5 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(80, 55)" fill="#ccb069" points="6,0 6,6 0,6 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(70, 80)" fill="#fff" points="2,0 2,2 0,2 0,0"></polygon>
+        <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+        <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+      </g>
+    </svg>
+    CircuitZone
+  </div>
+
+  <nav>
+    <a href="Home Page.html" class="nav-link">Home</a>
+    <a href="About Us.html" class="nav-link">About Us</a>
+    <a href="Product Page.html" class="nav-link">Products</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search products..." id="searchInput">
+      <button class="search-btn" onclick="performSearch()">🔍</button>
+    </div>
+
+    <button class="wishlist-btn" onclick="window.location.href='fav page.html'">❤️ Wishlist</button>
+
+    <button class="cart-btn" onclick="window.location.href='Cart.html'">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div id="authGuest">
+      <button class="sign-in-btn" onclick="window.location.href='signup-login-page.html'">Sign in</button>
+    </div>
+
+    <div class="user-menu" id="authUser" hidden>
+      <button class="user-avatar-btn" id="userAvatarBtn">
+        <span class="avatar-initials" id="userInitials">?</span>
+        <span id="userFirstName">Account</span>
+        ▾
+      </button>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-name" id="dropdownName">—</div>
+          <div class="dropdown-email" id="dropdownEmail">—</div>
+        </div>
+        <a href="Profile.html" class="dropdown-item">👤 My Profile</a>
+        <a href="fav page.html" class="dropdown-item">❤️ Wishlist</a>
+        <a href="Cart.html" class="dropdown-item">🛒 My Cart</a>
+        <button class="dropdown-item signout" id="signOutBtn">↩ Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+(function() {
+  function initHeader() {
+    var isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    var guestEl = document.getElementById('authGuest');
+    var userEl = document.getElementById('authUser');
+
+    if (isLoggedIn) {
+      var user = JSON.parse(localStorage.getItem('activeUser') || '{}');
+      var firstName = user.firstName || 'Account';
+      var lastName = user.lastName || '';
+      var email = user.email || '';
+      var initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+
+      document.getElementById('userInitials').textContent = initials;
+      document.getElementById('userFirstName').textContent = firstName;
+      document.getElementById('dropdownName').textContent = firstName + ' ' + lastName;
+      document.getElementById('dropdownEmail').textContent = email;
+
+      guestEl.hidden = true;
+      userEl.hidden = false;
+    } else {
+      guestEl.hidden = false;
+      userEl.hidden = true;
+    }
+
+    var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    var total = cart.reduce(function(sum, item) { return sum + (item.quantity || 1); }, 0);
+    var cartEl = document.getElementById('cartCount');
+    if (cartEl) cartEl.textContent = total;
+
+    var avatarBtn = document.getElementById('userAvatarBtn');
+    var dropdown = document.getElementById('userDropdown');
+
+    if (avatarBtn) {
+      avatarBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+    }
+
+    document.addEventListener('click', function() {
+      if (dropdown) dropdown.classList.remove('open');
+    });
+
+    var signOutBtn = document.getElementById('signOutBtn');
+    if (signOutBtn) {
+      signOutBtn.addEventListener('click', function() {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('activeUser');
+        window.location.href = 'signup-login-page.html';
+      });
+    }
+
+    var links = document.querySelectorAll('nav .nav-link');
+    var current = window.location.pathname.split('/').pop();
+    links.forEach(function(link) {
+      if (link.getAttribute('href').split('/').pop() === current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader);
+  } else {
+    initHeader();
+  }
+})();
+</script>
+
+
+<div class="profile-container">
+  <aside class="profile-sidebar">
+    <div class="profile-avatar">
+      <div class="avatar" id="avatarInitials">?</div>
+      <h2 id="sideName">—</h2>
+      <p id="sideEmail">—</p>
+    </div>
+
+    <ul class="profile-menu" id="profileMenu">
+      <li><button class="menu-btn active" data-section="overview" type="button">📊 Overview</button></li>
+      <li><button class="menu-btn" data-section="profile" type="button">👤 Profile Settings</button></li>
+      <li><button class="menu-btn" data-section="account" type="button">⚙️ Account Settings</button></li>
+      <li><button class="menu-btn" data-section="billing" type="button">💳 Billing &amp; Payment</button></li>
+    </ul>
+
+    <button class="logout-btn" id="logoutBtn" type="button">🚪 Log out</button>
+  </aside>
+
+  <main class="profile-content">
+
+    <section id="overview" class="settings-section active">
+      <h1 class="content-title" id="welcomeTitle">Account Overview</h1>
+      <p class="content-subtitle">Here's a summary of your CircuitZone account.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number" id="statCartItems">0</div><div class="stat-label">Items in cart</div></div>
+        <div class="stat-card"><div class="stat-number" id="statCartValue">RM0.00</div><div class="stat-label">Cart value</div></div>
+        <div class="stat-card"><div class="stat-number" id="statWishlist">0</div><div class="stat-label">Saved items</div></div>
+      </div>
+
+      <h3 class="block-title">Your details</h3>
+      <dl class="details-list">
+        <div class="detail-row"><dt>Name</dt><dd id="detailName">—</dd></div>
+        <div class="detail-row"><dt>Email</dt><dd id="detailEmail">—</dd></div>
+        <div class="detail-row"><dt>Phone</dt><dd id="detailPhone">—</dd></div>
+        <div class="detail-row"><dt>Country</dt><dd id="detailCountry">—</dd></div>
+      </dl>
+
+      <div class="quick-actions">
+        <a class="action-link" href="Product Page.html">Browse products</a>
+        <a class="action-link" href="Cart.html">View cart</a>
+        <a class="action-link" href="fav page.html">View wishlist</a>
+      </div>
+    </section>
+
+    <section id="profile" class="settings-section">
+      <h1 class="content-title">Profile Settings</h1>
+      <p class="content-subtitle">Manage your personal information.</p>
+
+      <form id="profileForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="+60 12-345 6789">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+          <select id="country">
+            <option value="MY">Malaysia</option>
+            <option value="SG">Singapore</option>
+            <option value="TH">Thailand</option>
+            <option value="ID">Indonesia</option>
+            <option value="PH">Philippines</option>
+            <option value="VN">Vietnam</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bio">Bio</label>
+          <textarea id="bio" placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-primary">Save changes</button>
+          <button type="button" class="btn-secondary" id="profileReset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="account" class="settings-section">
+      <h1 class="content-title">Account Settings</h1>
+      <p class="content-subtitle">Manage how CircuitZone works for you.</p>
+
+      <form id="accountForm">
+        <div class="form-group">
+          <label for="displayName">Display name</label>
+          <input type="text" id="displayName" placeholder="How we should address you">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="en">English</option>
+              <option value="ms">Bahasa Malaysia</option>
+              <option value="zh">中文</option>
+              <option value="ta">தமிழ்</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="timezone">Timezone</label>
+            <select id="timezone">
+              <option value="Asia/Kuala_Lumpur">Asia/Kuala_Lumpur (UTC+8)</option>
+              <option value="Asia/Singapore">Asia/Singapore (UTC+8)</option>
+              <option value="Asia/Bangkok">Asia/Bangkok (UTC+7)</option>
+              <option value="Asia/Jakarta">Asia/Jakarta (UTC+7)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="marketing">Marketing emails</label>
+          <select id="marketing">
+            <option value="enabled">Enabled</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-primary">Save changes</button>
+          <button type="button" class="btn-secondary" id="accountReset">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="billing" class="settings-section">
+      <h1 class="content-title">Billing &amp; Payment</h1>
+      <p class="content-subtitle">Manage your saved payment method and billing address.</p>
+
+      <div class="saved-card" id="savedCard" hidden>
+        <p id="savedCardText"></p>
+        <button type="button" class="btn-link-danger" id="removeCardBtn">Remove card</button>
+      </div>
+
+      <form id="billingForm">
+        <div class="form-group">
+          <label for="cardName">Cardholder name</label>
+          <input type="text" id="cardName" placeholder="Name as on card" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cardNumber">Card number</label>
+          <input type="text" id="cardNumber" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="XXXX XXXX XXXX XXXX">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expiry">Expiry date</label>
+            <input type="month" id="expiry" required>
+          </div>
+          <div class="form-group">
+            <label for="billingAddress">Billing address</label>
+            <input type="text" id="billingAddress" placeholder="Street, City, Postcode" required>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-primary">Save billing info</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>&copy; 2025 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+
+<script>
+var SIGN_IN_PAGE = 'signup-login-page.html';
+
+var countryNames = {
+  MY: 'Malaysia', SG: 'Singapore', TH: 'Thailand', ID: 'Indonesia',
+  PH: 'Philippines', VN: 'Vietnam', OTHER: 'Other'
+};
+
+var user = null;
+
+function byId(id) {
+  return document.getElementById(id);
+}
+
+function readJson(key, fallback) {
+  try {
+    var value = JSON.parse(localStorage.getItem(key));
+    return value === null ? fallback : value;
+  } catch (err) {
+    return fallback;
+  }
+}
+
+function formatPrice(n) {
+  return 'RM' + n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function showToast(msg) {
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.classList.add('show'); }, 100);
+  setTimeout(function() {
+    toast.classList.remove('show');
+    setTimeout(function() { toast.remove(); }, 500);
+  }, 2500);
+}
+
+function performSearch() {
+  var query = byId('searchInput').value.trim();
+  if (!query) {
+    showToast('Please enter a product name to search.');
+    return;
+  }
+  localStorage.setItem('searchQuery', query);
+  window.location.href = 'Product Page.html';
+}
+
+function initials(u) {
+  return ((u.firstName || '').charAt(0) + (u.lastName || '').charAt(0)).toUpperCase() || '?';
+}
+
+function persist(updated) {
+  var oldEmail = user.email;
+  var users = readJson('czUsers', []);
+
+  var taken = users.some(function(u) { return u.email === updated.email && u.email !== oldEmail; });
+  if (taken) return false;
+
+  var index = users.findIndex(function(u) { return u.email === oldEmail; });
+  if (index >= 0) users[index] = updated;
+  else users.push(updated);
+
+  localStorage.setItem('czUsers', JSON.stringify(users));
+  localStorage.setItem('activeUser', JSON.stringify(updated));
+  user = updated;
+  return true;
+}
+
+function syncHeader() {
+  var fullName = (user.firstName + ' ' + user.lastName).trim();
+  var map = {
+    userInitials: initials(user),
+    userFirstName: user.firstName,
+    dropdownName: fullName,
+    dropdownEmail: user.email
+  };
+
+  Object.keys(map).forEach(function(id) {
+    var el = byId(id);
+    if (el) el.textContent = map[id];
+  });
+}
+
+function fillSidebar() {
+  var fullName = (user.firstName + ' ' + user.lastName).trim();
+  byId('avatarInitials').textContent = initials(user);
+  byId('sideName').textContent = fullName;
+  byId('sideEmail').textContent = user.email;
+}
+
+function fillOverview() {
+  var cart = readJson('cart', []);
+  var wishlist = readJson('wishlist', []);
+  var cartItems = cart.reduce(function(sum, i) { return sum + (i.quantity || 1); }, 0);
+  var cartValue = cart.reduce(function(sum, i) { return sum + (Number(i.price) || 0) * (i.quantity || 1); }, 0);
+  var fullName = (user.firstName + ' ' + user.lastName).trim();
+
+  byId('welcomeTitle').textContent = 'Welcome back, ' + (user.displayName || user.firstName) + '!';
+  byId('statCartItems').textContent = cartItems;
+  byId('statCartValue').textContent = formatPrice(cartValue);
+  byId('statWishlist').textContent = wishlist.length;
+
+  byId('detailName').textContent = fullName;
+  byId('detailEmail').textContent = user.email;
+  byId('detailPhone').textContent = user.phone || 'Not added';
+  byId('detailCountry').textContent = countryNames[user.country] || 'Not set';
+}
+
+function fillProfileForm() {
+  byId('firstName').value = user.firstName || '';
+  byId('lastName').value = user.lastName || '';
+  byId('email').value = user.email || '';
+  byId('phone').value = user.phone || '';
+  byId('country').value = user.country || 'MY';
+  byId('bio').value = user.bio || '';
+}
+
+function fillAccountForm() {
+  byId('displayName').value = user.displayName || '';
+  byId('language').value = user.language || 'en';
+  byId('timezone').value = user.timezone || 'Asia/Kuala_Lumpur';
+  byId('marketing').value = user.marketing || 'enabled';
+}
+
+function fillBilling() {
+  var billing = user.billing;
+  var box = byId('savedCard');
+
+  byId('cardNumber').value = '';
+  byId('cardName').value = billing ? billing.cardName : '';
+  byId('expiry').value = billing ? billing.expiry : '';
+  byId('billingAddress').value = billing ? billing.billingAddress : '';
+  byId('cardNumber').required = !billing;
+
+  box.hidden = !billing;
+  if (billing) {
+    byId('savedCardText').textContent = 'Saved card ending in ' + billing.last4 + ' · expires ' + billing.expiry;
+    byId('cardNumber').placeholder = 'Leave blank to keep the saved card';
+  } else {
+    byId('cardNumber').placeholder = 'XXXX XXXX XXXX XXXX';
+  }
+}
+
+function showSection(id) {
+  if (!byId(id)) id = 'overview';
+
+  document.querySelectorAll('.settings-section').forEach(function(s) {
+    s.classList.toggle('active', s.id === id);
+  });
+  document.querySelectorAll('.menu-btn').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.section === id);
+  });
+
+  history.replaceState(null, '', '#' + id);
+}
+
+function saveProfile(e) {
+  e.preventDefault();
+
+  var firstName = byId('firstName').value.trim();
+  var lastName = byId('lastName').value.trim();
+  var email = byId('email').value.trim();
+  var phone = byId('phone').value.trim();
+
+  if (!firstName || !lastName || !email || !email.includes('@')) {
+    showToast('Please fill in your name and a valid email.');
+    return;
+  }
+
+  if (phone && !/^(\+?60|0)[0-9]{9,11}$/.test(phone.replace(/[\s-]/g, ''))) {
+    showToast('That phone number does not look right.');
+    return;
+  }
+
+  var updated = Object.assign({}, user, {
+    firstName: firstName,
+    lastName: lastName,
+    email: email,
+    phone: phone,
+    country: byId('country').value,
+    bio: byId('bio').value.trim()
+  });
+
+  if (!persist(updated)) {
+    showToast('Another account already uses that email.');
+    return;
+  }
+
+  refreshAll();
+  showToast('Profile updated');
+}
+
+function saveAccount(e) {
+  e.preventDefault();
+
+  persist(Object.assign({}, user, {
+    displayName: byId('displayName').value.trim(),
+    language: byId('language').value,
+    timezone: byId('timezone').value,
+    marketing: byId('marketing').value
+  }));
+
+  refreshAll();
+  showToast('Account settings saved');
+}
+
+function saveBilling(e) {
+  e.preventDefault();
+
+  var digits = byId('cardNumber').value.replace(/\D/g, '');
+  var expiry = byId('expiry').value;
+  var last4 = user.billing ? user.billing.last4 : '';
+
+  if (digits) {
+    if (digits.length < 13 || digits.length > 19) {
+      showToast('Card number should be 13 to 19 digits.');
+      return;
+    }
+    last4 = digits.slice(-4);
+  }
+
+  if (!last4) {
+    showToast('Please enter your card number.');
+    return;
+  }
+
+  var now = new Date();
+  var thisMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  if (!expiry || expiry < thisMonth) {
+    showToast('That card has expired.');
+    return;
+  }
+
+  persist(Object.assign({}, user, {
+    billing: {
+      cardName: byId('cardName').value.trim(),
+      last4: last4,
+      expiry: expiry,
+      billingAddress: byId('billingAddress').value.trim()
+    }
+  }));
+
+  fillBilling();
+  showToast('Billing information saved');
+}
+
+function removeCard() {
+  var updated = Object.assign({}, user);
+  delete updated.billing;
+  persist(updated);
+  fillBilling();
+  showToast('Saved card removed');
+}
+
+function logout() {
+  localStorage.removeItem('isLoggedIn');
+  localStorage.removeItem('activeUser');
+  window.location.href = SIGN_IN_PAGE;
+}
+
+function refreshAll() {
+  syncHeader();
+  fillSidebar();
+  fillOverview();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var signedIn = localStorage.getItem('isLoggedIn') === 'true';
+  user = readJson('activeUser', null);
+
+  if (!signedIn || !user || !user.email) {
+    window.location.href = SIGN_IN_PAGE;
+    return;
+  }
+
+  refreshAll();
+  fillProfileForm();
+  fillAccountForm();
+  fillBilling();
+  showSection(window.location.hash.replace('#', ''));
+
+  byId('profileMenu').addEventListener('click', function(e) {
+    var btn = e.target.closest('.menu-btn');
+    if (btn) showSection(btn.dataset.section);
+  });
+
+  byId('profileForm').addEventListener('submit', saveProfile);
+  byId('accountForm').addEventListener('submit', saveAccount);
+  byId('billingForm').addEventListener('submit', saveBilling);
+  byId('profileReset').addEventListener('click', fillProfileForm);
+  byId('accountReset').addEventListener('click', fillAccountForm);
+  byId('removeCardBtn').addEventListener('click', removeCard);
+  byId('logoutBtn').addEventListener('click', logout);
+
+  var input = byId('searchInput');
+  if (input) {
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') performSearch();
+    });
+  }
+});
+</script>
+
+</body>
+</html>
