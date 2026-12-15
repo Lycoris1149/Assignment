@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitZone - Privacy Policy</title>
+  <link rel="stylesheet" href="external-css.css">
+  <style>
+    .policy-hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 40px 10px;
+    }
+
+    .policy-eyebrow {
+      color: #2464D7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .policy-hero h1 {
+      color: #fff;
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+
+    .policy-hero p {
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 640px;
+      line-height: 1.7;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 40px 0;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 110px;
+      background: #151515;
+      border: 1px solid #232323;
+      border-radius: 14px;
+      padding: 18px 14px;
+    }
+
+    .toc-title {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0 10px 10px;
+    }
+
+    .toc a {
+      display: block;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .toc a:hover {
+      color: #fff;
+      background: rgba(36, 100, 215, 0.12);
+    }
+
+    .toc a.current {
+      color: #fff;
+      background: #2464D7;
+    }
+
+    .policy-body {
+      background: #151515;
+      border: 1px solid #232323;
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .policy-section {
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #222;
+      scroll-margin-top: 110px;
+    }
+
+    .policy-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .policy-section h2 {
+      color: #fff;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .policy-section p,
+    .policy-section li {
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.75;
+      font-size: 0.97rem;
+    }
+
+    .policy-section p {
+      margin-bottom: 12px;
+    }
+
+    .policy-section ul {
+      margin: 0 0 12px 20px;
+      padding: 0;
+    }
+
+    .policy-section li {
+      margin-bottom: 6px;
+    }
+
+    .policy-section strong {
+      color: #fff;
+    }
+
+    .policy-section a {
+      color: #5b8def;
+    }
+
+    .policy-note {
+      background: rgba(36, 100, 215, 0.1);
+      border: 1px solid rgba(36, 100, 215, 0.35);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 14px;
+    }
+
+    .policy-note p {
+      margin: 0;
+      color: #C0D6FD;
+    }
+
+    @media (max-width: 860px) {
+      .policy-hero {
+        padding: 40px 20px 0;
+      }
+
+      .policy-hero h1 {
+        font-size: 2rem;
+      }
+
+      .policy-layout {
+        grid-template-columns: 1fr;
+        padding: 30px 20px 0;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .policy-body {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<link rel="stylesheet" href="external-css.css">
+<style>
+  .user-menu {
+    position: relative;
+  }
+
+  .user-avatar-btn {
+    background: #2464D7;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .user-avatar-btn:hover {
+    background: #3a7eff;
+    transform: translateY(-2px);
+  }
+
+  .user-avatar-btn .avatar-initials {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: #1a1a1a;
+    border: 1px solid #2464D7;
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 2000;
+    overflow: hidden;
+  }
+
+  .user-dropdown.open {
+    display: block;
+  }
+
+  .dropdown-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .dropdown-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .dropdown-email {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(36,100,215,0.15);
+    color: #fff;
+  }
+
+  .dropdown-item.signout {
+    color: #ff4757;
+    border-top: 1px solid #2a2a2a;
+  }
+
+  .dropdown-item.signout:hover {
+    background: rgba(255,71,87,0.1);
+    color: #ff4757;
+  }
+
+  .sign-in-btn {
+    background: transparent;
+    border: 1px solid #2464D7;
+    color: #2464D7;
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .sign-in-btn:hover {
+    background: #2464D7;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+</style>
+
+<header>
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+      <g>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750" points="70,70 150,50 130,130 50,150"></polygon>
+        <polygon stroke-width="1" fill="url(#gradiente)" points="100,70 150,100 100,130 50,100"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+            <stop stop-color="#1e2026" offset="20%"></stop>
+            <stop stop-color="#414750" offset="60%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(45 100 100) translate(80, 95)" fill="#ffe4a1" points="5,0 5,5 0,5 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(80, 55)" fill="#ccb069" points="6,0 6,6 0,6 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(70, 80)" fill="#fff" points="2,0 2,2 0,2 0,0"></polygon>
+        <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+        <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+      </g>
+    </svg>
+    CircuitZone
+  </div>
+
+  <nav>
+    <a href="Home Page.html" class="nav-link">Home</a>
+    <a href="About Us.html" class="nav-link">About Us</a>
+    <a href="Product Page.html" class="nav-link">Products</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search products..." id="searchInput">
+      <button class="search-btn" onclick="performSearch()">🔍</button>
+    </div>
+
+    <button class="wishlist-btn" type="button" data-gate="fav page.html" data-reason="view your wishlist">❤️ Wishlist</button>
+
+    <button class="cart-btn" type="button" data-gate="Cart.html" data-reason="view your cart">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div id="authGuest">
+      <a class="sign-in-btn" href="Sign_Up_Log_In_Page.html#login">Sign in</a>
+    </div>
+
+    <div class="user-menu" id="authUser" hidden>
+      <button class="user-avatar-btn" id="userAvatarBtn">
+        <span class="avatar-initials" id="userInitials">?</span>
+        <span id="userFirstName">Account</span>
+        ▾
+      </button>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-name" id="dropdownName">—</div>
+          <div class="dropdown-email" id="dropdownEmail">—</div>
+        </div>
+        <a href="Profile.html" class="dropdown-item">👤 My Profile</a>
+        <a href="fav page.html" class="dropdown-item">❤️ Wishlist</a>
+        <a href="Cart.html" class="dropdown-item">🛒 My Cart</a>
+        <button class="dropdown-item signout" id="signOutBtn">↩ Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="auth-modal" id="authModal" hidden>
+  <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-icon">🔒</div>
+    <h3 id="authModalTitle">Sign in to continue</h3>
+    <p id="authModalText">Please sign in or create an account first.</p>
+    <div class="auth-modal-actions">
+      <a class="auth-modal-primary" id="authModalSignIn" href="Sign_Up_Log_In_Page.html#login">Sign in</a>
+      <a class="auth-modal-secondary" href="Sign_Up_Log_In_Page.html#signup">Create account</a>
+    </div>
+    <button class="auth-modal-close" id="authModalClose" type="button">Not now</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var SIGN_IN_PAGE = 'Sign_Up_Log_In_Page.html';
+  var SAFE_TARGET = /^[\w\-. ]+\.html$/;
+
+  function loggedIn() {
+    return localStorage.getItem('isLoggedIn') === 'true';
+  }
+
+  function rememberTarget(target) {
+    if (SAFE_TARGET.test(target)) sessionStorage.setItem('afterLogin', target);
+  }
+
+  function openAuthPrompt(reason) {
+    document.getElementById('authModalText').textContent = 'Please sign in or create an account to ' + reason + '.';
+    document.getElementById('authModal').hidden = false;
+    document.getElementById('authModalSignIn').focus();
+  }
+
+  function closeAuthPrompt() {
+    document.getElementById('authModal').hidden = true;
+  }
+
+  window.requireLogin = function(target, reason) {
+    if (loggedIn()) return true;
+    rememberTarget(target);
+    openAuthPrompt(reason || 'continue');
+    return false;
+  };
+
+  function initHeader() {
+    var currentPage = decodeURIComponent(window.location.pathname.split('/').pop());
+
+    if (!loggedIn() && document.body.hasAttribute('data-requires-auth')) {
+      rememberTarget(currentPage);
+      window.location.replace(SIGN_IN_PAGE + '#login');
+      return;
+    }
+
+    document.querySelectorAll('[data-gate]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var target = btn.dataset.gate;
+        if (window.requireLogin(target, btn.dataset.reason)) window.location.href = target;
+      });
+    });
+
+    var modal = document.getElementById('authModal');
+    document.getElementById('authModalClose').addEventListener('click', closeAuthPrompt);
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeAuthPrompt();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeAuthPrompt();
+    });
+
+    var isLoggedIn = loggedIn();
+    var guestEl = document.getElementById('authGuest');
+    var userEl = document.getElementById('authUser');
+
+    if (isLoggedIn) {
+      var user = JSON.parse(localStorage.getItem('activeUser') || '{}');
+      var firstName = user.firstName || 'Account';
+      var lastName = user.lastName || '';
+      var email = user.email || '';
+      var initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+
+      document.getElementById('userInitials').textContent = initials;
+      document.getElementById('userFirstName').textContent = firstName;
+      document.getElementById('dropdownName').textContent = firstName + ' ' + lastName;
+      document.getElementById('dropdownEmail').textContent = email;
+
+      guestEl.hidden = true;
+      userEl.hidden = false;
+    } else {
+      guestEl.hidden = false;
+      userEl.hidden = true;
+    }
+
+    var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    var total = cart.reduce(function(sum, item) { return sum + (item.quantity || 1); }, 0);
+    var cartEl = document.getElementById('cartCount');
+    if (cartEl) cartEl.textContent = total;
+
+    var avatarBtn = document.getElementById('userAvatarBtn');
+    var dropdown = document.getElementById('userDropdown');
+
+    if (avatarBtn) {
+      avatarBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+    }
+
+    document.addEventListener('click', function() {
+      if (dropdown) dropdown.classList.remove('open');
+    });
+
+    var signOutBtn = document.getElementById('signOutBtn');
+    if (signOutBtn) {
+      signOutBtn.addEventListener('click', function() {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('activeUser');
+        window.location.href = 'Sign_Up_Log_In_Page.html';
+      });
+    }
+
+    var links = document.querySelectorAll('nav .nav-link');
+    var current = window.location.pathname.split('/').pop();
+    links.forEach(function(link) {
+      if (link.getAttribute('href').split('/').pop() === current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader);
+  } else {
+    initHeader();
+  }
+})();
+</script>
+
+
+<div class="policy-hero">
+  <p class="policy-eyebrow">Legal</p>
+  <h1>Privacy Policy</h1>
+  <p>How CircuitZone handles your personal information. Last updated 14 December 2026.</p>
+</div>
+
+<div class="policy-layout">
+  <aside class="toc" id="toc">
+    <div class="toc-title">On this page</div>
+    <a href="#overview">Overview</a>
+    <a href="#collect">What we collect</a>
+    <a href="#use">How we use it</a>
+    <a href="#storage">Where it is stored</a>
+    <a href="#sharing">Sharing</a>
+    <a href="#rights">Your rights</a>
+    <a href="#security">Security</a>
+    <a href="#children">Children</a>
+    <a href="#changes">Policy changes</a>
+    <a href="#contact">Contact us</a>
+  </aside>
+
+  <main class="policy-body">
+
+    <section class="policy-section" id="overview">
+      <h2>Overview</h2>
+      <p>CircuitZone Sdn Bhd ("CircuitZone", "we", "us") sells gaming gear, PC components and tech accessories to customers in Malaysia and the region. This policy explains what personal information we handle when you use this website, why we need it, and the choices you have.</p>
+      <p>We handle personal data in line with Malaysia's Personal Data Protection Act 2010 (PDPA).</p>
+      <div class="policy-note">
+        <p><strong>The short version:</strong> we only keep what the site needs to work, we never store your full card number or CVV, and we do not sell your personal data.</p>
+      </div>
+    </section>
+
+    <section class="policy-section" id="collect">
+      <h2>What we collect</h2>
+      <p>The information we handle depends on how you use the site:</p>
+      <ul>
+        <li><strong>Account details:</strong> your first and last name, email address, phone number, country and password, which you give us when you create an account.</li>
+        <li><strong>Profile preferences:</strong> optional details you add yourself, such as a display name, bio, language, timezone and your marketing preference.</li>
+        <li><strong>Shopping activity:</strong> the products in your cart and wishlist, and the searches you make on the site.</li>
+        <li><strong>Billing details:</strong> if you choose to save a payment method, we keep the cardholder name, the last four digits of the card, its expiry month and your billing address. We do not keep the full card number or the security code (CVV).</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="use">
+      <h2>How we use it</h2>
+      <ul>
+        <li>To create and run your account, and to keep you signed in.</li>
+        <li>To remember your cart and wishlist between visits.</li>
+        <li>To pre-fill your billing details at checkout if you saved them.</li>
+        <li>To show your name and preferences where you would expect to see them, such as the header menu and your profile page.</li>
+        <li>To send deals, restocks and member offers, but only if you opted in. You can switch this off at any time in Account Settings.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="storage">
+      <h2>Where it is stored</h2>
+      <p>This website keeps your information in your own browser, using your browser's local storage, rather than on a CircuitZone server. That means your account details, cart, wishlist and saved billing summary stay on the device and browser you used.</p>
+      <ul>
+        <li>Logging out ends your session but keeps your account on this device so you can log back in.</li>
+        <li>Clearing your browser data removes everything the site has saved, including your account on this device.</li>
+        <li>Because the data is tied to one browser, it will not appear if you open the site on a different device or browser.</li>
+      </ul>
+      <p>We do not use this storage for advertising or cross-site tracking.</p>
+    </section>
+
+    <section class="policy-section" id="sharing">
+      <h2>Sharing</h2>
+      <p>We do not sell your personal data. We do not share it with third parties for their own marketing. If we later add services that need to pass information on, for example a payment provider or a delivery partner, we will only share what that service needs to do its job and we will update this policy before we do.</p>
+    </section>
+
+    <section class="policy-section" id="rights">
+      <h2>Your rights</h2>
+      <p>Under the PDPA you can ask to see the personal data we hold about you, ask us to correct it, and withdraw your consent to how we use it. Most of this you can do yourself:</p>
+      <ul>
+        <li><strong>See and correct your details:</strong> open <a href="Profile.html">your profile</a> and edit your information in Profile Settings or Account Settings.</li>
+        <li><strong>Remove a saved card:</strong> go to Billing &amp; Payment and choose Remove card.</li>
+        <li><strong>Stop marketing emails:</strong> set Marketing emails to Disabled in Account Settings.</li>
+        <li><strong>Remove everything:</strong> clear this site's data from your browser settings, or contact us and we will help.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="security">
+      <h2>Security</h2>
+      <p>We keep sensitive payment details to a minimum by never storing full card numbers or security codes. Because your information lives in your browser, please keep your device secure, use a screen lock, and log out on shared computers.</p>
+      <p>No website can promise perfect security, so please choose a strong password and do not reuse it elsewhere.</p>
+    </section>
+
+    <section class="policy-section" id="children">
+      <h2>Children</h2>
+      <p>CircuitZone is not aimed at children under 13, and we do not knowingly collect personal data from them. If you think a child has given us their information, contact us and we will remove it.</p>
+    </section>
+
+    <section class="policy-section" id="changes">
+      <h2>Policy changes</h2>
+      <p>We may update this policy when the site or the law changes. The date at the top of this page shows when it was last revised. If a change is significant, we will say so on the site.</p>
+    </section>
+
+    <section class="policy-section" id="contact">
+      <h2>Contact us</h2>
+      <p>Questions about this policy or your personal data? Write to us at <strong>privacy@circuitzone.example</strong> and include the email address on your account so we can find your details.</p>
+      <p>CircuitZone Sdn Bhd, Malaysia.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>&copy; 2025 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+
+<script>
+function showToast(msg) {
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.classList.add('show'); }, 100);
+  setTimeout(function() {
+    toast.classList.remove('show');
+    setTimeout(function() { toast.remove(); }, 500);
+  }, 2500);
+}
+
+function performSearch() {
+  var query = document.getElementById('searchInput').value.trim();
+  if (!query) {
+    showToast('Please enter a product name to search.');
+    return;
+  }
+  localStorage.setItem('searchQuery', query);
+  window.location.href = 'Product Page.html';
+}
+
+function markCurrent(id) {
+  document.querySelectorAll('#toc a').forEach(function(link) {
+    link.classList.toggle('current', link.getAttribute('href') === '#' + id);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var input = document.getElementById('searchInput');
+  if (input) {
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') performSearch();
+    });
+  }
+
+  var sections = document.querySelectorAll('.policy-section');
+  if (!('IntersectionObserver' in window)) return;
+
+  var watcher = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) markCurrent(entry.target.id);
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(function(section) { watcher.observe(section); });
+});
+</script>
+
+</body>
+</html>
