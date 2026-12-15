@@ -157,3 +157,141 @@ footer a:hover {
   text-align: center;
   margin-bottom: 30px;
 }
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #2464D7;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.4s ease;
+  z-index: 9999;
+  box-shadow: 0 5px 20px rgba(36, 100, 215, 0.3);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 15px 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .header-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .search-bar {
+    min-width: 200px;
+  }
+}
+
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 3000;
+}
+
+.auth-modal[hidden] {
+  display: none;
+}
+
+.auth-modal-card {
+  background: #151515;
+  border: 1px solid #2464D7;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  animation: authModalIn 0.25s ease;
+}
+
+@keyframes authModalIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-modal-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+
+.auth-modal-card h3 {
+  color: #fff;
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+}
+
+.auth-modal-card p {
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.auth-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-modal-primary,
+.auth-modal-secondary {
+  display: block;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.auth-modal-primary {
+  background: #2464D7;
+  color: #fff;
+}
+
+.auth-modal-primary:hover {
+  background: #3a7eff;
+}
+
+.auth-modal-secondary {
+  border: 1px solid #333;
+  color: #C0D6FD;
+}
+
+.auth-modal-secondary:hover {
+  border-color: #2464D7;
+  color: #fff;
+}
+
+.auth-modal-close {
+  margin-top: 14px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.auth-modal-close:hover {
+  color: #fff;
+}
