@@ -547,9 +547,9 @@
   </div>
 
   <nav>
-    <a href="Home Page.html" class="nav-link">Home</a>
-    <a href="About Us.html" class="nav-link">About Us</a>
-    <a href="Product Page.html" class="nav-link">Products</a>
+    <a href="home-page.html" class="nav-link">Home</a>
+    <a href="about-us.html" class="nav-link">About Us</a>
+    <a href="product-page.html" class="nav-link">Products</a>
   </nav>
 
   <div class="header-right">
@@ -558,15 +558,15 @@
       <button class="search-btn" onclick="performSearch()">🔍</button>
     </div>
 
-    <button class="wishlist-btn" type="button" data-gate="fav page.html" data-reason="view your wishlist">❤️ Wishlist</button>
+    <button class="wishlist-btn" type="button" data-gate="whishlist.html" data-reason="view your wishlist">❤️ Wishlist</button>
 
-    <button class="cart-btn" type="button" data-gate="Cart.html" data-reason="view your cart">
+    <button class="cart-btn" type="button" data-gate="cart.html" data-reason="view your cart">
       🛒 Cart
       <span class="cart-count" id="cartCount">0</span>
     </button>
 
     <div id="authGuest">
-      <a class="sign-in-btn" href="Sign_Up_Log_In_Page.html#login">Sign in</a>
+      <a class="sign-in-btn" href="signup-login-page.html#login">Sign in</a>
     </div>
 
     <div class="user-menu" id="authUser" hidden>
@@ -580,9 +580,9 @@
           <div class="dropdown-name" id="dropdownName">—</div>
           <div class="dropdown-email" id="dropdownEmail">—</div>
         </div>
-        <a href="Profile.html" class="dropdown-item">👤 My Profile</a>
-        <a href="fav page.html" class="dropdown-item">❤️ Wishlist</a>
-        <a href="Cart.html" class="dropdown-item">🛒 My Cart</a>
+        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+        <a href="whishlist.html" class="dropdown-item">❤️ Wishlist</a>
+        <a href="cart.html" class="dropdown-item">🛒 My Cart</a>
         <button class="dropdown-item signout" id="signOutBtn">↩ Sign out</button>
       </div>
     </div>
@@ -595,8 +595,8 @@
     <h3 id="authModalTitle">Sign in to continue</h3>
     <p id="authModalText">Please sign in or create an account first.</p>
     <div class="auth-modal-actions">
-      <a class="auth-modal-primary" id="authModalSignIn" href="Sign_Up_Log_In_Page.html#login">Sign in</a>
-      <a class="auth-modal-secondary" href="Sign_Up_Log_In_Page.html#signup">Create account</a>
+      <a class="auth-modal-primary" id="authModalSignIn" href="signup-login-page.html#login">Sign in</a>
+      <a class="auth-modal-secondary" href="signup-login-page.html#signup">Create account</a>
     </div>
     <button class="auth-modal-close" id="authModalClose" type="button">Not now</button>
   </div>
@@ -604,7 +604,7 @@
 
 <script>
 (function() {
-  var SIGN_IN_PAGE = 'Sign_Up_Log_In_Page.html';
+  var SIGN_IN_PAGE = 'signup-login-page.html';
   var SAFE_TARGET = /^[\w\-. ]+\.html$/;
 
   function loggedIn() {
@@ -704,7 +704,7 @@
       signOutBtn.addEventListener('click', function() {
         localStorage.removeItem('isLoggedIn');
         localStorage.removeItem('activeUser');
-        window.location.href = 'Sign_Up_Log_In_Page.html';
+        window.location.href = 'signup-login-page.html';
       });
     }
 
@@ -765,9 +765,9 @@
       </dl>
 
       <div class="quick-actions">
-        <a class="action-link" href="Product Page.html">Browse products</a>
-        <a class="action-link" href="Cart.html">View cart</a>
-        <a class="action-link" href="fav page.html">View wishlist</a>
+        <a class="action-link" href="product-page.html">Browse products</a>
+        <a class="action-link" href="cart.html">View cart</a>
+        <a class="action-link" href="whishlist.html">View wishlist</a>
       </div>
     </section>
 
@@ -915,7 +915,7 @@
 
 
 <script>
-var SIGN_IN_PAGE = 'Sign_Up_Log_In_Page.html';
+var SIGN_IN_PAGE = 'signup-login-page.html';
 
 var countryNames = {
   MY: 'Malaysia', SG: 'Singapore', TH: 'Thailand', ID: 'Indonesia',
@@ -960,7 +960,7 @@ function performSearch() {
     return;
   }
   localStorage.setItem('searchQuery', query);
-  window.location.href = 'Product Page.html';
+  window.location.href = 'product-page.html';
 }
 
 function initials(u) {

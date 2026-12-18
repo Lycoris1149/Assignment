@@ -5,366 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CircuitZone - About Bryant</title>
   <link rel="stylesheet" href="external-css.css">
-  <style>
-    .page {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 30px;
-    }
-
-
-     
-    .back-link {    
-      display: inline-block;   
-      color: #999999;   
-      text-decoration: none;   
-      font-size: 0.9rem;   
-      margin: 28px 0 0 0;
-    }
-        
-    .back-link:hover {    
-      color: #2464D7; 
-    }
-
-    /* top part with name and photo */
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-      padding: 50px 0 20px 0;
-    }
-
-    .hero-text {
-      flex: 1;
-    }
-
-    .hello {
-      color: #2464D7;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin: 0 0 10px 0;
-    }
-
-    .hero h1 {
-      font-size: 3rem;
-      margin: 0 0 10px 0;
-    }
-
-    .role {
-      color: #5b8def;
-      font-size: 1.2rem;
-      margin: 0 0 20px 0;
-    }
-
-    .intro {
-      color: #C0D6FD;
-      line-height: 1.7;
-      margin: 0 0 20px 0;
-    }
-
-    .facts {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 0;
-      margin: 0 0 25px 0;
-    }
-
-    .facts li {
-      background: #151515;
-      border: 1px solid #333333;
-      border-radius: 20px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      color: #C0D6FD;
-    }
-
-    .button {
-      display: inline-block;
-      background: #2464D7;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 12px 24px;
-      border-radius: 8px;
-      margin: 0 10px 10px 0;
-    }
-
-    .button:hover {
-      background: #3a7eff;
-    }
-
-    .button-outline {
-      display: inline-block;
-      background: #0d0d0d;
-      color: #C0D6FD;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 10px 22px;
-      border: 2px solid #2464D7;
-      border-radius: 8px;
-      margin: 0 10px 10px 0;
-    }
-
-    .button-outline:hover {
-      background: #2464D7;
-      color: #ffffff;
-    }
-
-    .photo {
-      width: 240px;
-      height: 240px;
-      border: 5px solid #2464D7;
-      border-radius: 50%;
-      box-shadow: 0 0 20px #2464D7;
-    }
-
-    /* sections */
-    .page section {
-      margin-top: 55px;
-    }
-
-    .eyebrow {
-      color: #2464D7;
-      font-size: 0.8rem;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin: 0 0 8px 0;
-    }
-
-    .page h2 {
-      font-size: 2rem;
-      margin: 0 0 8px 0;
-    }
-
-    .lead {
-      color: #999999;
-      line-height: 1.6;
-      margin: 0 0 25px 0;
-    }
-
-    .card {
-      background: #151515;
-      border: 1px solid #2a2a2a;
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    .card:hover {
-      border-color: #2464D7;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin: 0 0 6px 0;
-    }
-
-    .card p {
-      color: #cccccc;
-      line-height: 1.7;
-      margin: 0 0 10px 0;
-    }
-
-    .card .date {
-      color: #5b8def;
-      font-size: 0.85rem;
-      font-weight: bold;
-      margin: 0 0 6px 0;
-    }
-
-    .card .place {
-      color: #999999;
-      margin: 0 0 12px 0;
-    }
-
-    .card .tag {
-      color: #5b8def;
-      font-size: 0.75rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin: 0 0 8px 0;
-    }
-
-    .points {
-      color: #cccccc;
-      line-height: 1.7;
-      margin: 10px 0 0 20px;
-      padding: 0;
-    }
-
-    .points li {
-      margin-bottom: 6px;
-    }
-
-    .chips {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 0;
-      margin: 14px 0 0 0;
-    }
-
-    .chips li {
-      background: #10224a;
-      border: 1px solid #2464D7;
-      color: #C0D6FD;
-      border-radius: 20px;
-      padding: 5px 12px;
-      font-size: 0.8rem;
-    }
-
-    .two-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .three-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 20px;
-    }
-
-    .two-columns .card,
-    .three-columns .card {
-      margin-bottom: 0;
-    }
-
-    .card .small-title {
-      color: #999999;
-      font-size: 0.75rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin: 18px 0 0 0;
-    }
-
-    .goals {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .goals li {
-      color: #cccccc;
-      padding: 10px 0;
-      border-bottom: 1px solid #2a2a2a;
-    }
-
-    .goals li:last-child {
-      border-bottom: none;
-    }
-
-    .cert-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .cert-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      color: #cccccc;
-      padding: 12px 0;
-      border-bottom: 1px solid #2a2a2a;
-    }
-
-    .cert-list li:last-child {
-      border-bottom: none;
-    }
-
-    .cert-list span {
-      color: #5b8def;
-      white-space: nowrap;
-    }
-
-    .language-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .language-list li {
-      display: flex;
-      justify-content: space-between;
-      color: #ffffff;
-      padding: 12px 0;
-      border-bottom: 1px solid #2a2a2a;
-    }
-
-    .language-list li:last-child {
-      border-bottom: none;
-    }
-
-    .language-list span {
-      color: #999999;
-    }
-
-    .contact {
-      text-align: center;
-      background: #10224a;
-      border: 1px solid #2464D7;
-      border-radius: 16px;
-      padding: 45px 25px;
-    }
-
-    .contact p {
-      color: #C0D6FD;
-      max-width: 520px;
-      margin: 0 auto 25px auto;
-      line-height: 1.7;
-    }
-
-    @media (max-width: 800px) {
-      .page {
-        padding: 0 20px;
-      }
-
-      .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 25px;
-      }
-
-      .facts {
-        justify-content: center;
-      }
-
-      .hero h1 {
-        font-size: 2.3rem;
-      }
-
-      .two-columns,
-      .three-columns {
-        grid-template-columns: 1fr;
-      }
-
-      .two-columns .card,
-      .three-columns .card {
-        margin-bottom: 20px;
-      }
-
-      .cert-list li {
-        flex-direction: column;
-        gap: 4px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="BT-about-me.css">
+  <link rel="stylesheet" href="BT-about-me-print.css" media="print">
 </head>
-
 <body>
 
+  <!-- Site header, loaded from header.html by BT-about-me.js -->
   <div id="header-placeholder"></div>
 
   <main class="page">
-    <a class="back-link" href="About Us.html">← Back to About Us</a>
+
+    <a class="back-link" href="about-us.html">&larr; Back to About Us</a>
+
+    <!-- Hero: name, short intro, facts, photo -->
+
     <section class="hero">
       <div class="hero-text">
         <p class="hello">HI, I'M</p>
@@ -372,16 +26,18 @@
         <p class="role">Cybersecurity student</p>
         <p class="intro">I'm an Information Technology student at Sunway University, majoring in Computer Networking and Security. I'm interested in security monitoring, log analysis and vulnerability management, and I learn best by doing, through internships, CTF competitions and hands-on labs.</p>
         <ul class="facts">
-          <li>Penang · Petaling Jaya, Malaysia</li>
+          <li>From Penang, now in Petaling Jaya</li>
           <li>Sunway University, Year 2</li>
           <li>Diploma CGPA 3.79 (Distinction)</li>
         </ul>
         <a class="button" href="mailto:bryanttanhowe@gmail.com">Email me</a>
+        <a class="button-outline" href="documents/Bryant-Tan-Howe-CV.pdf" download>Download CV</a>
         <a class="button-outline" href="#projects">See my projects</a>
       </div>
       <img class="photo" src="BT-photo.jpg" alt="Photo of Bryant Tan Howe" width="240" height="240">
     </section>
 
+    <!-- About me -->
     <section id="about">
       <p class="eyebrow">About me</p>
       <h2>A quick introduction</h2>
@@ -395,6 +51,7 @@
         <article class="card">
           <h3>What I'm aiming for</h3>
           <ul class="goals">
+            <li>Security monitoring in a SOC</li>
             <li>Vulnerability assessment and penetration testing</li>
             <li>Hands-on experience through internships</li>
             <li>More CTF competitions and labs</li>
@@ -403,6 +60,7 @@
       </div>
     </section>
 
+    <!-- Education -->
     <section id="education">
       <p class="eyebrow">Education</p>
       <h2>Where I've studied</h2>
@@ -444,6 +102,7 @@
       </article>
     </section>
 
+    <!-- Work experience -->
     <section id="experience">
       <p class="eyebrow">Experience</p>
       <h2>Where I've worked</h2>
@@ -479,6 +138,7 @@
       </article>
     </section>
 
+    <!-- Projects -->
     <section id="projects">
       <p class="eyebrow">Projects</p>
       <h2>Things I've built and practised</h2>
@@ -522,6 +182,7 @@
       </div>
     </section>
 
+    <!-- Competitions and activities -->
     <section id="competitions">
       <p class="eyebrow">Competitions and activities</p>
       <h2>Beyond the classroom</h2>
@@ -559,6 +220,7 @@
       </article>
     </section>
 
+    <!-- Certifications -->
     <section id="certifications">
       <p class="eyebrow">Certifications</p>
       <h2>What I've completed</h2>
@@ -575,10 +237,47 @@
       </div>
     </section>
 
+    <!-- Skills -->
     <section id="skills">
       <p class="eyebrow">Skills</p>
       <h2>What I can do</h2>
       <p class="lead">Technical skills, working skills and the languages I speak.</p>
+
+      
+      <!-- CSS-only skill bars: bar width comes from the w-xx class -->
+      <article class="card">
+        <h3>Skill levels</h3>
+        <div class="two-columns">
+          <div>
+            <div class="skill">
+              <p class="skill-name"><span>Linux</span><span>75%</span></p>
+              <div class="bar" role="img" aria-label="Linux, 75 percent"><span class="bar-fill w-75"></span></div>
+            </div>
+            <div class="skill">
+              <p class="skill-name"><span>Windows and PowerShell</span><span>70%</span></p>
+              <div class="bar" role="img" aria-label="Windows and PowerShell, 70 percent"><span class="bar-fill w-70"></span></div>
+            </div>
+            <div class="skill">
+              <p class="skill-name"><span>Burp Suite</span><span>70%</span></p>
+              <div class="bar" role="img" aria-label="Burp Suite, 70 percent"><span class="bar-fill w-70"></span></div>
+            </div>
+          </div>
+          <div>
+            <div class="skill">
+              <p class="skill-name"><span>Networking</span><span>70%</span></p>
+              <div class="bar" role="img" aria-label="Networking, 70 percent"><span class="bar-fill w-70"></span></div>
+            </div>
+            <div class="skill">
+              <p class="skill-name"><span>Python</span><span>60%</span></p>
+              <div class="bar" role="img" aria-label="Python, 60 percent"><span class="bar-fill w-60"></span></div>
+            </div>
+            <div class="skill">
+              <p class="skill-name"><span>HTML, CSS and JavaScript</span><span>50%</span></p>
+              <div class="bar" role="img" aria-label="HTML, CSS and JavaScript, 50 percent"><span class="bar-fill w-50"></span></div>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <div class="three-columns">
         <article class="card">
@@ -626,11 +325,45 @@
       </div>
     </section>
 
+    <!-- Documents, achievements and projects -->
+    <section id="documents">
+      <p class="eyebrow">Documents</p>
+      <h2>Documents, achievements and projects</h2>
+      <p class="lead">Certificates and files are PDFs in the documents folder. Project links open in a new tab.</p>
+      <div class="three-columns">
+        <article class="card">
+          <h3>Documents</h3>
+          <ul class="link-list">
+            <li><a href="documents/Bryant-Tan-Howe-CV.pdf" download>Curriculum vitae (PDF)</a><span>Two-page CV</span></li>
+            <li><a href="documents/diploma-certificate.pdf" target="_blank">Diploma certificate</a><span>INTI International College</span></li>
+            <li><a href="documents/deans-list-certificates.pdf" target="_blank">Dean's List certificates</a><span>Four semesters, 2024 to 2025</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Achievements</h3>
+          <ul class="link-list">
+            <li><a href="documents/competition-certificates.pdf" target="_blank">CTF participation certificates</a><span>Battle of Hackers 2026 and CTF For Beginners</span></li>
+            <li><a href="documents/professional-certificates.pdf" target="_blank">Professional certificates</a><span>Stellar Cyber, SentinelOne, Acronis, Cato, IBM</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Projects</h3>
+          <ul class="link-list">
+            <li><a href="https://github.com/Bwahhh" target="_blank">GitHub profile</a><span>NetEcho and other code</span></li>
+            <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a><span>The labs I am working through</span></li>
+            <li><a href="https://www.linkedin.com/in/bryant-tan-h/" target="_blank">LinkedIn</a><span>Experience and certifications</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
     <section id="contact">
       <div class="contact">
         <h2>Get in touch</h2>
         <p>If you have a question about my work, or an internship opportunity, feel free to send me a message.</p>
         <a class="button" href="mailto:bryanttanhowe@gmail.com">bryanttanhowe@gmail.com</a>
+        <a class="button-outline" href="documents/Bryant-Tan-Howe-CV.pdf" download>Download CV</a>
         <a class="button-outline" href="https://www.linkedin.com/in/bryant-tan-h/" target="_blank">LinkedIn</a>
         <a class="button-outline" href="https://github.com/Bwahhh" target="_blank">GitHub</a>
       </div>
@@ -640,39 +373,7 @@
 
   <div id="footer-placeholder"></div>
 
-  <script>
-    // same header and footer loader as home-page.html
-    function loadPartial(id, file) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      fetch(file)
-        .then(function(r) { return r.text(); })
-        .then(function(html) {
-          el.innerHTML = html;
-          el.querySelectorAll('script').forEach(function(old) {
-            var s = document.createElement('script');
-            if (old.src) { s.src = old.src; } else { s.textContent = old.textContent; }
-            document.head.appendChild(s);
-            old.remove();
-          });
-        })
-        .catch(function(e) { console.warn(e); });
-    }
-
-    loadPartial('header-placeholder', 'header.html');
-    loadPartial('footer-placeholder', 'footer.html');
-
-    function performSearch() {
-      var input = document.getElementById('searchInput');
-      var q = input ? input.value.trim() : '';
-      if (q) {
-        localStorage.setItem('searchQuery', q);
-        window.location.href = 'Product_Page.html';
-      } else {
-        alert('Please enter a product name to search.');
-      }
-    }
-  </script>
+  <script src="BT-about-me.js"></script>
 
 </body>
 </html>

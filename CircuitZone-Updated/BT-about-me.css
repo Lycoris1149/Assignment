@@ -1,0 +1,494 @@
+/* BT-about-me.css
+   Styles for Bryant Tan Howe's portfolio page (BT-about-me.html).
+   Shared site styles come from external-css.css. */
+
+/* Colour, spacing and font variables used across this page */
+:root {
+  --bg: #0d0d0d;
+  --card: #151515;
+  --line: #2a2a2a;
+  --line-strong: #333333;
+  --blue: #2464D7;
+  --blue-hover: #3a7eff;
+  --blue-light: #5b8def;
+  --blue-pale: #C0D6FD;
+  --blue-dark: #10224a;
+  --white: #ffffff;
+  --text-soft: #cccccc;
+  --muted: #999999;
+  --font-main: Arial, Helvetica, sans-serif;
+  --space-s: 10px;
+  --space-m: 20px;
+  --space-l: 40px;
+  --radius: 12px;
+  --speed: 0.25s;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* top part with name and photo */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 50px 0 20px 0;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hello {
+  color: var(--blue);
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 0 0 10px 0;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin: 0 0 10px 0;
+}
+
+.role {
+  color: var(--blue-light);
+  font-size: 1.2rem;
+  margin: 0 0 20px 0;
+}
+
+.intro {
+  color: var(--blue-pale);
+  line-height: 1.7;
+  margin: 0 0 20px 0;
+}
+
+.facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 25px 0;
+}
+
+.facts li {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  color: var(--blue-pale);
+}
+
+.button {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 8px;
+  margin: 0 10px 10px 0;
+}
+
+.button:hover {
+  background: var(--blue-hover);
+}
+
+.button-outline {
+  display: inline-block;
+  background: var(--bg);
+  color: var(--blue-pale);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 22px;
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  margin: 0 10px 10px 0;
+}
+
+.button-outline:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.photo {
+  width: 240px;
+  height: 240px;
+  border: 5px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--blue);
+}
+
+/* sections */
+.page section {
+  margin-top: 55px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+}
+
+.page h2 {
+  font-size: 2rem;
+  margin: 0 0 8px 0;
+}
+
+.lead {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 25px 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card:hover {
+  border-color: var(--blue);
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  margin: 0 0 6px 0;
+}
+
+.card p {
+  color: var(--text-soft);
+  line-height: 1.7;
+  margin: 0 0 10px 0;
+}
+
+.card .date {
+  color: var(--blue-light);
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin: 0 0 6px 0;
+}
+
+.card .place {
+  color: var(--muted);
+  margin: 0 0 12px 0;
+}
+
+.card .tag {
+  color: var(--blue-light);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+}
+
+.points {
+  color: var(--text-soft);
+  line-height: 1.7;
+  margin: 10px 0 0 20px;
+  padding: 0;
+}
+
+.points li {
+  margin-bottom: 6px;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 14px 0 0 0;
+}
+
+.chips li {
+  background: var(--blue-dark);
+  border: 1px solid var(--blue);
+  color: var(--blue-pale);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.three-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.two-columns .card,
+.three-columns .card {
+  margin-bottom: 0;
+}
+
+.card .small-title {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 18px 0 0 0;
+}
+
+.goals {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.goals li {
+  color: var(--text-soft);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.goals li:last-child {
+  border-bottom: none;
+}
+
+.cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cert-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--text-soft);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cert-list li:last-child {
+  border-bottom: none;
+}
+
+.cert-list span {
+  color: var(--blue-light);
+  white-space: nowrap;
+}
+
+.language-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.language-list li {
+  display: flex;
+  justify-content: space-between;
+  color: var(--white);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.language-list li:last-child {
+  border-bottom: none;
+}
+
+.language-list span {
+  color: var(--muted);
+}
+
+.contact {
+  text-align: center;
+  background: var(--blue-dark);
+  border: 1px solid var(--blue);
+  border-radius: 16px;
+  padding: 45px 25px;
+}
+
+.contact p {
+  color: var(--blue-pale);
+  max-width: 520px;
+  margin: 0 auto 25px auto;
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 0 20px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .facts {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .two-columns,
+  .three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .two-columns .card,
+  .three-columns .card {
+    margin-bottom: 20px;
+  }
+
+  .cert-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+  
+
+/* ---------- Added for the portfolio requirements ---------- */
+
+/* Back link to the About Us page */
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin: 28px 0 0 0;
+  transition: color var(--speed);
+}
+
+.back-link:hover,
+.back-link:focus {
+  color: var(--blue);
+}
+
+/* Entrance animation for the hero block */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  animation: fade-up 0.8s ease-out;
+}
+
+/* Skill bars: CSS only, the width of each bar is set by a class */
+.skill {
+  margin-bottom: 14px;
+}
+
+.skill-name {
+  display: flex;
+  justify-content: space-between;
+  color: var(--blue-pale);
+  font-size: 0.9rem;
+  margin: 0 0 6px 0;
+}
+
+.bar {
+  background: var(--line);
+  border-radius: 20px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 20px;
+  animation: grow-bar 1.2s ease-out;
+}
+
+@keyframes grow-bar {
+  from { width: 0; }
+}
+
+.w-50 { width: 50%; }
+.w-60 { width: 60%; }
+.w-70 { width: 70%; }
+.w-75 { width: 75%; }
+
+/* Links to documents, achievements and projects */
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link-list li {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.link-list li:last-child {
+  border-bottom: none;
+}
+
+.link-list a {
+  color: var(--blue-light);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color var(--speed);
+}
+
+.link-list a:hover,
+.link-list a:focus {
+  color: var(--blue-pale);
+  text-decoration: underline;
+}
+
+.link-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 3px;
+}
+
+/* Smooth hover on cards, buttons and chips */
+.card {
+  transition: border-color var(--speed), transform var(--speed);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.button,
+.button-outline {
+  transition: background var(--speed), color var(--speed);
+}
+
+/* Keyboard focus outline */
+a:focus-visible {
+  outline: 3px solid var(--blue-light);
+  outline-offset: 3px;
+}
+
+/* Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .bar-fill {
+    animation: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

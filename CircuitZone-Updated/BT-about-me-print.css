@@ -1,0 +1,109 @@
+/* BT-about-me-print.css
+   Print layout for the portfolio page. Linked with media="print". */
+
+@page {
+  margin: 15mm;
+}
+
+/* Hide site navigation, footer, buttons and the back link */
+header,
+footer,
+#header-placeholder,
+#footer-placeholder,
+.back-link,
+.button,
+.button-outline,
+.contact a {
+  display: none !important;
+}
+
+html,
+body {
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+}
+
+.page {
+  max-width: none;
+  padding: 0;
+}
+
+/* One column layout and no animation on paper */
+.hero,
+.two-columns,
+.three-columns {
+  display: block;
+  animation: none;
+}
+
+.photo {
+  width: 120px;
+  height: 120px;
+  box-shadow: none;
+  border: 2px solid #000000;
+}
+
+.hero h1,
+.page h2,
+.card h3 {
+  color: #000000;
+}
+
+.hello,
+.role,
+.eyebrow,
+.card .date,
+.card .tag,
+.card .place,
+.card .small-title {
+  color: #333333;
+}
+
+.intro,
+.lead,
+.card p,
+.points,
+.goals li,
+.cert-list li,
+.language-list li,
+.link-list a {
+  color: #000000;
+}
+
+.card,
+.contact {
+  background: #ffffff;
+  border: 1px solid #999999;
+  page-break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+.facts li,
+.chips li {
+  background: #ffffff;
+  border: 1px solid #666666;
+  color: #000000;
+}
+
+.bar {
+  border: 1px solid #000000;
+  background: #ffffff;
+}
+
+.bar-fill {
+  background: #000000;
+  animation: none;
+}
+
+.page section {
+  margin-top: 25px;
+}
+
+/* Show the address of each link after its text */
+.link-list a::after {
+  content: " (" attr(href) ")";
+  font-weight: normal;
+  font-size: 9pt;
+}
