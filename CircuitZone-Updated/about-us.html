@@ -678,9 +678,9 @@ nav a:hover, nav a.active {
         </div>
 
 <nav>
-  <a href="Home Page.html" class="nav-link">Home</a>
-  <a href="About Us.html" class="nav-link">About Us</a>
-  <a href="Product Page.html" class="nav-link">Products</a>
+  <a href="home-page.html" class="nav-link">Home</a>
+  <a href="about-us.html" class="nav-link">About Us</a>
+  <a href="product-page.html" class="nav-link">Products</a>
 </nav>
 
   <div class="header-right">
@@ -688,12 +688,12 @@ nav a:hover, nav a.active {
       <input type="text" placeholder="Search products..." id="searchInput">
       <button class="search-btn" onclick="performSearch()">🔍</button>
     </div>
-    <button class="wishlist-btn" onclick="window.location.href='fav page.html'">❤️ Wishlist</button>
-    <button class="cart-btn" onclick="window.location.href='Cart.html'">
+    <button class="wishlist-btn" onclick="window.location.href='whishlist.html'">❤️ Wishlist</button>
+    <button class="cart-btn" onclick="window.location.href='cart.html'">
       🛒 Cart
       <span class="cart-count" id="cartCount">0</span>
     </button>
-    <button class="auth-btn" onclick="window.location.href='Profile.html'">👤 Profile</button>
+    <button class="auth-btn" onclick="window.location.href='profile.html'">👤 Profile</button>
   </div>
 </header>
 
@@ -798,7 +798,7 @@ nav a:hover, nav a.active {
       <div class="cta-container">
         <h3 style="color: #2464D7; margin-bottom: 20px; font-size: 1.8rem;">Ready to Experience the Difference?</h3>
         <p style="color: #C0D6FD; margin-bottom: 30px;">Join thousands of satisfied customers who trust CircuitZone for their technology needs.</p>
-        <button class="cta-button" onclick="window.location.href='Product Page.html'">Shop Now</button>
+        <button class="cta-button" onclick="window.location.href='product-page.html'">Shop Now</button>
         <button class="cta-button" onclick="window.open('https://mail.google.com/mail/?view=cm&fs=1&to=circuitzone@gmail.com&su=Product%20Inquiry&body=Hi%20CircuitZone%2C%20I%20have%20a%20question%20about%20your%20products.', '_blank')">Contact Us</button>
       </div>
     </div>
@@ -863,7 +863,7 @@ nav a:hover, nav a.active {
     localStorage.setItem("searchQuery", query);
 
     // Redirect to Product Page
-    window.location.href = "Product Page.html";
+    window.location.href = "product-page.html";
   } else {
     alert("Please enter a product name to search.");
   }
@@ -945,7 +945,7 @@ function performSearch() {
   localStorage.setItem("searchQuery", query);
 
   // Redirect to Product Page
-  window.location.href = "Product Page.html";
+  window.location.href = "product-page.html";
 }
 document.getElementById("searchInput")?.addEventListener("keypress", function (e) {
   if (e.key === "Enter") performSearch();
