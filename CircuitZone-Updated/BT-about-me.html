@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitZone - About Bryant</title>
+  <link rel="stylesheet" href="external-css.css">
+  <style>
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+
+    /* top part with name and photo */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 50px 0 20px 0;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hello {
+      color: #2464D7;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin: 0 0 10px 0;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin: 0 0 10px 0;
+    }
+
+    .role {
+      color: #5b8def;
+      font-size: 1.2rem;
+      margin: 0 0 20px 0;
+    }
+
+    .intro {
+      color: #C0D6FD;
+      line-height: 1.7;
+      margin: 0 0 20px 0;
+    }
+
+    .facts {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0 0 25px 0;
+    }
+
+    .facts li {
+      background: #151515;
+      border: 1px solid #333333;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      color: #C0D6FD;
+    }
+
+    .button {
+      display: inline-block;
+      background: #2464D7;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin: 0 10px 10px 0;
+    }
+
+    .button:hover {
+      background: #3a7eff;
+    }
+
+    .button-outline {
+      display: inline-block;
+      background: #0d0d0d;
+      color: #C0D6FD;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 22px;
+      border: 2px solid #2464D7;
+      border-radius: 8px;
+      margin: 0 10px 10px 0;
+    }
+
+    .button-outline:hover {
+      background: #2464D7;
+      color: #ffffff;
+    }
+
+    .photo {
+      width: 240px;
+      height: 240px;
+      border: 5px solid #2464D7;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #2464D7;
+    }
+
+    /* sections */
+    .page section {
+      margin-top: 55px;
+    }
+
+    .eyebrow {
+      color: #2464D7;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 8px 0;
+    }
+
+    .page h2 {
+      font-size: 2rem;
+      margin: 0 0 8px 0;
+    }
+
+    .lead {
+      color: #999999;
+      line-height: 1.6;
+      margin: 0 0 25px 0;
+    }
+
+    .card {
+      background: #151515;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card:hover {
+      border-color: #2464D7;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin: 0 0 6px 0;
+    }
+
+    .card p {
+      color: #cccccc;
+      line-height: 1.7;
+      margin: 0 0 10px 0;
+    }
+
+    .card .date {
+      color: #5b8def;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin: 0 0 6px 0;
+    }
+
+    .card .place {
+      color: #999999;
+      margin: 0 0 12px 0;
+    }
+
+    .card .tag {
+      color: #5b8def;
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 0 0 8px 0;
+    }
+
+    .points {
+      color: #cccccc;
+      line-height: 1.7;
+      margin: 10px 0 0 20px;
+      padding: 0;
+    }
+
+    .points li {
+      margin-bottom: 6px;
+    }
+
+    .chips {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 14px 0 0 0;
+    }
+
+    .chips li {
+      background: #10224a;
+      border: 1px solid #2464D7;
+      color: #C0D6FD;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .three-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .two-columns .card,
+    .three-columns .card {
+      margin-bottom: 0;
+    }
+
+    .card .small-title {
+      color: #999999;
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 18px 0 0 0;
+    }
+
+    .goals {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .goals li {
+      color: #cccccc;
+      padding: 10px 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .goals li:last-child {
+      border-bottom: none;
+    }
+
+    .cert-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cert-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #cccccc;
+      padding: 12px 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cert-list span {
+      color: #5b8def;
+      white-space: nowrap;
+    }
+
+    .language-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .language-list li {
+      display: flex;
+      justify-content: space-between;
+      color: #ffffff;
+      padding: 12px 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .language-list li:last-child {
+      border-bottom: none;
+    }
+
+    .language-list span {
+      color: #999999;
+    }
+
+    .contact {
+      text-align: center;
+      background: #10224a;
+      border: 1px solid #2464D7;
+      border-radius: 16px;
+      padding: 45px 25px;
+    }
+
+    .contact p {
+      color: #C0D6FD;
+      max-width: 520px;
+      margin: 0 auto 25px auto;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 800px) {
+      .page {
+        padding: 0 20px;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 25px;
+      }
+
+      .facts {
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .two-columns,
+      .three-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .two-columns .card,
+      .three-columns .card {
+        margin-bottom: 20px;
+      }
+
+      .cert-list li {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <main class="page">
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hello">HI, I'M</p>
+        <h1>Bryant Tan Howe</h1>
+        <p class="role">Cybersecurity student</p>
+        <p class="intro">I'm an Information Technology student at Sunway University, majoring in Computer Networking and Security. I'm interested in security monitoring, log analysis and vulnerability management, and I learn best by doing, through internships, CTF competitions and hands-on labs.</p>
+        <ul class="facts">
+          <li>Penang · Petaling Jaya, Malaysia</li>
+          <li>Sunway University, Year 2</li>
+          <li>Diploma CGPA 3.79 (Distinction)</li>
+        </ul>
+        <a class="button" href="mailto:bryanttanhowe@gmail.com">Email me</a>
+        <a class="button-outline" href="#projects">See my projects</a>
+      </div>
+      <img class="photo" src="BT-photo.jpg" alt="Photo of Bryant Tan Howe" width="240" height="240">
+    </section>
+
+    <section id="about">
+      <p class="eyebrow">About me</p>
+      <h2>A quick introduction</h2>
+      <p class="lead">Where I'm coming from and what I'm working towards.</p>
+      <div class="two-columns">
+        <article class="card">
+          <h3>Who I am</h3>
+          <p>I finished a Diploma in Computer Science at INTI International College Penang and I'm now doing my degree at Sunway University. My studies and my own practice cover networking, Linux, Windows and security tools.</p>
+          <p>Outside of tech, I like cars and music.</p>
+        </article>
+        <article class="card">
+          <h3>What I'm aiming for</h3>
+          <ul class="goals">
+            <li>Vulnerability assessment and penetration testing</li>
+            <li>Hands-on experience through internships</li>
+            <li>More CTF competitions and labs</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <p class="eyebrow">Education</p>
+      <h2>Where I've studied</h2>
+      <p class="lead">Newest first.</p>
+
+      <article class="card">
+        <p class="date">SEP 2026 - PRESENT</p>
+        <h3>BSc (Hons) Information Technology (Computer Networking and Security)</h3>
+        <p class="place">Sunway University, Subang Jaya &middot; Year 2, Semester 1</p>
+        <p class="small-title">Relevant courses</p>
+        <ul class="chips">
+          <li>Distributed Systems</li>
+          <li>IoT Networking and Security</li>
+          <li>Web Fundamentals</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="date">APR 2024 - APR 2026</p>
+        <h3>Diploma in Computer Science (Distinction)</h3>
+        <p class="place">INTI International College, Penang &middot; CGPA 3.79 / 4.00</p>
+        <p>Dean's List four times: Apr 2024, Aug 2024, Apr 2025 and Aug 2025.</p>
+        <p class="small-title">Relevant courses</p>
+        <ul class="chips">
+          <li>Cybersecurity Fundamentals</li>
+          <li>Digital Forensics</li>
+          <li>Digital and Cyber Laws</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="date">JAN 2018 - DEC 2023</p>
+        <h3>Unified Examination Certificate (UEC)</h3>
+        <p class="place">Chung Ling Private High School, Penang &middot; also sat SPM in 2022</p>
+        <ul class="chips">
+          <li>English B3</li>
+          <li>Computing and Information Technology B3</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="experience">
+      <p class="eyebrow">Experience</p>
+      <h2>Where I've worked</h2>
+      <p class="lead">One cybersecurity internship and one part-time job.</p>
+
+      <article class="card">
+        <p class="date">JAN 2026 - JUN 2026</p>
+        <h3>Cybersecurity Intern</h3>
+        <p class="place">Exabytes, Puchong</p>
+        <ul class="points">
+          <li>Trained with the Security Operations Centre team for one month on Stellar Cyber and SentinelOne, learning how security monitoring and endpoint protection work.</li>
+          <li>Carried out vulnerability assessment and penetration testing on a few web applications, scanning and testing manually with Burp Suite and Linux tools.</li>
+          <li>Wrote technical reports for each finding with steps to reproduce, evidence and a severity rating.</li>
+          <li>Worked under the guidance of the team lead, using networking, Linux and Windows fundamentals.</li>
+        </ul>
+        <ul class="chips">
+          <li>Stellar Cyber</li>
+          <li>SentinelOne</li>
+          <li>Burp Suite</li>
+          <li>Kali Linux</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="date">DEC 2023 - MAR 2024</p>
+        <h3>Part-time Sales Assistant</h3>
+        <p class="place">Switch (CG-Computers), Penang</p>
+        <ul class="points">
+          <li>Talked with customers and helped them choose products.</li>
+          <li>Had the top sales in February 2024.</li>
+          <li>Learned the products well while working on the shop floor.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="projects">
+      <p class="eyebrow">Projects</p>
+      <h2>Things I've built and practised</h2>
+      <p class="lead">One team project from my diploma and one self-study project.</p>
+
+      <div class="two-columns">
+        <article class="card">
+          <p class="tag">Diploma project &middot; Team leader</p>
+          <h3>NetEcho, Network Topology Visualization</h3>
+          <p class="date">AUG 2025 - DEC 2025</p>
+          <ul class="points">
+            <li>Built a Python tool using Scapy that finds devices on a network and maps how they connect.</li>
+            <li>Added device availability checks and traffic analysis using Scapy and Ping3.</li>
+            <li>Used MySQL, PyVis and ReportLab to store the data and create interactive diagrams and reports.</li>
+          </ul>
+          <ul class="chips">
+            <li>Python</li>
+            <li>Scapy</li>
+            <li>Ping3</li>
+            <li>MySQL</li>
+            <li>PyVis</li>
+            <li>ReportLab</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <p class="tag">Self-learning &middot; ongoing</p>
+          <h3>Web Security Labs, PortSwigger Web Security Academy</h3>
+          <p class="date">JAN 2026 - PRESENT</p>
+          <ul class="points">
+            <li>Finished hands-on labs on SQL injection, UNION-based attacks and blind SQL injection.</li>
+            <li>Practised finding and testing web application vulnerabilities in controlled lab environments.</li>
+            <li>Wrote down my testing steps, findings and key takeaways in Notion.</li>
+          </ul>
+          <ul class="chips">
+            <li>SQL injection</li>
+            <li>Web security</li>
+            <li>Notion</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="competitions">
+      <p class="eyebrow">Competitions and activities</p>
+      <h2>Beyond the classroom</h2>
+      <p class="lead">Capture-the-flag competitions and a school club.</p>
+
+      <article class="card">
+        <p class="date">14 NOVEMBER 2026</p>
+        <h3>Participant, International Battle of Hackers 2026</h3>
+        <p class="place">Asia Pacific University, Kuala Lumpur</p>
+        <ul class="points">
+          <li>Competed in a capture-the-flag competition as a team of 3, solving challenges in web exploitation, cryptography, forensics and Open-Source Intelligence.</li>
+          <li>Worked under time pressure and finished in the top 35.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="date">24 OCTOBER 2026</p>
+        <h3>Participant, Capture The Flag (CTF): For Beginners</h3>
+        <p class="place">Taylor's University, Subang Jaya</p>
+        <ul class="points">
+          <li>Competed as a team of 4 on web exploitation, cryptography, forensics and Open-Source Intelligence challenges.</li>
+          <li>Finished in the top 5.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="date">JAN 2022 - JAN 2023</p>
+        <h3>Treasurer, Culinary Club</h3>
+        <p class="place">Chung Ling Private High School, Penang</p>
+        <ul class="points">
+          <li>Managed the club funds and recorded income and expenses.</li>
+          <li>Prepared budgets and reports for the committee and the teacher advisor.</li>
+          <li>Planned club activities with the members within the budget.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="certifications">
+      <p class="eyebrow">Certifications</p>
+      <h2>What I've completed</h2>
+      <p class="lead">Mostly vendor certifications in security monitoring and cybersecurity basics.</p>
+
+      <div class="card">
+        <ul class="cert-list">
+          <li>Stellar Cyber: Security Operations Centre Analyst Associate and Essentials Associate <span>Jan 2026</span></li>
+          <li>SentinelOne: Singularity AI Security Information and Event Management Foundations <span>Jan 2026</span></li>
+          <li>Acronis: Tech Associate Cybersecurity <span>Jan 2026</span></li>
+          <li>Cato Networks: Cato Certified Associate <span>Jan 2026</span></li>
+          <li>IBM SkillsBuild: Cybersecurity Fundamentals <span>Jun 2025</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <p class="eyebrow">Skills</p>
+      <h2>What I can do</h2>
+      <p class="lead">Technical skills, working skills and the languages I speak.</p>
+
+      <div class="three-columns">
+        <article class="card">
+          <h3>Technical</h3>
+          <p class="small-title">Security</p>
+          <ul class="chips">
+            <li>Vulnerability assessment</li>
+            <li>Penetration testing</li>
+            <li>Burp Suite</li>
+            <li>Kali Linux</li>
+            <li>Stellar Cyber</li>
+            <li>SentinelOne</li>
+          </ul>
+          <p class="small-title">Systems and scripting</p>
+          <ul class="chips">
+            <li>Linux</li>
+            <li>Windows</li>
+            <li>PowerShell</li>
+            <li>Bash</li>
+            <li>Python</li>
+            <li>Networking</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Working skills</h3>
+          <ul class="chips">
+            <li>Analytical and problem-solving</li>
+            <li>Communication and documentation</li>
+            <li>Following procedures</li>
+            <li>Working in a team</li>
+            <li>Time management</li>
+            <li>Multitasking</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Languages</h3>
+          <ul class="language-list">
+            <li>English <span>Fluent</span></li>
+            <li>Chinese Mandarin <span>Fluent</span></li>
+            <li>Bahasa Malaysia <span>Conversational</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>Get in touch</h2>
+        <p>If you have a question about my work, or an internship opportunity, feel free to send me a message.</p>
+        <a class="button" href="mailto:bryanttanhowe@gmail.com">bryanttanhowe@gmail.com</a>
+        <a class="button-outline" href="https://www.linkedin.com/in/bryant-tan-h/" target="_blank">LinkedIn</a>
+        <a class="button-outline" href="https://github.com/Bwahhh" target="_blank">GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+    // same header and footer loader as home-page.html
+    function loadPartial(id, file) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      fetch(file)
+        .then(function(r) { return r.text(); })
+        .then(function(html) {
+          el.innerHTML = html;
+          el.querySelectorAll('script').forEach(function(old) {
+            var s = document.createElement('script');
+            if (old.src) { s.src = old.src; } else { s.textContent = old.textContent; }
+            document.head.appendChild(s);
+            old.remove();
+          });
+        })
+        .catch(function(e) { console.warn(e); });
+    }
+
+    loadPartial('header-placeholder', 'header.html');
+    loadPartial('footer-placeholder', 'footer.html');
+
+    function performSearch() {
+      var input = document.getElementById('searchInput');
+      var q = input ? input.value.trim() : '';
+      if (q) {
+        localStorage.setItem('searchQuery', q);
+        window.location.href = 'Product_Page.html';
+      } else {
+        alert('Please enter a product name to search.');
+      }
+    }
+  </script>
+
+</body>
+</html>
