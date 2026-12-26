@@ -536,50 +536,50 @@
       </div>
       <div class="products-grid">
 
-        <div class="product-card">
+        <div class="product-card" data-product-id="1">
           <div class="product-thumb">🎧</div>
           <div class="product-info">
             <div class="product-name">Gaming Headphones X900</div>
             <p class="product-desc">Surround sound headset with noise-cancelling mic and RGB lighting.</p>
             <div class="product-footer">
               <div class="product-price">RM259.99</div>
-              <button class="btn-add-cart" onclick="addToCart('Gaming Headphones X900', 259.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Headphones X900', 259.99)">Add to cart</button>
             </div>
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-product-id="2">
           <div class="product-thumb">⌨️</div>
           <div class="product-info">
             <div class="product-name">Mechanical Keyboard K75</div>
             <p class="product-desc">Compact RGB mechanical keyboard with blue switches.</p>
             <div class="product-footer">
               <div class="product-price">RM189.99</div>
-              <button class="btn-add-cart" onclick="addToCart('Mechanical Keyboard K75', 189.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Mechanical Keyboard K75', 189.99)">Add to cart</button>
             </div>
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-product-id="3">
           <div class="product-thumb">🖱️</div>
           <div class="product-info">
             <div class="product-name">Gaming Mouse G502X</div>
             <p class="product-desc">Ultra-precise mouse with adjustable DPI and ergonomic build.</p>
             <div class="product-footer">
               <div class="product-price">RM149.99</div>
-              <button class="btn-add-cart" onclick="addToCart('Gaming Mouse G502X', 149.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Mouse G502X', 149.99)">Add to cart</button>
             </div>
           </div>
         </div>
 
-        <div class="product-card">
+        <div class="product-card" data-product-id="6">
           <div class="product-thumb">💻</div>
           <div class="product-info">
             <div class="product-name">Gaming Laptop Legion 7</div>
             <p class="product-desc">RTX 4070 graphics, 240Hz display, 1TB SSD.</p>
             <div class="product-footer">
               <div class="product-price">RM6,999.99</div>
-              <button class="btn-add-cart" onclick="addToCart('Gaming Laptop Legion 7', 6999.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Laptop Legion 7', 6999.99)">Add to cart</button>
             </div>
           </div>
         </div>
@@ -654,6 +654,16 @@
 
     loadPartial('header-placeholder', 'header.html');
     loadPartial('footer-placeholder', 'footer.html');
+
+    document.querySelectorAll('.products-grid .product-card').forEach(function(card) {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function() {
+        localStorage.setItem('selectedProduct', card.dataset.productId);
+        if (requireLogin('product-detail-page.html', 'view product details')) {
+          window.location.href = 'product-detail-page.html';
+        }
+      });
+    });
 
     function addToCart(name, price) {
       var cart = JSON.parse(localStorage.getItem('cart') || '[]');
