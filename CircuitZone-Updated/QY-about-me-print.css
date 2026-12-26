@@ -1,0 +1,149 @@
+/* QY About Me - Print Stylesheet */
+
+@media print {
+
+    /* Change website colours for printing */
+    :root {
+        --background-color: #ffffff;
+        --card-background: #ffffff;
+        --main-text: #000000;
+        --secondary-text: #333333;
+        --main-blue: #333333;
+        --light-blue: #000000;
+        --link-blue: #000000;
+        --hover-blue: #000000;
+        --dark-blue: #ffffff;
+        --border-color: #cccccc;
+    }
+
+    /* White background and black text */
+    body {
+        background-color: white;
+        color: black;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Page layout */
+    .page {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        color: black;
+        font-size: 11pt;
+    }
+
+    /* Hide unnecessary elements */
+    #header-placeholder,
+    #footer-placeholder,
+    #backToTop,
+    .page .back-link,
+    .page .hero .button,
+    .page .hero .button-outline,
+    .page .contact .button-outline {
+        display: none !important;
+    }
+
+    /* Hero section */
+    .page .hero {
+        display: block;
+        background-color: white;
+        border: none;
+        box-shadow: none;
+        padding: 10px 0;
+    }
+
+    /* Profile photo */
+    .page .photo {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 1px solid black;
+        box-shadow: none;
+    }
+
+    /* Cards */
+    .page .card {
+        background-color: white;
+        border: 1px solid var(--border-color);
+        box-shadow: none;
+        margin-bottom: 12px;
+        padding: 15px;
+        transform: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* Remove hover effects */
+    .page .card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Single-column layout */
+    .page .two-columns {
+        display: block;
+    }
+
+    /* Headings */
+    .page h2 {
+        border-bottom: 1px solid black;
+    }
+
+    /* Skill bars */
+    .page .bar {
+        background-color: #dddddd;
+        border: 1px solid black;
+    }
+
+    .page .bar-fill {
+        background-color: #777777;
+        animation: none;
+    }
+
+    /* Chips */
+    .page .chips li {
+        background-color: white;
+        border: 1px solid var(--border-color);
+    }
+
+    /* Project tags */
+    .page .tag {
+        background-color: white;
+        border: 1px solid var(--border-color);
+    }
+
+    /* Contact section */
+    .page .contact {
+        background-color: white;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+    }
+
+    /* Keep contact email visible */
+    .page .contact .button {
+        display: inline-block !important;
+        background-color: white;
+        color: black;
+        border: none;
+        padding: 0;
+        margin: 0;
+        font-weight: normal;
+        text-decoration: none;
+    }
+
+    /* Prevent headings from splitting */
+    .page h1,
+    .page h2,
+    .page h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    /* Prevent images from splitting */
+    .page img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+}
