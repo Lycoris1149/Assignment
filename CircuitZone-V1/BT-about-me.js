@@ -1,27 +1,11 @@
 // BT-about-me.js
 // Scripts for the portfolio page (BT-about-me.html).
-
-// Load the shared header and footer into their placeholders (same loader as home-page.html)
-function loadPartial(id, file) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  fetch(file)
-    .then(function(r) { return r.text(); })
-    .then(function(html) {
-      el.innerHTML = html;
-      // scripts inserted with innerHTML do not run, so copy each one into the page
-      el.querySelectorAll('script').forEach(function(old) {
-        var s = document.createElement('script');
-        if (old.src) { s.src = old.src; } else { s.textContent = old.textContent; }
-        document.head.appendChild(s);
-        old.remove();
-      });
-    })
-    .catch(function(e) { console.warn(e); });
-}
-
-loadPartial('header-placeholder', 'header.html');
-loadPartial('footer-placeholder', 'footer.html');
+//
+// Note: BT-about-me.html has the shared header/footer markup pasted directly
+// into the page (it does not use #header-placeholder/#footer-placeholder),
+// so there is no fetch()-based partial loader here. That approach was removed
+// because it was dead code on this page and would also fail if the file is
+// opened directly via file:// instead of a local server.
 
 // Search box in the header: save the keyword and open the products page
 function performSearch() {
