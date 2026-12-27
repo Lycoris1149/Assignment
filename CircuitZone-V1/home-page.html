@@ -560,7 +560,7 @@
             <p class="product-desc">Surround sound headset with noise-cancelling mic and RGB lighting.</p>
             <div class="product-footer">
               <div class="product-price">RM259.99</div>
-              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Headphones X900', 259.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Headphones X900', 259.99, 'png product/Gaming Headphones x900.png')">Add to cart</button>
             </div>
           </div>
         </div>
@@ -572,7 +572,7 @@
             <p class="product-desc">Compact RGB mechanical keyboard with blue switches.</p>
             <div class="product-footer">
               <div class="product-price">RM189.99</div>
-              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Mechanical Keyboard K75', 189.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Mechanical Keyboard K75', 189.99, 'png product/Mechanical Keyboard K75.png')">Add to cart</button>
             </div>
           </div>
         </div>
@@ -584,7 +584,7 @@
             <p class="product-desc">Ultra-precise mouse with adjustable DPI and ergonomic build.</p>
             <div class="product-footer">
               <div class="product-price">RM149.99</div>
-              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Mouse G502X', 149.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Mouse G502X', 149.99, 'png product/Gaming Mouse G502X.png')">Add to cart</button>
             </div>
           </div>
         </div>
@@ -596,7 +596,7 @@
             <p class="product-desc">RTX 4070 graphics, 240Hz display, 1TB SSD.</p>
             <div class="product-footer">
               <div class="product-price">RM6,999.99</div>
-              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Laptop Legion 7', 6999.99)">Add to cart</button>
+              <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart('Gaming Laptop Legion 7', 6999.99, 'png product/Gaming laptop Legion 7.png')">Add to cart</button>
             </div>
           </div>
         </div>
@@ -682,13 +682,13 @@
       });
     });
 
-    function addToCart(name, price) {
+    function addToCart(name, price, image) {
       var cart = JSON.parse(localStorage.getItem('cart') || '[]');
       var existing = cart.find(function(i) { return i.name === name; });
       if (existing) {
         existing.quantity++;
       } else {
-        cart.push({ name: name, price: price, quantity: 1 });
+        cart.push({ name: name, price: price, quantity: 1, image: image || '' });
       }
       localStorage.setItem('cart', JSON.stringify(cart));
 
