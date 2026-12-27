@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitZone - About Bryant</title>  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+
+  <link rel="stylesheet" href="external-css.css">
+  <link rel="stylesheet" href="about-me-shared.css">
+  <link rel="stylesheet" href="BT-about-me-print.css" media="print">
+  <style>
+    .reveal.visible .ring-fill.p95 { stroke-dashoffset: 5.25; }
+  </style>
+</head>
+<body>
+
+<link rel="stylesheet" href="external-css.css">
+<style>
+  .user-menu {
+    position: relative;
+  }
+
+  .user-avatar-btn {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .user-avatar-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .user-avatar-btn .avatar-initials {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(var(--text-rgb),0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 2000;
+    overflow: hidden;
+  }
+
+  .user-dropdown.open {
+    display: block;
+  }
+
+  .dropdown-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dropdown-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .dropdown-email {
+    font-size: 0.78rem;
+    color: rgba(var(--text-rgb),0.4);
+    margin-top: 2px;
+  }
+
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    background: none;
+    border: none;
+    color: rgba(var(--text-rgb),0.7);
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(36,100,215,0.15);
+    color: var(--text-primary);
+  }
+
+  .dropdown-item.signout {
+    color: var(--danger);
+    border-top: 1px solid var(--border);
+  }
+
+  .dropdown-item.signout:hover {
+    background: rgba(255,71,87,0.1);
+    color: var(--danger);
+  }
+
+  .sign-in-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .sign-in-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .theme-toggle-btn {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .theme-toggle-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+</style>
+
+<header>
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+      <g>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750" points="70,70 150,50 130,130 50,150"></polygon>
+        <polygon stroke-width="1" fill="url(#gradiente)" points="100,70 150,100 100,130 50,100"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+            <stop stop-color="#1e2026" offset="20%"></stop>
+            <stop stop-color="#414750" offset="60%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(45 100 100) translate(80, 95)" fill="#ffe4a1" points="5,0 5,5 0,5 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(80, 55)" fill="#ccb069" points="6,0 6,6 0,6 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(70, 80)" fill="#fff" points="2,0 2,2 0,2 0,0"></polygon>
+        <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+        <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+      </g>
+    </svg>
+    CircuitZone
+  </div>
+
+  <nav>
+    <a href="home-page.html" class="nav-link">Home</a>
+    <a href="about-us.html" class="nav-link">About Us</a>
+    <a href="product-page.html" class="nav-link">Products</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search products..." id="searchInput">
+      <button class="search-btn" onclick="performSearch()">🔍</button>
+    </div>
+
+    <button class="theme-toggle-btn" type="button" id="themeToggleBtn" aria-label="Switch to light theme" title="Switch theme">🌙</button>
+
+    <button class="wishlist-btn" type="button" data-gate="whishlist.html" data-reason="view your wishlist">❤️ Wishlist</button>
+
+    <button class="cart-btn" type="button" data-gate="cart.html" data-reason="view your cart">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div id="authGuest">
+      <a class="sign-in-btn" href="signup-login-page.html#login">Sign in</a>
+    </div>
+
+    <div class="user-menu" id="authUser" hidden>
+      <button class="user-avatar-btn" id="userAvatarBtn">
+        <span class="avatar-initials" id="userInitials">?</span>
+        <span id="userFirstName">Account</span>
+        ▾
+      </button>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-name" id="dropdownName">—</div>
+          <div class="dropdown-email" id="dropdownEmail">—</div>
+        </div>
+        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+        <a href="whishlist.html" class="dropdown-item">❤️ Wishlist</a>
+        <a href="cart.html" class="dropdown-item">🛒 My Cart</a>
+        <button class="dropdown-item signout" id="signOutBtn">↩ Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="auth-modal" id="authModal" hidden>
+  <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-icon">🔒</div>
+    <h3 id="authModalTitle">Sign in to continue</h3>
+    <p id="authModalText">Please sign in or create an account first.</p>
+    <div class="auth-modal-actions">
+      <a class="auth-modal-primary" id="authModalSignIn" href="signup-login-page.html#login">Sign in</a>
+      <a class="auth-modal-secondary" href="signup-login-page.html#signup">Create account</a>
+    </div>
+    <button class="auth-modal-close" id="authModalClose" type="button">Not now</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var SIGN_IN_PAGE = 'signup-login-page.html';
+  var SAFE_TARGET = /^[\w\-. ]+\.html$/;
+
+  function loggedIn() {
+    return localStorage.getItem('isLoggedIn') === 'true';
+  }
+
+  function rememberTarget(target) {
+    if (SAFE_TARGET.test(target)) sessionStorage.setItem('afterLogin', target);
+  }
+
+  function openAuthPrompt(reason) {
+    document.getElementById('authModalText').textContent = 'Please sign in or create an account to ' + reason + '.';
+    document.getElementById('authModal').hidden = false;
+    document.getElementById('authModalSignIn').focus();
+  }
+
+  function closeAuthPrompt() {
+    document.getElementById('authModal').hidden = true;
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    var btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.textContent = theme === 'light' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+  }
+
+  function initThemeToggle() {
+    applyTheme(localStorage.getItem('theme') || 'dark');
+    var btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+    }
+  }
+
+  window.requireLogin = function(target, reason) {
+    if (loggedIn()) return true;
+    rememberTarget(target);
+    openAuthPrompt(reason || 'continue');
+    return false;
+  };
+
+  function initHeader() {
+    initThemeToggle();
+
+    var currentPage = decodeURIComponent(window.location.pathname.split('/').pop());
+
+    if (!loggedIn() && document.body.hasAttribute('data-requires-auth')) {
+      rememberTarget(currentPage);
+      window.location.replace(SIGN_IN_PAGE + '#login');
+      return;
+    }
+
+    document.querySelectorAll('[data-gate]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var target = btn.dataset.gate;
+        if (window.requireLogin(target, btn.dataset.reason)) window.location.href = target;
+      });
+    });
+
+    var modal = document.getElementById('authModal');
+    document.getElementById('authModalClose').addEventListener('click', closeAuthPrompt);
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeAuthPrompt();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeAuthPrompt();
+    });
+
+    var isLoggedIn = loggedIn();
+    var guestEl = document.getElementById('authGuest');
+    var userEl = document.getElementById('authUser');
+
+    if (isLoggedIn) {
+      var user = JSON.parse(localStorage.getItem('activeUser') || '{}');
+      var firstName = user.firstName || 'Account';
+      var lastName = user.lastName || '';
+      var email = user.email || '';
+      var initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+
+      document.getElementById('userInitials').textContent = initials;
+      document.getElementById('userFirstName').textContent = firstName;
+      document.getElementById('dropdownName').textContent = firstName + ' ' + lastName;
+      document.getElementById('dropdownEmail').textContent = email;
+
+      guestEl.hidden = true;
+      userEl.hidden = false;
+    } else {
+      guestEl.hidden = false;
+      userEl.hidden = true;
+    }
+
+    var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    var total = cart.reduce(function(sum, item) { return sum + (item.quantity || 1); }, 0);
+    var cartEl = document.getElementById('cartCount');
+    if (cartEl) cartEl.textContent = total;
+
+    var avatarBtn = document.getElementById('userAvatarBtn');
+    var dropdown = document.getElementById('userDropdown');
+
+    if (avatarBtn) {
+      avatarBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+    }
+
+    document.addEventListener('click', function() {
+      if (dropdown) dropdown.classList.remove('open');
+    });
+
+    var signOutBtn = document.getElementById('signOutBtn');
+    if (signOutBtn) {
+      signOutBtn.addEventListener('click', function() {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('activeUser');
+        window.location.href = 'signup-login-page.html';
+      });
+    }
+
+    var links = document.querySelectorAll('nav .nav-link');
+    var current = window.location.pathname.split('/').pop();
+    links.forEach(function(link) {
+      if (link.getAttribute('href').split('/').pop() === current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader);
+  } else {
+    initHeader();
+  }
+})();
+</script>
+
+
+  <div class="me-wrap">
+    <a class="back-link" href="about-us.html">&larr; Back to About Us</a>
+
+    <section class="hero" id="top">
+      <div>
+        <p class="hero-eyebrow">Hi, I'm</p>
+        <h1>Bryant Tan Howe</h1>
+        <p class="hero-role">Cybersecurity student</p>
+        <p class="hero-intro">I'm an Information Technology student at Sunway University, majoring in Computer Networking and Security. I'm interested in security monitoring, log analysis and vulnerability management, and I learn best by doing, through internships, CTF competitions and hands-on labs.</p>
+        <div class="hero-facts">
+          <span class="fact">📍 From Penang, now in Petaling Jaya</span>
+          <span class="fact">🎓 Sunway University, Year 2</span>
+          <span class="fact">🏅 Diploma CGPA 3.79 (Distinction)</span>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn-main" href="mailto:bryanttanhowe@gmail.com">Email me</a>
+          <a class="btn-ghost" href="pic and certificate/Bryant-Tan-Howe-CV.pdf" download>Download CV</a>
+          <a class="btn-ghost" href="#projects">See my projects</a>
+        </div>
+      </div>
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          BT
+          <img src="pic and certificate/BT-photo.jpg" alt="Photo of Bryant Tan Howe" onerror="this.remove()">
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-strip reveal">
+      <div class="stat"><div class="stat-number" data-value="6">6</div><div class="stat-label">Months as a SOC intern</div></div>
+      <div class="stat"><div class="stat-number" data-value="3.79" data-decimals="2">3.79</div><div class="stat-label">Diploma CGPA</div></div>
+      <div class="stat"><div class="stat-number" data-value="5">5</div><div class="stat-label">Certifications earned</div></div>
+      <div class="stat"><div class="stat-number" data-value="3">3</div><div class="stat-label">Languages spoken</div></div>
+    </div>
+
+    <section class="block reveal" id="about">
+      <p class="block-eyebrow">About me</p>
+      <h2>A quick introduction</h2>
+      <p class="block-lead">Where I'm coming from and what I'm working towards.</p>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>Who I am</h3>
+          <p>I finished a Diploma in Computer Science at INTI International College Penang and I'm now doing my degree at Sunway University. My studies and my own practice cover networking, Linux, Windows and security tools.</p>
+          <p>Outside of tech, I like cars and music.</p>
+        </div>
+        <div class="panel">
+          <h3>What I'm aiming for</h3>
+          <ul class="goal-list">
+            <li>🛡️ Security monitoring in a SOC</li>
+            <li>🧪 Vulnerability assessment &amp; penetration testing</li>
+            <li>🛠️ Hands-on experience through internships</li>
+            <li>🚩 More CTF competitions and labs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education">
+      <p class="block-eyebrow reveal">Education</p>
+      <h2 class="reveal">Where I've studied</h2>
+      <p class="block-lead reveal">Newest first.</p>
+
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">SEP 2026 – PRESENT</div>
+              <h3 class="t-title">BSc (Hons) Information Technology <span class="t-badge">In progress</span></h3>
+              <p class="t-place">Computer Networking and Security · Sunway University, Subang Jaya · Year 2, Semester 1</p>
+              <div class="chips"><span class="chip soft">Distributed Systems</span><span class="chip soft">IoT Networking and Security</span><span class="chip soft">Web Fundamentals</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">APR 2024 – APR 2026</div>
+              <h3 class="t-title">Diploma in Computer Science (Distinction)</h3>
+              <p class="t-place">INTI International College, Penang</p>
+              <p>Dean's List four times: Apr 2024, Aug 2024, Apr 2025 and Aug 2025.</p>
+              <div class="chips"><span class="chip soft">Cybersecurity Fundamentals</span><span class="chip soft">Digital Forensics</span><span class="chip soft">Digital and Cyber Laws</span></div>
+            </div>
+            <div class="ring-box">
+              <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="CGPA 3.79 out of 4.00">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-fill p95" cx="60" cy="60" r="50" pathLength="100" transform="rotate(-90 60 60)"></circle>
+              </svg>
+              <div class="ring-text"><span class="ring-value">3.79</span><span class="ring-sub">CGPA</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">JAN 2018 – DEC 2023</div>
+              <h3 class="t-title">Unified Examination Certificate (UEC)</h3>
+              <p class="t-place">Chung Ling Private High School, Penang · also sat SPM in 2022</p>
+              <div class="chips"><span class="chip soft">English · B3</span><span class="chip soft">Computing and IT · B3</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="experience">
+      <p class="block-eyebrow reveal">Experience</p>
+      <h2 class="reveal">Where I've worked</h2>
+      <p class="block-lead reveal">One cybersecurity internship and one part-time job.</p>
+
+      <div class="timeline">
+        <div class="t-item work reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">JAN 2026 – JUN 2026 · 6 MONTHS</div>
+              <h3 class="t-title">Cybersecurity Intern</h3>
+              <p class="t-place">Exabytes, Puchong</p>
+              <ul class="bullets">
+                <li>Trained with the Security Operations Centre team for one month on Stellar Cyber and SentinelOne, learning how security monitoring and endpoint protection work.</li>
+                <li>Carried out vulnerability assessment and penetration testing on a few web applications, scanning and testing manually with Burp Suite and Linux tools.</li>
+                <li>Wrote technical reports for each finding with steps to reproduce, evidence and a severity rating.</li>
+                <li>Worked under the guidance of the team lead, using networking, Linux and Windows fundamentals.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Stellar Cyber</span><span class="chip">SentinelOne</span><span class="chip">Burp Suite</span><span class="chip">Kali Linux</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item work reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">DEC 2023 – MAR 2024 · 3 MONTHS</div>
+              <h3 class="t-title">Part-time Sales Assistant</h3>
+              <p class="t-place">Switch (CG-Computers), Penang</p>
+              <ul class="bullets">
+                <li>Talked with customers and helped them choose products.</li>
+                <li>Had the top sales in February 2024.</li>
+                <li>Learned the products well while working on the shop floor.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <p class="block-eyebrow reveal">Skills</p>
+      <h2 class="reveal">What I can do</h2>
+      <p class="block-lead reveal">Technical skills, working skills and the languages I speak.</p>
+
+      <div class="skills-grid">
+        <div class="panel reveal">
+          <h3>Technical</h3>
+          <div class="skill-group">
+            <h4>Security</h4>
+            <div class="chips"><span class="chip">Vulnerability assessment</span><span class="chip">Penetration testing</span><span class="chip">Burp Suite</span><span class="chip">Kali Linux</span><span class="chip">Stellar Cyber</span><span class="chip">SentinelOne</span></div>
+          </div>
+          <div class="skill-group">
+            <h4>Systems &amp; scripting</h4>
+            <div class="chips"><span class="chip">Linux</span><span class="chip">Windows</span><span class="chip">PowerShell</span><span class="chip">Bash</span><span class="chip">Python</span><span class="chip">Networking</span></div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Working skills</h3>
+          <div class="chips">
+            <span class="chip soft">Analytical &amp; problem-solving</span>
+            <span class="chip soft">Communication &amp; documentation</span>
+            <span class="chip soft">Following procedures</span>
+            <span class="chip soft">Working in a team</span>
+            <span class="chip soft">Time management</span>
+            <span class="chip soft">Multitasking</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Languages</h3>
+          <div class="lang-row">
+            <div><div class="lang-name">English</div><div class="lang-level">Fluent</div></div>
+            <div class="meter"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></div>
+          </div>
+          <div class="lang-row">
+            <div><div class="lang-name">Chinese Mandarin</div><div class="lang-level">Fluent</div></div>
+            <div class="meter"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></div>
+          </div>
+          <div class="lang-row">
+            <div><div class="lang-name">Bahasa Malaysia</div><div class="lang-level">Conversational</div></div>
+            <div class="meter"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <p class="block-eyebrow reveal">Projects</p>
+      <h2 class="reveal">Things I've built and practised</h2>
+      <p class="block-lead reveal">One team project from my diploma and one self-study project.</p>
+
+      <div class="project-grid">
+        <div class="panel project-card reveal">
+          <span class="project-tag">Diploma project · Team leader</span>
+          <h3>NetEcho, Network Topology Visualization</h3>
+          <p class="project-date">Aug 2025 – Dec 2025</p>
+          <p>A Python tool that finds devices on a network and maps how they connect.</p>
+          <ul class="bullets">
+            <li>Built using Scapy to discover devices and map connections.</li>
+            <li>Added device availability checks and traffic analysis using Scapy and Ping3.</li>
+            <li>Used MySQL, PyVis and ReportLab to store the data and create interactive diagrams and reports.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Scapy</span><span class="chip">Ping3</span><span class="chip">MySQL</span><span class="chip">PyVis</span><span class="chip">ReportLab</span>
+          </div>
+        </div>
+
+        <div class="panel project-card reveal">
+          <span class="project-tag">Self-learning · ongoing</span>
+          <h3>Web Security Labs, PortSwigger Web Security Academy</h3>
+          <p class="project-date">Jan 2026 – Present</p>
+          <p>Hands-on labs practising real web application vulnerabilities in a controlled environment.</p>
+          <ul class="bullets">
+            <li>Finished hands-on labs on SQL injection, UNION-based attacks and blind SQL injection.</li>
+            <li>Practised finding and testing web application vulnerabilities in controlled lab environments.</li>
+            <li>Wrote down testing steps, findings and key takeaways in Notion.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">SQL injection</span><span class="chip">Web security</span><span class="chip">Notion</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="achievements">
+      <p class="block-eyebrow reveal">Beyond the classroom</p>
+      <h2 class="reveal">Competitions &amp; leadership</h2>
+      <p class="block-lead reveal">CTF competitions, and a leadership role back in school.</p>
+
+      <div class="origami-grid">
+        <div class="panel activity-card reveal">
+          <div class="activity-top">
+            <div class="activity-icon">🚩</div>
+            <span class="activity-tag">CTF · Battle of Hackers 2026</span>
+          </div>
+          <h3>Participant, Battle of Hackers 2026</h3>
+          <p class="activity-org">Team competition</p>
+          <p>Worked under time pressure and finished in the top 35.</p>
+        </div>
+
+        <div class="panel activity-card reveal">
+          <div class="activity-top">
+            <div class="activity-icon">🚩</div>
+            <span class="activity-tag">CTF · 24 Oct 2026</span>
+          </div>
+          <h3>Participant, CTF: For Beginners</h3>
+          <p class="activity-org">Taylor's University, Subang Jaya</p>
+          <p>Competed as a team of 4 on web exploitation, cryptography, forensics and OSINT challenges. Finished in the top 5.</p>
+        </div>
+
+        <div class="panel activity-card reveal">
+          <div class="activity-top">
+            <div class="activity-icon">🍳</div>
+            <span class="activity-tag">Jan 2022 – Jan 2023</span>
+          </div>
+          <h3>Treasurer, Culinary Club</h3>
+          <p class="activity-org">Chung Ling Private High School, Penang</p>
+          <p>Managed club funds, prepared budgets and reports, and planned activities within budget.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="certifications">
+      <p class="block-eyebrow reveal">Certifications</p>
+      <h2 class="reveal">What I've completed</h2>
+      <p class="block-lead reveal">Mostly vendor certifications in security monitoring and cybersecurity basics.</p>
+
+      <div class="panel reveal">
+        <ul class="goal-list">
+          <li>Stellar Cyber: Security Operations Centre Analyst Associate and Essentials Associate <span class="chip soft" style="margin-left:8px;">Jan 2026</span></li>
+          <li>SentinelOne: Singularity AI SIEM Foundations <span class="chip soft" style="margin-left:8px;">Jan 2026</span></li>
+          <li>Acronis: Tech Associate Cybersecurity <span class="chip soft" style="margin-left:8px;">Jan 2026</span></li>
+          <li>Cato Networks: Cato Certified Associate <span class="chip soft" style="margin-left:8px;">Jan 2026</span></li>
+          <li>IBM SkillsBuild: Cybersecurity Fundamentals <span class="chip soft" style="margin-left:8px;">Jun 2025</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block reveal" id="contact">
+      <div class="contact-card">
+        <h2>Get in touch</h2>
+        <p>If you have a question about my work, or an internship opportunity, feel free to send me a message.</p>
+        <a class="btn-main" href="mailto:bryanttanhowe@gmail.com">bryanttanhowe@gmail.com</a>
+        <a class="btn-ghost" href="pic and certificate/Bryant-Tan-Howe-CV.pdf" download>Download CV</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/bryant-tan-h/" target="_blank">LinkedIn</a>
+        <a class="btn-ghost" href="https://github.com/Bwahhh" target="_blank">GitHub</a>
+        <p class="contact-note">References available on request.</p>
+      </div>
+    </section>
+  </div>
+
+<footer>
+  <p>&copy; 2026 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+
+  <script src="BT-about-me.js"></script>
+  <script>
+    function showNumber(el, value) {
+      var decimals = Number(el.dataset.decimals || 0);
+      el.textContent = value.toFixed(decimals);
+    }
+    function countUp(el) {
+      var target = Number(el.dataset.value);
+      var started = null;
+      function frame(time) {
+        if (started === null) started = time;
+        var progress = Math.min((time - started) / 1200, 1);
+        showNumber(el, target * progress);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    function revealOnScroll() {
+      var items = document.querySelectorAll('.reveal');
+      var numbers = document.querySelectorAll('.stat-number');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      document.body.classList.add('js-reveal');
+      var watcher = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          watcher.unobserve(entry.target);
+          if (entry.target.classList.contains('stats-strip')) numbers.forEach(countUp);
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function(el) { watcher.observe(el); });
+    }
+    document.addEventListener('DOMContentLoaded', revealOnScroll);
+  </script>
+
+</body>
+</html>

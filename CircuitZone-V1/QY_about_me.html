@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitZone - About QingYi</title>  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+
+  <link rel="stylesheet" href="external-css.css">
+  <link rel="stylesheet" href="about-me-shared.css">
+  <link rel="stylesheet" href="QY-about-me-print.css" media="print">
+  <style>
+    /* QY's photo was zoomed in too tight on her face; nudge the visible crop
+       down a little so more of the photo (not just the very top) shows. */
+    #qyPhoto { object-position: center 30%; }
+  </style>
+</head>
+<body>
+
+<link rel="stylesheet" href="external-css.css">
+<style>
+  .user-menu {
+    position: relative;
+  }
+
+  .user-avatar-btn {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .user-avatar-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .user-avatar-btn .avatar-initials {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(var(--text-rgb),0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    min-width: 200px;
+    z-index: 2000;
+    overflow: hidden;
+  }
+
+  .user-dropdown.open {
+    display: block;
+  }
+
+  .dropdown-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dropdown-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .dropdown-email {
+    font-size: 0.78rem;
+    color: rgba(var(--text-rgb),0.4);
+    margin-top: 2px;
+  }
+
+  .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    background: none;
+    border: none;
+    color: rgba(var(--text-rgb),0.7);
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(36,100,215,0.15);
+    color: var(--text-primary);
+  }
+
+  .dropdown-item.signout {
+    color: var(--danger);
+    border-top: 1px solid var(--border);
+  }
+
+  .dropdown-item.signout:hover {
+    background: rgba(255,71,87,0.1);
+    color: var(--danger);
+  }
+
+  .sign-in-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 8px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .sign-in-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .theme-toggle-btn {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .theme-toggle-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+</style>
+
+<header>
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" height="60" width="60" viewBox="0 0 200 200">
+      <g>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="0.5" stroke="#d3a410" fill="none" points="70,70 148,50 130,130 50,150"></polygon>
+        <polygon transform="rotate(45 100 100)" stroke-width="1" fill="#414750" points="70,70 150,50 130,130 50,150"></polygon>
+        <polygon stroke-width="1" fill="url(#gradiente)" points="100,70 150,100 100,130 50,100"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente">
+            <stop stop-color="#1e2026" offset="20%"></stop>
+            <stop stop-color="#414750" offset="60%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="translate(20, 31)" fill="#b7870f" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="translate(20, 31)" fill="url(#gradiente2)" points="40,-40 80,-40 80,99 40,75"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="0%" y1="-17%" x1="10%" id="gradiente2">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(180 100 100) translate(20, 20)" fill="#d3a410" points="80,50 80,75 80,99 40,75"></polygon>
+        <polygon transform="rotate(0 100 100) translate(60, 20)" fill="url(#gradiente3)" points="40,-40 80,-40 80,85 40,110.2"></polygon>
+        <defs>
+          <linearGradient y2="100%" x2="10%" y1="0%" x1="0%" id="gradiente3">
+            <stop stop-color="#d3a51000" offset="20%"></stop>
+            <stop stop-color="#d3a51054" offset="100%"></stop>
+          </linearGradient>
+        </defs>
+        <polygon transform="rotate(45 100 100) translate(80, 95)" fill="#ffe4a1" points="5,0 5,5 0,5 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(80, 55)" fill="#ccb069" points="6,0 6,6 0,6 0,0"></polygon>
+        <polygon transform="rotate(45 100 100) translate(70, 80)" fill="#fff" points="2,0 2,2 0,2 0,0"></polygon>
+        <polygon fill="#292d34" points="29.5,99.8 100,142 100,172 29.5,130"></polygon>
+        <polygon transform="translate(50, 92)" fill="#1f2127" points="50,50 120.5,8 120.5,35 50,80"></polygon>
+      </g>
+    </svg>
+    CircuitZone
+  </div>
+
+  <nav>
+    <a href="home-page.html" class="nav-link">Home</a>
+    <a href="about-us.html" class="nav-link">About Us</a>
+    <a href="product-page.html" class="nav-link">Products</a>
+  </nav>
+
+  <div class="header-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search products..." id="searchInput">
+      <button class="search-btn" onclick="performSearch()">🔍</button>
+    </div>
+
+    <button class="theme-toggle-btn" type="button" id="themeToggleBtn" aria-label="Switch to light theme" title="Switch theme">🌙</button>
+
+    <button class="wishlist-btn" type="button" data-gate="whishlist.html" data-reason="view your wishlist">❤️ Wishlist</button>
+
+    <button class="cart-btn" type="button" data-gate="cart.html" data-reason="view your cart">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div id="authGuest">
+      <a class="sign-in-btn" href="signup-login-page.html#login">Sign in</a>
+    </div>
+
+    <div class="user-menu" id="authUser" hidden>
+      <button class="user-avatar-btn" id="userAvatarBtn">
+        <span class="avatar-initials" id="userInitials">?</span>
+        <span id="userFirstName">Account</span>
+        ▾
+      </button>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-name" id="dropdownName">—</div>
+          <div class="dropdown-email" id="dropdownEmail">—</div>
+        </div>
+        <a href="profile.html" class="dropdown-item">👤 My Profile</a>
+        <a href="whishlist.html" class="dropdown-item">❤️ Wishlist</a>
+        <a href="cart.html" class="dropdown-item">🛒 My Cart</a>
+        <button class="dropdown-item signout" id="signOutBtn">↩ Sign out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="auth-modal" id="authModal" hidden>
+  <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-icon">🔒</div>
+    <h3 id="authModalTitle">Sign in to continue</h3>
+    <p id="authModalText">Please sign in or create an account first.</p>
+    <div class="auth-modal-actions">
+      <a class="auth-modal-primary" id="authModalSignIn" href="signup-login-page.html#login">Sign in</a>
+      <a class="auth-modal-secondary" href="signup-login-page.html#signup">Create account</a>
+    </div>
+    <button class="auth-modal-close" id="authModalClose" type="button">Not now</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var SIGN_IN_PAGE = 'signup-login-page.html';
+  var SAFE_TARGET = /^[\w\-. ]+\.html$/;
+
+  function loggedIn() {
+    return localStorage.getItem('isLoggedIn') === 'true';
+  }
+
+  function rememberTarget(target) {
+    if (SAFE_TARGET.test(target)) sessionStorage.setItem('afterLogin', target);
+  }
+
+  function openAuthPrompt(reason) {
+    document.getElementById('authModalText').textContent = 'Please sign in or create an account to ' + reason + '.';
+    document.getElementById('authModal').hidden = false;
+    document.getElementById('authModalSignIn').focus();
+  }
+
+  function closeAuthPrompt() {
+    document.getElementById('authModal').hidden = true;
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    var btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.textContent = theme === 'light' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+  }
+
+  function initThemeToggle() {
+    applyTheme(localStorage.getItem('theme') || 'dark');
+    var btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+    }
+  }
+
+  window.requireLogin = function(target, reason) {
+    if (loggedIn()) return true;
+    rememberTarget(target);
+    openAuthPrompt(reason || 'continue');
+    return false;
+  };
+
+  function initHeader() {
+    initThemeToggle();
+
+    var currentPage = decodeURIComponent(window.location.pathname.split('/').pop());
+
+    if (!loggedIn() && document.body.hasAttribute('data-requires-auth')) {
+      rememberTarget(currentPage);
+      window.location.replace(SIGN_IN_PAGE + '#login');
+      return;
+    }
+
+    document.querySelectorAll('[data-gate]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var target = btn.dataset.gate;
+        if (window.requireLogin(target, btn.dataset.reason)) window.location.href = target;
+      });
+    });
+
+    var modal = document.getElementById('authModal');
+    document.getElementById('authModalClose').addEventListener('click', closeAuthPrompt);
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeAuthPrompt();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeAuthPrompt();
+    });
+
+    var isLoggedIn = loggedIn();
+    var guestEl = document.getElementById('authGuest');
+    var userEl = document.getElementById('authUser');
+
+    if (isLoggedIn) {
+      var user = JSON.parse(localStorage.getItem('activeUser') || '{}');
+      var firstName = user.firstName || 'Account';
+      var lastName = user.lastName || '';
+      var email = user.email || '';
+      var initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+
+      document.getElementById('userInitials').textContent = initials;
+      document.getElementById('userFirstName').textContent = firstName;
+      document.getElementById('dropdownName').textContent = firstName + ' ' + lastName;
+      document.getElementById('dropdownEmail').textContent = email;
+
+      guestEl.hidden = true;
+      userEl.hidden = false;
+    } else {
+      guestEl.hidden = false;
+      userEl.hidden = true;
+    }
+
+    var cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    var total = cart.reduce(function(sum, item) { return sum + (item.quantity || 1); }, 0);
+    var cartEl = document.getElementById('cartCount');
+    if (cartEl) cartEl.textContent = total;
+
+    var avatarBtn = document.getElementById('userAvatarBtn');
+    var dropdown = document.getElementById('userDropdown');
+
+    if (avatarBtn) {
+      avatarBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        dropdown.classList.toggle('open');
+      });
+    }
+
+    document.addEventListener('click', function() {
+      if (dropdown) dropdown.classList.remove('open');
+    });
+
+    var signOutBtn = document.getElementById('signOutBtn');
+    if (signOutBtn) {
+      signOutBtn.addEventListener('click', function() {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('activeUser');
+        window.location.href = 'signup-login-page.html';
+      });
+    }
+
+    var links = document.querySelectorAll('nav .nav-link');
+    var current = window.location.pathname.split('/').pop();
+    links.forEach(function(link) {
+      if (link.getAttribute('href').split('/').pop() === current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader);
+  } else {
+    initHeader();
+  }
+})();
+</script>
+
+
+  <div class="me-wrap">
+    <a class="back-link" href="about-us.html">&larr; Back to About Us</a>
+
+    <section class="hero" id="top">
+      <div>
+        <p class="hero-eyebrow">Hi, this is</p>
+        <h1>Kung Qing Yi</h1>
+        <p class="hero-role">IT student</p>
+        <p class="hero-intro">I'm an Information Technology student at Sunway University, currently still learning about Python, SQL, HTML, CSS, JavaScript and exploring my paths in this course.</p>
+        <div class="hero-facts">
+          <span class="fact">📍 From Penang, Malaysia</span>
+          <span class="fact">🎓 Sunway University, Year 1 Semester 1</span>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn-main" href="mailto:26128231@imail.sunway.edu.my">Email me</a>
+          <a class="btn-ghost" href="pic and certificate/Kung-Qing-Yi-CV.pdf" download>Download CV</a>
+          <a class="btn-ghost" href="#projects">See my projects</a>
+        </div>
+      </div>
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          QY
+          <img id="qyPhoto" src="pic and certificate/QY-Photo.jpeg" alt="Photo of Kung Qing Yi" onerror="this.remove()">
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-strip reveal">
+      <div class="stat"><div class="stat-number" data-value="1">1</div><div class="stat-label">Year of IT study</div></div>
+      <div class="stat"><div class="stat-number" data-value="2">2</div><div class="stat-label">Years studied broadcasting</div></div>
+      <div class="stat"><div class="stat-number" data-value="3">3</div><div class="stat-label">Certifications earned</div></div>
+      <div class="stat"><div class="stat-number" data-value="4">4</div><div class="stat-label">Languages spoken</div></div>
+    </div>
+
+    <section class="block reveal" id="about">
+      <p class="block-eyebrow">About me</p>
+      <h2>A quick introduction</h2>
+      <p class="block-lead">Where I'm coming from and what I'm working towards.</p>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>Who I am</h3>
+          <p>I'm in my first semester of IT at Sunway University. Before this, I studied broadcasting for two years at Shih Hsin University in Taipei, then returned to Malaysia in September 2026.</p>
+          <p>I'm learning HTML, CSS, JavaScript, Python, SQL and Computer Organisation. Outside of tech, I enjoy cooking and yoga.</p>
+        </div>
+        <div class="panel">
+          <h3>What I'm aiming for</h3>
+          <ul class="goal-list">
+            <li>💻 Building a solid foundation in programming</li>
+            <li>🗄️ Getting comfortable with databases and SQL</li>
+            <li>🌐 Learning the web fundamentals properly</li>
+            <li>📚 Exploring different paths within IT</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education">
+      <p class="block-eyebrow reveal">Education</p>
+      <h2 class="reveal">Where I've studied</h2>
+      <p class="block-lead reveal">Newest first.</p>
+
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">SEP 2026 – PRESENT</div>
+              <h3 class="t-title">BSc (Hons) Information Technology <span class="t-badge">In progress</span></h3>
+              <p class="t-place">Sunway University, Subang Jaya · Year 1, Semester 1</p>
+              <div class="chips">
+                <span class="chip soft">Web Fundamentals</span><span class="chip soft">Programming Principles</span><span class="chip soft">Computer Organisation</span><span class="chip soft">Database Fundamentals</span><span class="chip soft">AI Foundation and Applications</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">COMPLETED 2 YEARS</div>
+              <h3 class="t-title">BSc (Hons) Broadcasting, TV, and Film (Broadcasting)</h3>
+              <p class="t-place">Shih Hsin University, Taipei</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">JAN 2018 – DEC 2023</div>
+              <h3 class="t-title">Unified Examination Certificate (UEC)</h3>
+              <p class="t-place">Chung Ling Private High School, Penang</p>
+              <div class="chips">
+                <span class="chip soft">English · A2</span><span class="chip soft">Business Studies · B4</span><span class="chip soft">Chinese · B5</span><span class="chip soft">Art · B5</span><span class="chip soft">Malay · B6</span><span class="chip soft">Math · B6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="experience">
+      <p class="block-eyebrow reveal">Experience</p>
+      <h2 class="reveal">Where I've worked</h2>
+      <p class="block-lead reveal">Retail and sales experience before starting my IT degree.</p>
+
+      <div class="timeline">
+        <div class="t-item work reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">MAR 2024 – JUL 2024</div>
+              <h3 class="t-title">Store Manager</h3>
+              <p class="t-place">Baked and Co, Penang</p>
+              <ul class="bullets">
+                <li>In charge of opening duties for the shop.</li>
+                <li>Greeted customers and assisted them with inquiries.</li>
+                <li>Handled cash transactions and processed payments.</li>
+                <li>Addressed customer feedback and handled any issues that arose during the shift.</li>
+                <li>Monitored and restocked inventory, keeping shelves organized and products displayed attractively.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item work reveal">
+          <div class="t-card">
+            <div class="t-main">
+              <div class="t-date">DEC 2023 – FEB 2024</div>
+              <h3 class="t-title">Sales Representative</h3>
+              <p class="t-place">Spark Optics, Penang</p>
+              <ul class="bullets">
+                <li>Presented and promoted glasses and other optometric-related services.</li>
+                <li>Negotiated sales agreements.</li>
+                <li>Ensured customer satisfaction.</li>
+                <li>Built and maintained client relationships.</li>
+                <li>Contributed to sales strategy development.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <p class="block-eyebrow reveal">Skills</p>
+      <h2 class="reveal">What I can do</h2>
+      <p class="block-lead reveal">Skills related to my course, general skills and languages.</p>
+
+      <div class="skills-grid">
+        <div class="panel reveal">
+          <h3>Technical</h3>
+          <div class="skill-group">
+            <h4>Programming &amp; data</h4>
+            <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">HTML / CSS / JS</span></div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>General skills</h3>
+          <div class="chips">
+            <span class="chip soft">Problem solving</span>
+            <span class="chip soft">Multilingual</span>
+            <span class="chip soft">Operating computers</span>
+            <span class="chip soft">Good communicator</span>
+            <span class="chip soft">Continuous learner</span>
+            <span class="chip soft">Time management</span>
+            <span class="chip soft">Critical thinking</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Languages</h3>
+          <div class="lang-row">
+            <div><div class="lang-name">English</div><div class="lang-level">Fluent</div></div>
+            <div class="meter"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></div>
+          </div>
+          <div class="lang-row">
+            <div><div class="lang-name">Chinese</div><div class="lang-level">Fluent</div></div>
+            <div class="meter"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></div>
+          </div>
+          <div class="lang-row">
+            <div><div class="lang-name">Malay</div><div class="lang-level">Intermediate</div></div>
+            <div class="meter"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></div>
+          </div>
+          <div class="lang-row">
+            <div><div class="lang-name">Chinese Hokkien</div><div class="lang-level">Intermediate</div></div>
+            <div class="meter"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <p class="block-eyebrow reveal">Projects</p>
+      <h2 class="reveal">Things I've built</h2>
+      <p class="block-lead reveal">Two coursework projects from this semester.</p>
+
+      <div class="project-grid">
+        <div class="panel project-card reveal">
+          <span class="project-tag">Database Fundamentals</span>
+          <h3>Database for a Wildlife Sanctuary / Animal Shelter</h3>
+          <p class="project-date">Nov 2026 – Dec 2026</p>
+          <ul class="bullets">
+            <li>Implemented a database design group project using tools such as Oracle SQL.</li>
+            <li>Generated a case scenario and designed a relational data model.</li>
+            <li>Implemented and queried the database using SQL.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">ERD Diagram</span><span class="chip">Oracle SQL</span>
+          </div>
+        </div>
+
+        <div class="panel project-card reveal">
+          <span class="project-tag">Programming Principles</span>
+          <h3>Python-Powered Music Playlist Manager</h3>
+          <p class="project-date">Nov 2026 – Dec 2026</p>
+          <ul class="bullets">
+            <li>Built a command line interface for managing a playlist.</li>
+            <li>Used input/display functions for user interaction and data I/O.</li>
+            <li>Used file handling for data persistence and retrieval.</li>
+            <li>Used conditionals and loops, with functions for modularity and reuse.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">Command Line Interface</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="activities">
+      <p class="block-eyebrow reveal">Beyond the classroom</p>
+      <h2 class="reveal">Activities &amp; leadership</h2>
+      <p class="block-lead reveal">Clubs and events I helped run back in high school.</p>
+
+      <div class="origami-grid">
+        <div class="panel activity-card reveal">
+          <div class="activity-top">
+            <div class="activity-icon">🎉</div>
+            <span class="activity-tag">2022 – 2023</span>
+          </div>
+          <h3>Assistant Activity Planner, Counseling Society</h3>
+          <p class="activity-org">Chung Ling Private High School, Penang</p>
+          <p>In charge of pre- and post-event activities, came up with event ideas, pitched them to the committee and oversaw each department on event day.</p>
+        </div>
+
+        <div class="panel activity-card reveal">
+          <div class="activity-top">
+            <div class="activity-icon">🎵</div>
+            <span class="activity-tag">2022 – 2023</span>
+          </div>
+          <h3>Vice President, Song Composing Club</h3>
+          <p class="activity-org">Chung Ling Private High School, Penang</p>
+          <p>Assisted the President with the club's activities, oversaw the committee structure, ran meetings in the President's absence, and helped strengthen the relationship between committee and members.</p>
+        </div>
+
+        <div class="panel activity-card reveal">
+          <div class="activity-top">
+            <div class="activity-icon">🎸</div>
+            <span class="activity-tag">Oct 2022</span>
+          </div>
+          <h3>Chairman, "Da Bang Ni" Band Composing Workshop</h3>
+          <p class="activity-org">Chung Ling Private High School, Penang</p>
+          <p>Organized a workshop hosting hundreds of students who were interested to know more about band composing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="certifications">
+      <p class="block-eyebrow reveal">Certifications</p>
+      <h2 class="reveal">What I've completed</h2>
+      <p class="block-lead reveal">Music, language and achievement certificates.</p>
+
+      <div class="panel reveal">
+        <ul class="goal-list">
+          <li>Trinity College London Grade 7 Piano: Level 3 Certificate in Graded Examination in Music Performance <span class="chip soft" style="margin-left:8px;">Jan 2024</span></li>
+          <li>TOEIC: Listening and Reading Institutional Score Report <span class="chip soft" style="margin-left:8px;">May 2025</span></li>
+          <li>EF SET: English level on the EF SET score scale and CEFR, averaged from reading and listening scores <span class="chip soft" style="margin-left:8px;">Apr 2024</span></li>
+        </ul>
+      </div>
+
+      <div class="panel reveal" style="margin-top:20px;">
+        <h3>Documents</h3>
+        <ul class="goal-list">
+          <li><a href="pic and certificate/Kung-Qing-Yi-CV.pdf" download>📄 CV (PDF)</a></li>
+          <li><a href="pic and certificate/EF_SET_Certificate_240428_172540.pdf" target="_blank">📄 EF SET Certificate</a></li>
+          <li><a href="pic and certificate/TCL_Grade7_Piano.png" target="_blank">🖼️ Grade 7 Piano Certificate</a></li>
+          <li><a href="pic and certificate/TOEIC_Results.pdf" target="_blank">📄 TOEIC Certificate</a></li>
+          <li><a href="pic and certificate/Testimonial_of_CoCurricular.png" target="_blank">🖼️ High School Testimonial (activities &amp; competitions)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block reveal" id="contact">
+      <div class="contact-card">
+        <h2>Get in touch</h2>
+        <p>Feel free to reach out if you'd like to connect or chat about opportunities.</p>
+        <a class="btn-main" href="mailto:26128231@imail.sunway.edu.my">26128231@imail.sunway.edu.my</a>
+        <a class="btn-ghost" href="pic and certificate/Kung-Qing-Yi-CV.pdf" download>Download CV</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/qing-yi-kung-290b972b3" target="_blank">LinkedIn</a>
+        <a class="btn-ghost" href="https://github.com/SarsiDaBest" target="_blank">GitHub</a>
+      </div>
+    </section>
+  </div>
+
+<footer>
+  <p>&copy; 2026 CircuitZone | <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+
+  <script src="QY-about-me.js"></script>
+  <script>
+    function showNumber(el, value) {
+      var decimals = Number(el.dataset.decimals || 0);
+      el.textContent = value.toFixed(decimals);
+    }
+    function countUp(el) {
+      var target = Number(el.dataset.value);
+      var started = null;
+      function frame(time) {
+        if (started === null) started = time;
+        var progress = Math.min((time - started) / 1200, 1);
+        showNumber(el, target * progress);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    function revealOnScroll() {
+      var items = document.querySelectorAll('.reveal');
+      var numbers = document.querySelectorAll('.stat-number');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      document.body.classList.add('js-reveal');
+      var watcher = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          watcher.unobserve(entry.target);
+          if (entry.target.classList.contains('stats-strip')) numbers.forEach(countUp);
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function(el) { watcher.observe(el); });
+    }
+    document.addEventListener('DOMContentLoaded', revealOnScroll);
+  </script>
+
+</body>
+</html>
