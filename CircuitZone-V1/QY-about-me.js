@@ -1,66 +1,11 @@
 /* QY About Me - JavaScript */
 
-// Shared group loader, same as home-page.html
-// Based on the loader in BT-about-me.js
-
-function loadPartial(id, file) {
-
-    var el = document.getElementById(id);
-
-    if (!el) {
-        return;
-    }
-
-    fetch(file)
-        .then(function(response) {
-
-            if (!response.ok) {
-                throw new Error("Unable to load " + file);
-            }
-
-            return response.text();
-
-        })
-        .then(function(html) {
-
-            el.innerHTML = html;
-
-            // Run scripts included in the shared HTML
-            el.querySelectorAll("script").forEach(function(oldScript) {
-
-                var newScript = document.createElement("script");
-
-                if (oldScript.src) {
-
-                    newScript.src = oldScript.src;
-
-                } else {
-
-                    newScript.textContent = oldScript.textContent;
-
-                }
-
-                document.head.appendChild(newScript);
-
-                oldScript.remove();
-
-            });
-
-        })
-        .catch(function(error) {
-
-            console.warn(error);
-
-        });
-
-}
-
-
-// Load shared header and footer
-loadPartial("header-placeholder", "header.html");
-
-loadPartial("footer-placeholder", "footer.html");
-
+// Note: QY-about-me.html has the shared header/footer markup pasted directly
+// into the page (it does not use #header-placeholder/#footer-placeholder),
+// so the fetch()-based partial loader that used to live here was dead code —
+// document.getElementById('header-placeholder') always returned null on this
+// page. It's been removed. (It would also have failed if this file were
+// opened directly via file:// instead of a local server.)
 
 // Shared group search function
 // Based on BT-about-me.js
