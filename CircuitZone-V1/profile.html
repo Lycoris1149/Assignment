@@ -463,7 +463,6 @@
 
     .saved-card {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 16px;
       background: rgba(36, 100, 215, 0.1);
@@ -473,13 +472,169 @@
       margin-bottom: 26px;
     }
 
-    .saved-card p {
-      color: var(--accent-light);
-      font-size: 0.92rem;
+    .saved-card-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(36, 100, 215, 0.18);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .saved-card strong {
+    .saved-card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .saved-card-number {
       color: var(--text-primary);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .saved-card-meta {
+      color: var(--accent-light);
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .saved-card-dot {
+      opacity: 0.5;
+    }
+
+    /* ----- Custom month/year picker ----- */
+    .month-picker {
+      position: relative;
+    }
+
+    .month-picker-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--bg-elevated);
+      border-radius: 10px;
+      color: var(--text-primary);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .month-picker-toggle[aria-expanded="true"],
+    .month-picker-toggle:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .month-picker-toggle span:first-child {
+      color: var(--text-primary);
+    }
+
+    .month-picker-toggle.placeholder span:first-child {
+      color: rgba(var(--text-rgb), 0.45);
+    }
+
+    .month-picker-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .month-picker-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .month-picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .month-picker-year {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .month-picker-nav {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: all 0.2s ease;
+    }
+
+    .month-picker-nav:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .month-picker-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .month-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .month-picker-grid button {
+      background: var(--bg-page);
+      border: 1px solid var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 10px 0;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .month-picker-grid button:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .month-picker-grid button.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .month-picker-grid button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      text-decoration: line-through;
     }
 
     .btn-link-danger {
@@ -716,10 +871,11 @@
       var lastName = user.lastName || '';
       var email = user.email || '';
       var initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+      var displayedName = user.displayName || (firstName + ' ' + lastName);
 
       document.getElementById('userInitials').textContent = initials;
-      document.getElementById('userFirstName').textContent = firstName;
-      document.getElementById('dropdownName').textContent = firstName + ' ' + lastName;
+      document.getElementById('userFirstName').textContent = user.displayName || firstName;
+      document.getElementById('dropdownName').textContent = displayedName;
       document.getElementById('dropdownEmail').textContent = email;
 
       guestEl.hidden = true;
@@ -860,11 +1016,6 @@
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="bio">Bio</label>
-          <textarea id="bio" placeholder="Tell us about yourself..."></textarea>
-        </div>
-
         <div class="button-group">
           <button type="submit" class="btn-primary">Save changes</button>
           <button type="button" class="btn-secondary" id="profileReset">Reset</button>
@@ -912,7 +1063,22 @@
       <p class="content-subtitle">Manage your saved payment method and billing address.</p>
 
       <div class="saved-card" id="savedCard" hidden>
-        <p id="savedCardText"></p>
+        <div class="saved-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+            <rect x="2" y="5" width="20" height="14" rx="2.5" fill="currentColor" opacity="0.18"></rect>
+            <rect x="2" y="5" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4"></rect>
+            <rect x="2" y="9" width="20" height="3.2" fill="currentColor"></rect>
+            <rect x="4.5" y="15" width="6" height="1.8" rx="0.9" fill="currentColor"></rect>
+          </svg>
+        </div>
+        <div class="saved-card-info">
+          <div class="saved-card-number" id="savedCardNumber"></div>
+          <div class="saved-card-meta">
+            <span id="savedCardName"></span>
+            <span class="saved-card-dot">•</span>
+            <span id="savedCardExpiry"></span>
+          </div>
+        </div>
         <button type="button" class="btn-link-danger" id="removeCardBtn">Remove card</button>
       </div>
 
@@ -928,9 +1094,27 @@
         </div>
 
         <div class="form-row">
-          <div class="form-group">
-            <label for="expiry">Expiry date</label>
-            <input type="month" id="expiry" required>
+          <div class="form-group month-picker" id="expiryPicker">
+            <label for="expiryToggle">Expiry date</label>
+            <button type="button" class="month-picker-toggle" id="expiryToggle" aria-haspopup="true" aria-expanded="false">
+              <span id="expiryDisplay">Select month &amp; year</span>
+              <svg class="month-picker-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
+                <path d="M3 9.5H21" stroke="currentColor" stroke-width="1.5"></path>
+                <path d="M7.5 3V6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                <path d="M16.5 3V6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+            </button>
+            <input type="hidden" id="expiry" required>
+
+            <div class="month-picker-panel" id="expiryPanel" hidden>
+              <div class="month-picker-header">
+                <button type="button" class="month-picker-nav" id="expiryPrevYear" aria-label="Previous year">‹</button>
+                <span class="month-picker-year" id="expiryYearLabel"></span>
+                <button type="button" class="month-picker-nav" id="expiryNextYear" aria-label="Next year">›</button>
+              </div>
+              <div class="month-picker-grid" id="expiryGrid"></div>
+            </div>
           </div>
           <div class="form-group">
             <label for="billingAddress">Billing address</label>
@@ -1024,10 +1208,11 @@ function persist(updated) {
 
 function syncHeader() {
   var fullName = (user.firstName + ' ' + user.lastName).trim();
+  var displayedName = user.displayName || fullName;
   var map = {
     userInitials: initials(user),
-    userFirstName: user.firstName,
-    dropdownName: fullName,
+    userFirstName: user.displayName || user.firstName,
+    dropdownName: displayedName,
     dropdownEmail: user.email
   };
 
@@ -1040,7 +1225,7 @@ function syncHeader() {
 function fillSidebar() {
   var fullName = (user.firstName + ' ' + user.lastName).trim();
   byId('avatarInitials').textContent = initials(user);
-  byId('sideName').textContent = fullName;
+  byId('sideName').textContent = user.displayName || fullName;
   byId('sideEmail').textContent = user.email;
 }
 
@@ -1056,7 +1241,7 @@ function fillOverview() {
   byId('statCartValue').textContent = formatPrice(cartValue);
   byId('statWishlist').textContent = wishlist.length;
 
-  byId('detailName').textContent = fullName;
+  byId('detailName').textContent = user.displayName || fullName;
   byId('detailEmail').textContent = user.email;
   byId('detailPhone').textContent = user.phone || 'Not added';
   byId('detailCountry').textContent = countryNames[user.country] || 'Not set';
@@ -1068,7 +1253,6 @@ function fillProfileForm() {
   byId('email').value = user.email || '';
   byId('phone').value = user.phone || '';
   byId('country').value = user.country || 'MY';
-  byId('bio').value = user.bio || '';
 }
 
 function fillAccountForm() {
@@ -1091,17 +1275,124 @@ function fillBilling() {
 
   byId('cardNumber').value = '';
   byId('cardName').value = billing ? billing.cardName : '';
-  byId('expiry').value = billing ? billing.expiry : '';
+  setExpiryValue(billing ? billing.expiry : '');
   byId('billingAddress').value = billing ? billing.billingAddress : '';
   byId('cardNumber').required = !billing;
 
   box.hidden = !billing;
   if (billing) {
-    byId('savedCardText').textContent = 'Saved card ending in ' + billing.last4 + ' · expires ' + formatExpiry(billing.expiry);
+    byId('savedCardNumber').textContent = '•••• •••• •••• ' + billing.last4;
+    byId('savedCardName').textContent = billing.cardName;
+    byId('savedCardExpiry').textContent = 'Expires ' + formatExpiry(billing.expiry);
     byId('cardNumber').placeholder = 'Leave blank to keep the saved card';
   } else {
     byId('cardNumber').placeholder = 'XXXX XXXX XXXX XXXX';
   }
+}
+
+/* ----- Custom month/year picker for the card expiry date -----
+   Replaces the native <input type="month"> with a small dropdown
+   calendar so past (already-expired) months can't be selected. */
+var MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var today = new Date();
+var CURRENT_YEAR = today.getFullYear();
+var CURRENT_MONTH = today.getMonth() + 1; // 1-12
+var expiryPickerYear = CURRENT_YEAR;
+
+function isMonthDisabled(year, month) {
+  return year < CURRENT_YEAR || (year === CURRENT_YEAR && month < CURRENT_MONTH);
+}
+
+function renderExpiryGrid() {
+  var grid = byId('expiryGrid');
+  grid.innerHTML = '';
+
+  var selected = byId('expiry').value; // "YYYY-MM"
+
+  MONTH_NAMES.forEach(function(label, index) {
+    var month = index + 1;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = label;
+
+    var disabled = isMonthDisabled(expiryPickerYear, month);
+    btn.disabled = disabled;
+
+    var value = expiryPickerYear + '-' + String(month).padStart(2, '0');
+    if (value === selected) btn.classList.add('selected');
+
+    if (!disabled) {
+      btn.addEventListener('click', function() {
+        setExpiryValue(value);
+        closeExpiryPanel();
+      });
+    }
+
+    grid.appendChild(btn);
+  });
+
+  byId('expiryYearLabel').textContent = expiryPickerYear;
+  byId('expiryPrevYear').disabled = expiryPickerYear <= CURRENT_YEAR;
+}
+
+function setExpiryValue(ym) {
+  byId('expiry').value = ym || '';
+
+  var display = byId('expiryDisplay');
+  var toggle = byId('expiryToggle');
+
+  if (ym) {
+    display.textContent = formatExpiry(ym);
+    toggle.classList.remove('placeholder');
+    expiryPickerYear = parseInt(ym.split('-')[0], 10);
+  } else {
+    display.textContent = 'Select month & year';
+    toggle.classList.add('placeholder');
+    expiryPickerYear = CURRENT_YEAR;
+  }
+
+  renderExpiryGrid();
+}
+
+function openExpiryPanel() {
+  byId('expiryPanel').hidden = false;
+  byId('expiryToggle').setAttribute('aria-expanded', 'true');
+  renderExpiryGrid();
+}
+
+function closeExpiryPanel() {
+  byId('expiryPanel').hidden = true;
+  byId('expiryToggle').setAttribute('aria-expanded', 'false');
+}
+
+function initExpiryPicker() {
+  byId('expiryToggle').addEventListener('click', function(e) {
+    e.stopPropagation();
+    var panel = byId('expiryPanel');
+    if (panel.hidden) openExpiryPanel();
+    else closeExpiryPanel();
+  });
+
+  byId('expiryPrevYear').addEventListener('click', function() {
+    if (expiryPickerYear > CURRENT_YEAR) {
+      expiryPickerYear--;
+      renderExpiryGrid();
+    }
+  });
+
+  byId('expiryNextYear').addEventListener('click', function() {
+    expiryPickerYear++;
+    renderExpiryGrid();
+  });
+
+  document.addEventListener('click', function(e) {
+    var picker = byId('expiryPicker');
+    if (!picker.contains(e.target)) closeExpiryPanel();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeExpiryPanel();
+  });
 }
 
 function showSection(id) {
@@ -1140,8 +1431,7 @@ function saveProfile(e) {
     lastName: lastName,
     email: email,
     phone: phone,
-    country: byId('country').value,
-    bio: byId('bio').value.trim()
+    country: byId('country').value
   });
 
   if (!persist(updated)) {
@@ -1238,6 +1528,7 @@ document.addEventListener('DOMContentLoaded', function() {
   refreshAll();
   fillProfileForm();
   fillAccountForm();
+  initExpiryPicker();
   fillBilling();
   showSection(window.location.hash.replace('#', ''));
 
