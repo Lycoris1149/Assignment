@@ -464,6 +464,159 @@
         bottom: 25px;
       }
     }
+
+    .details-section {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 30px 40px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+    }
+
+    .details-section h2 {
+      color: var(--accent);
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .details-long-description {
+      color: var(--accent-light);
+      line-height: 1.8;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .highlight-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .highlight-list li {
+      color: var(--accent-light);
+      line-height: 1.6;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .highlight-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .specs-table tr {
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .specs-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .specs-table th,
+    .specs-table td {
+      text-align: left;
+      padding: 14px 10px;
+      font-weight: normal;
+    }
+
+    .specs-table th {
+      width: 35%;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .specs-table td {
+      color: var(--accent-light);
+    }
+
+    .inbox-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .inbox-list li {
+      color: var(--accent-light);
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .inbox-list li::before {
+      content: "📦";
+      position: absolute;
+      left: 0;
+      font-size: 0.9rem;
+    }
+
+    .reviews-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .review-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .review-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-name {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .review-stars {
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .review-date {
+      color: var(--accent-light);
+      font-size: 0.85rem;
+      margin-left: auto;
+    }
+
+    .review-comment {
+      color: var(--accent-light);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .no-reviews {
+      color: var(--accent-light);
+    }
+
+    @media (max-width: 768px) {
+      .details-section {
+        padding: 25px 20px;
+      }
+
+      .review-date {
+        margin-left: 0;
+      }
+    }
   </style>
 </head>
 <body data-requires-auth>
@@ -763,6 +916,29 @@
       </div>
     </div>
   </div>
+
+  <section class="details-section" id="aboutSection">
+    <h2>About This Item</h2>
+    <p class="details-long-description" id="longDescription"></p>
+    <ul class="highlight-list" id="highlightList"></ul>
+  </section>
+
+  <section class="details-section" id="specsSection">
+    <h2>Specifications</h2>
+    <table class="specs-table" id="specsTable">
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="details-section" id="inboxSection">
+    <h2>What's in the Box</h2>
+    <ul class="inbox-list" id="inboxList"></ul>
+  </section>
+
+  <section class="details-section" id="reviewsSection">
+    <h2>Customer Reviews</h2>
+    <div class="reviews-list" id="reviewsList"></div>
+  </section>
 </main>
 
 <footer>
@@ -774,44 +950,357 @@
 var products = [
   { id: 1, name: "Gaming Headphones X900", category: "Audio / Gaming", price: 259.99, originalPrice: 299.99,
     description: "Surround sound gaming headset with noise-cancelling mic and RGB lighting.",
-    image: "png product/Gaming Headphones x900.png", badge: "popular", rating: 4.8, reviews: 980,
-    features: ["7.1 Surround Sound", "Noise Cancellation", "RGB Lights", "Comfort Padding"] },
+    longDescription: "The X900 is built for long gaming sessions and competitive play alike. Its 50mm drivers deliver a wide, punchy soundstage so you can place footsteps and gunfire with precision, while the memory-foam ear cushions and adjustable headband keep things comfortable for hours. The detachable noise-cancelling mic keeps your voice clear in party chat and strips out keyboard clatter and fan noise.",
+    image: "png product/Gaming Headphones x900.png", badge: "popular", rating: 4.8, reviewCount: 980,
+    features: [
+      "7.1 Surround Sound",
+      "Noise Cancellation",
+      "RGB Lights",
+      "Comfort Padding"
+    ],
+    highlights: [
+      "7.1 virtual surround sound helps you pinpoint enemy positions in competitive shooters.",
+      "Plush memory-foam ear cushions and a padded headband stay comfortable through marathon sessions.",
+      "Detachable noise-cancelling microphone keeps your voice clear without picking up background noise.",
+      "Customisable RGB lighting syncs with most major lighting ecosystems."
+    ],
+    specs: {
+      "Driver Size": "50mm neodymium",
+      "Frequency Response": "20Hz – 20kHz",
+      "Connection": "3.5mm + USB (for RGB/7.1)",
+      "Microphone": "Detachable, noise-cancelling",
+      "Weight": "320g",
+      "Cable Length": "2m braided"
+    },
+    inBox: [
+      "Gaming headphones",
+      "Detachable microphone",
+      "USB audio adapter",
+      "2m braided cable",
+      "Quick start guide"
+    ],
+    reviews: [
+      { name: "Haziq R.", rating: 5, date: "Nov 2026", comment: "Soundstage is way better than I expected at this price. Comfortable even after 4-hour sessions." },
+      { name: "Mei Ling T.", rating: 4, date: "Oct 2026", comment: "Great mic quality for Discord. RGB software could be a bit more intuitive." }
+    ]
+  },
   { id: 2, name: "Mechanical Keyboard K75", category: "Gaming / Keyboard", price: 189.99,
     description: "Compact RGB mechanical keyboard with blue switches for responsive typing.",
-    image: "png product/Mechanical Keyboard K75.png", badge: "new", rating: 4.7, reviews: 650,
-    features: ["RGB Lighting", "Blue Switches", "Durable Keys", "Compact Design"] },
+    longDescription: "The K75 packs a full mechanical typing experience into a compact 75% layout, so it takes up less desk space without losing dedicated arrow keys or media controls. Tactile, clicky blue switches give crisp feedback for both gaming and typing, and per-key RGB lighting lets you customise the board to match your setup.",
+    image: "png product/Mechanical Keyboard K75.png", badge: "new", rating: 4.7, reviewCount: 650,
+    features: [
+      "RGB Lighting",
+      "Blue Switches",
+      "Durable Keys",
+      "Compact Design"
+    ],
+    highlights: [
+      "Hot-swappable-feel blue switches give satisfying tactile and audible feedback on every keystroke.",
+      "Compact 75% layout saves desk space while keeping arrow keys and media controls.",
+      "Double-shot PBT keycaps resist shine and fading, even after years of daily use.",
+      "Per-key RGB with onboard memory means your lighting profile travels with the keyboard."
+    ],
+    specs: {
+      "Switch Type": "Mechanical blue (clicky)",
+      "Layout": "Compact 75%",
+      "Backlighting": "Per-key RGB, onboard memory",
+      "Connection": "USB-C, detachable cable",
+      "Keycaps": "Double-shot PBT",
+      "Polling Rate": "1000Hz"
+    },
+    inBox: [
+      "Mechanical keyboard",
+      "USB-C to USB-A cable (1.8m)",
+      "Keycap puller",
+      "Quick start guide"
+    ],
+    reviews: [
+      { name: "Arif S.", rating: 5, date: "Dec 2026", comment: "Switches feel premium and the compact layout is perfect for my small desk." },
+      { name: "Priya K.", rating: 5, date: "Sep 2026", comment: "PBT keycaps are a nice touch, no shine after months of use." }
+    ]
+  },
   { id: 3, name: "Gaming Mouse G502X", category: "Gaming / Accessories", price: 149.99, originalPrice: 179.99,
     description: "High-precision gaming mouse with 11 programmable buttons and adjustable DPI.",
-    image: "png product/Gaming Mouse G502X.png", rating: 4.9, reviews: 2100,
-    features: ["Adjustable DPI", "Ergonomic Design", "RGB Lighting", "Programmable Buttons"] },
+    longDescription: "Designed for competitive play, the G502X pairs a precise 25,600 DPI optical sensor with a lightweight ergonomic shell, so every flick and track feels accurate and effortless. Eleven programmable buttons give you room for macros, weapon swaps, or shortcuts, and the adjustable weight system lets you fine-tune the feel to match your grip.",
+    image: "png product/Gaming Mouse G502X.png", rating: 4.9, reviewCount: 2100,
+    features: [
+      "Adjustable DPI",
+      "Ergonomic Design",
+      "RGB Lighting",
+      "Programmable Buttons"
+    ],
+    highlights: [
+      "25,600 DPI optical sensor tracks accurately even at high speeds, ideal for fast-paced shooters.",
+      "11 programmable buttons give you space for macros, abilities, or productivity shortcuts.",
+      "Mechanical switches are rated for 50 million clicks, so it's built to last.",
+      "Adjustable weight system lets you fine-tune balance to your grip and playstyle."
+    ],
+    specs: {
+      "Sensor": "25,600 DPI optical",
+      "Buttons": "11 programmable",
+      "Switches": "Mechanical, 50M click rating",
+      "Connection": "Wired USB (braided cable)",
+      "Weight": "89g base (tunable with weights)",
+      "Polling Rate": "1000Hz"
+    },
+    inBox: [
+      "Gaming mouse",
+      "Weight tuning set",
+      "USB extender clip",
+      "Quick start guide"
+    ],
+    reviews: [
+      { name: "Zhi Wei L.", rating: 5, date: "Nov 2026", comment: "Tracking is spot on and the adjustable weights make a real difference." },
+      { name: "Farah A.", rating: 4, date: "Aug 2026", comment: "Very comfortable for my hand size. Side buttons could use a bit more travel." }
+    ]
+  },
   { id: 4, name: "NVIDIA RTX 4070 GPU", category: "Components / GPU", price: 2899.99,
     description: "Powerful graphics card for high-end gaming and creative workflows.",
-    image: "png product/Nvidia rtx 4070 gpu.png", badge: "popular", rating: 4.9, reviews: 800,
-    features: ["12GB GDDR6", "Ray Tracing", "DLSS 3.0", "Dual Fan Cooling"] },
+    longDescription: "Built on the latest Ada Lovelace architecture, the RTX 4070 brings ray tracing and DLSS 3 frame generation to high-refresh 1440p gaming while staying efficient enough for compact builds. 12GB of GDDR6 memory gives it plenty of headroom for modern titles and creative workloads like video editing and 3D rendering.",
+    image: "png product/Nvidia rtx 4070 gpu.png", badge: "popular", rating: 4.9, reviewCount: 800,
+    features: [
+      "12GB GDDR6",
+      "Ray Tracing",
+      "DLSS 3.0",
+      "Dual Fan Cooling"
+    ],
+    highlights: [
+      "DLSS 3 frame generation boosts performance significantly in supported titles.",
+      "12GB GDDR6 memory comfortably handles 1440p and light 4K gaming.",
+      "Dual-fan cooling keeps temperatures low even during extended gaming sessions.",
+      "Efficient enough to pair with a 650W power supply in most builds."
+    ],
+    specs: {
+      "Memory": "12GB GDDR6",
+      "Memory Bus": "192-bit",
+      "Boost Clock": "Up to 2.48 GHz",
+      "Interface": "PCIe 4.0 x16",
+      "Outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1",
+      "Recommended PSU": "650W"
+    },
+    inBox: [
+      "Graphics card",
+      "PCIe power adapter cable",
+      "Quick start guide",
+      "Case support bracket"
+    ],
+    reviews: [
+      { name: "Daniel O.", rating: 5, date: "Dec 2026", comment: "Runs every game I own at 1440p high settings with room to spare. Quiet too." },
+      { name: "Nabila H.", rating: 5, date: "Oct 2026", comment: "Great jump from my old card. DLSS 3 makes a huge difference in demanding titles." }
+    ]
+  },
   { id: 5, name: "AMD Ryzen 9 7900X CPU", category: "Components / CPU", price: 1899.99,
     description: "12-core high-performance processor for gaming and content creation.",
-    image: "png product/amd ryzen 9 7900x cpu.png", rating: 4.8, reviews: 720,
-    features: ["12 Cores", "AM5 Socket", "Turbo Boost", "Energy Efficient"] },
+    longDescription: "The Ryzen 9 7900X brings 12 cores and 24 threads of modern performance to the AM5 platform, making it equally at home gaming at high frame rates and chewing through video exports or compiles. Built-in RDNA2 graphics also mean you can get a display working even before your dedicated GPU is installed.",
+    image: "png product/amd ryzen 9 7900x cpu.png", rating: 4.8, reviewCount: 720,
+    features: [
+      "12 Cores",
+      "AM5 Socket",
+      "Turbo Boost",
+      "Energy Efficient"
+    ],
+    highlights: [
+      "12 cores and 24 threads handle heavy multitasking, streaming, and content creation with ease.",
+      "Boost clocks up to 5.6GHz keep single-threaded and gaming performance snappy.",
+      "AM5 platform support means a clear upgrade path for future Ryzen generations.",
+      "Integrated graphics let you troubleshoot or set up your system before installing a GPU."
+    ],
+    specs: {
+      "Cores / Threads": "12 / 24",
+      "Base Clock": "4.7 GHz",
+      "Boost Clock": "Up to 5.6 GHz",
+      "Socket": "AM5",
+      "TDP": "170W",
+      "Cache": "76MB total (L2+L3)"
+    },
+    inBox: [
+      "Processor",
+      "Installation guide",
+      "AMD sticker"
+    ],
+    reviews: [
+      { name: "Kevin T.", rating: 5, date: "Nov 2026", comment: "Handles my video editing workload and still games great. Runs warm so get a good cooler." },
+      { name: "Siti N.", rating: 4, date: "Jul 2026", comment: "Fast chip, just make sure your motherboard BIOS is updated before installing." }
+    ]
+  },
   { id: 6, name: "Gaming Laptop Legion 7", category: "Laptops", price: 6999.99, originalPrice: 7499.99,
     description: "Powerful gaming laptop with RTX 4070 GPU and 240Hz display.",
-    image: "png product/Gaming laptop Legion 7.png", badge: "new", rating: 4.7, reviews: 640,
-    features: ["RTX 4070", "240Hz Display", "16GB RAM", "1TB SSD"] },
+    longDescription: "The Legion 7 packs desktop-class gaming power into a portable chassis, pairing an RTX 4070 with a 240Hz QHD display so fast-paced games look as good as they play. A spacious 1TB SSD and 16GB of RAM keep load times short and multitasking smooth, whether you're gaming, streaming, or creating.",
+    image: "png product/Gaming laptop Legion 7.png", badge: "new", rating: 4.7, reviewCount: 640,
+    features: [
+      "RTX 4070",
+      "240Hz Display",
+      "16GB RAM",
+      "1TB SSD"
+    ],
+    highlights: [
+      "240Hz QHD display delivers buttery-smooth motion for competitive and story-driven games alike.",
+      "RTX 4070 graphics handle modern AAA titles at high settings without breaking a sweat.",
+      "1TB NVMe SSD means fast load times and room for a large game library.",
+      "Advanced cooling keeps the system quiet under everyday use and cool under heavy load."
+    ],
+    specs: {
+      "Display": "16\" QHD, 240Hz",
+      "GPU": "RTX 4070, 8GB",
+      "RAM": "16GB DDR5",
+      "Storage": "1TB NVMe SSD",
+      "Battery": "99.9Wh",
+      "Ports": "USB-C (Thunderbolt), 2x USB-A, HDMI 2.1, SD card reader"
+    },
+    inBox: [
+      "Gaming laptop",
+      "230W power adapter",
+      "Quick start guide",
+      "Warranty card"
+    ],
+    reviews: [
+      { name: "Jason W.", rating: 5, date: "Dec 2026", comment: "Screen is gorgeous and the fans stay reasonably quiet even under load." },
+      { name: "Aina R.", rating: 4, date: "Sep 2026", comment: "Powerful laptop, just a bit heavy to carry around daily." }
+    ]
+  },
   { id: 7, name: "Wireless Earbuds Pro X2", category: "Audio / Accessories", price: 329.99,
     description: "Noise-cancelling wireless earbuds with long battery life and deep bass.",
-    image: "png product/Wireless earbuds pro x2.png", badge: "popular", rating: 4.6, reviews: 1100,
-    features: ["Active Noise Cancelling", "Touch Control", "Fast Charging", "Bluetooth 5.3"] },
+    longDescription: "The Pro X2 earbuds combine active noise cancellation with deep, punchy bass, so they hold up whether you're commuting, working out, or just blocking out a noisy office. A compact charging case extends battery life well beyond a full day, and IPX5 water resistance means sweat and light rain are no issue.",
+    image: "png product/Wireless earbuds pro x2.png", badge: "popular", rating: 4.6, reviewCount: 1100,
+    features: [
+      "Active Noise Cancelling",
+      "Touch Control",
+      "Fast Charging",
+      "Bluetooth 5.3"
+    ],
+    highlights: [
+      "Active noise cancelling blocks out traffic, chatter, and background hum on the go.",
+      "Up to 32 hours of total playback with the charging case, 8 hours per charge.",
+      "IPX5 water resistance makes them workout and weather friendly.",
+      "Touch controls let you manage calls, music, and ANC without reaching for your phone."
+    ],
+    specs: {
+      "Driver": "11mm dynamic",
+      "Battery Life": "8h (buds), 32h (with case)",
+      "Connection": "Bluetooth 5.3",
+      "Noise Cancelling": "Active (ANC) + transparency mode",
+      "Water Resistance": "IPX5",
+      "Charging": "USB-C, Qi wireless"
+    },
+    inBox: [
+      "Earbuds",
+      "Charging case",
+      "USB-C cable",
+      "3 sizes of ear tips",
+      "Quick start guide"
+    ],
+    reviews: [
+      { name: "Wei Xuan C.", rating: 5, date: "Nov 2026", comment: "ANC is surprisingly strong for the price. Bass is punchy without being muddy." },
+      { name: "Ruby F.", rating: 4, date: "Aug 2026", comment: "Great for the gym, they don't fall out. Case could be a bit smaller." }
+    ]
+  },
   { id: 8, name: "CPU Cooler FrostCore 360", category: "Components / Cooling", price: 399.99,
     description: "Efficient liquid cooling system with RGB fans and silent operation.",
-    image: "png product/CPU Cooler FrostCore 360.png", rating: 4.7, reviews: 590,
-    features: ["RGB Fans", "Triple Radiator", "Quiet Operation", "Easy Mount"] },
+    longDescription: "The FrostCore 360 keeps high-wattage CPUs cool and quiet under sustained load thanks to its large 360mm radiator and triple ARGB fans. A pre-filled, maintenance-free pump and wide socket compatibility make it a straightforward upgrade for most modern Intel and AMD builds.",
+    image: "png product/CPU Cooler FrostCore 360.png", rating: 4.7, reviewCount: 590,
+    features: [
+      "RGB Fans",
+      "Triple Radiator",
+      "Quiet Operation",
+      "Easy Mount"
+    ],
+    highlights: [
+      "360mm radiator and triple fans handle even high-TDP CPUs without excessive noise.",
+      "Pre-filled, maintenance-free loop means no refilling or bleeding required.",
+      "Broad socket support covers most current Intel and AMD platforms.",
+      "Daisy-chained ARGB fans and pump head sync easily with most motherboard software."
+    ],
+    specs: {
+      "Radiator Size": "360mm",
+      "Fans": "3x 120mm ARGB PWM",
+      "Pump Speed": "Up to 2700 RPM",
+      "Socket Support": "Intel LGA1700/1200/1151, AMD AM4/AM5",
+      "Noise Level": "Up to 32dBA",
+      "Warranty": "5 years"
+    },
+    inBox: [
+      "360mm radiator with pump",
+      "3x ARGB fans",
+      "Mounting hardware (Intel + AMD)",
+      "Thermal paste",
+      "Installation guide"
+    ],
+    reviews: [
+      { name: "Hafiz M.", rating: 5, date: "Oct 2026", comment: "Keeps my CPU well under 70°C under load and the RGB sync was painless." },
+      { name: "Chloe N.", rating: 4, date: "Jun 2026", comment: "Great cooling performance, tubing is a little stiff to route in smaller cases." }
+    ]
+  },
   { id: 9, name: "27'' Gaming Monitor UltraView", category: "Accessories / Monitor", price: 1199.99,
     description: "27-inch curved monitor with 165Hz refresh rate and 1ms response time.",
-    image: "png product/27gaming monitor ultra view.png", rating: 4.8, reviews: 870,
-    features: ["165Hz Refresh Rate", "1ms Response", "Curved Display", "HDR Ready"] },
+    longDescription: "This 27-inch curved monitor combines QHD resolution with a fast 165Hz refresh rate and 1ms response time, making fast-moving action look smooth and sharp. The curved panel wraps the display slightly around your field of view for a more immersive experience, whether you're gaming or working across multiple windows.",
+    image: "png product/27gaming monitor ultra view.png", rating: 4.8, reviewCount: 870,
+    features: [
+      "165Hz Refresh Rate",
+      "1ms Response",
+      "Curved Display",
+      "HDR Ready"
+    ],
+    highlights: [
+      "165Hz refresh rate and 1ms response time keep fast-paced games smooth and clear.",
+      "QHD resolution strikes a sharp balance between detail and performance.",
+      "Curved panel adds immersion for gaming and makes wide workspaces easier to view.",
+      "FreeSync Premium support reduces screen tearing and stuttering."
+    ],
+    specs: {
+      "Panel": "VA, curved",
+      "Resolution": "2560 x 1440 (QHD)",
+      "Refresh Rate": "165Hz",
+      "Response Time": "1ms (MPRT)",
+      "Ports": "DisplayPort 1.4, 2x HDMI 2.0",
+      "Adaptive Sync": "FreeSync Premium"
+    },
+    inBox: [
+      "Monitor",
+      "Stand and base",
+      "DisplayPort cable",
+      "Power cable",
+      "Quick start guide"
+    ],
+    reviews: [
+      { name: "Teo K.", rating: 5, date: "Dec 2026", comment: "Colours are vivid and the curve isn't distracting at all for productivity work." },
+      { name: "Amanda L.", rating: 4, date: "Sep 2026", comment: "Excellent value for the refresh rate. Stand doesn't swivel much though." }
+    ]
+  },
   { id: 10, name: "PC Case Nova RGB", category: "Accessories / Case", price: 499.99,
     description: "Sleek mid-tower RGB PC case with tempered glass and efficient airflow.",
-    image: "png product/PC Case Nova RGB.png", rating: 4.5, reviews: 420,
-    features: ["Tempered Glass", "ARGB Lighting", "Cable Management", "Dust Filters"] }
+    longDescription: "The Nova RGB gives your build room to grow, with support for long GPUs and tall CPU coolers behind a clean tempered-glass side panel. Three pre-installed ARGB fans provide solid airflow out of the box, and the tool-less design makes swapping components quick and hassle-free.",
+    image: "png product/PC Case Nova RGB.png", rating: 4.5, reviewCount: 420,
+    features: [
+      "Tempered Glass",
+      "ARGB Lighting",
+      "Cable Management",
+      "Dust Filters"
+    ],
+    highlights: [
+      "Tempered glass side panel shows off your components and RGB lighting.",
+      "Three pre-installed ARGB fans provide strong airflow without extra purchases.",
+      "Supports graphics cards up to 400mm and CPU coolers up to 170mm tall.",
+      "Tool-less drive bays and cable routing channels make building and upgrading easier."
+    ],
+    specs: {
+      "Form Factor": "Mid-tower ATX",
+      "Side Panel": "Tempered glass",
+      "Fans Included": "3x ARGB, pre-installed",
+      "Max GPU Length": "400mm",
+      "Max CPU Cooler Height": "170mm",
+      "Front I/O": "2x USB 3.0, 1x USB-C, audio jack"
+    },
+    inBox: [
+      "PC case",
+      "3x pre-installed ARGB fans",
+      "Accessory/screw box",
+      "Installation guide"
+    ],
+    reviews: [
+      { name: "Bryan C.", rating: 5, date: "Nov 2026", comment: "Cable management channels made building so much easier. Looks great with the glass panel." },
+      { name: "Nurul I.", rating: 4, date: "Jul 2026", comment: "Good airflow and the included fans look great. Front panel dust filter could be better." }
+    ]
+  }
 ];
 
 var product = null;
@@ -933,11 +1422,102 @@ function fillPage(p) {
   var full = Math.round(p.rating);
   byId('productStars').textContent = '★'.repeat(full) + '☆'.repeat(5 - full);
   byId('ratingText').textContent = p.rating.toFixed(1) + ' out of 5';
-  byId('ratingCount').textContent = '(' + p.reviews + ')';
+  byId('ratingCount').textContent = '(' + p.reviewCount + ')';
 
   fillBadges(p);
   fillPrice(p);
   fillFeatures(p);
+  fillLongDescription(p);
+  fillSpecs(p);
+  fillInBox(p);
+  fillReviews(p);
+}
+
+function fillLongDescription(p) {
+  byId('longDescription').textContent = p.longDescription || p.description;
+
+  var list = byId('highlightList');
+  list.innerHTML = '';
+  (p.highlights || []).forEach(function(text) {
+    var li = document.createElement('li');
+    li.textContent = text;
+    list.appendChild(li);
+  });
+}
+
+function fillSpecs(p) {
+  var tbody = byId('specsTable').querySelector('tbody');
+  tbody.innerHTML = '';
+  var specs = p.specs || {};
+  Object.keys(specs).forEach(function(key) {
+    var row = document.createElement('tr');
+
+    var th = document.createElement('th');
+    th.textContent = key;
+
+    var td = document.createElement('td');
+    td.textContent = specs[key];
+
+    row.appendChild(th);
+    row.appendChild(td);
+    tbody.appendChild(row);
+  });
+}
+
+function fillInBox(p) {
+  var list = byId('inboxList');
+  list.innerHTML = '';
+  (p.inBox || []).forEach(function(text) {
+    var li = document.createElement('li');
+    li.textContent = text;
+    list.appendChild(li);
+  });
+}
+
+function fillReviews(p) {
+  var container = byId('reviewsList');
+  container.innerHTML = '';
+  var reviews = p.reviews || [];
+
+  if (reviews.length === 0) {
+    var empty = document.createElement('p');
+    empty.className = 'no-reviews';
+    empty.textContent = 'No reviews yet for this product.';
+    container.appendChild(empty);
+    return;
+  }
+
+  reviews.forEach(function(r) {
+    var card = document.createElement('div');
+    card.className = 'review-card';
+
+    var head = document.createElement('div');
+    head.className = 'review-head';
+
+    var name = document.createElement('span');
+    name.className = 'review-name';
+    name.textContent = r.name;
+
+    var stars = document.createElement('span');
+    stars.className = 'review-stars';
+    stars.textContent = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+
+    var date = document.createElement('span');
+    date.className = 'review-date';
+    date.textContent = r.date;
+
+    head.appendChild(name);
+    head.appendChild(stars);
+    head.appendChild(date);
+
+    var comment = document.createElement('p');
+    comment.className = 'review-comment';
+    comment.textContent = r.comment;
+
+    card.appendChild(head);
+    card.appendChild(comment);
+    container.appendChild(card);
+  });
 }
 
 function changeQuantity(step) {
